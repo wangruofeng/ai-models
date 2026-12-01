@@ -66,21 +66,21 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 ## SOTA 标记
 
-最近核对：2026-11-26
+最近核对：2026-12-01
 
 本项目将 SOTA 用作「模型厂商在相应能力方向的当前旗舰」标记，依据官方发布与模型说明人工维护，并参考 [AIHOT 模型榜](https://aihot.news/leaderboard)交叉核对。它不表示跨厂商榜单第一，也不把所有上榜型号自动标记。未标记可能表示未核实、当前旗舰未入库或入口映射不明。
 
-`data.json` 的 `sota` 包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 与官方 `source`。本轮目录同步后又合并远端最新数据，当前共 1841 条、47 个 provider；SOTA 最终为 170 个入口、44 个 provider。本地已核实的标记使用 2026-11-26 日期；远端独有且本轮未复核的标记保留原日期。详细来源与未核实范围见 [本轮记录](sota-review-2026-11-26.md)，上轮记录见 [2026-11-13](sota-review-2026-11-13.md)。SOTA 阶段没有改动其他数据字段；目录同步阶段另有型号、上下文和价格变化。
+`data.json` 的 `sota` 包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 与官方 `source`。当前目录共 1803 条、47 个 provider；SOTA 为 177 个入口、44 个 provider。本轮新增与变更的标记使用 2026-12-01 日期，未重新核实的存量标记保留原日期。详细来源与未核实范围见 [本轮记录](sota-review-2026-12-01.md)，上轮记录见 [2026-11-26](sota-review-2026-11-26.md)。SOTA 阶段没有改动其他数据字段；目录同步阶段另有型号、上下文和价格变化。
 
-本轮用 GPT-6.2 Astra 替代 GPT-6 Astra、GLM-5.4 替代 GLM-5.3，并补充 Qwen4 Max 及新入库的已确认同型号入口。Google 官方仍将 Carbon 用于深度验证与长时推理、Neon 用于复杂交互式工程任务，因此 Carbon 保留 reasoning，Neon 标记 general／coding，而非仅凭榜单名次认定 Carbon 已被淘汰。GLM-5.4 官方目前说明 Coding Plan 可用、Model API 待安全评估，标记不代表所有入口均已开放调用。
+本轮用 Step 5 正式版替代 Step 5 Preview，新增 RadixArk DaisyRose-27B，并补充上轮之后新入库的已确认同型号入口（Kimi K3.1 Pro 的印度区域推理配置与 NVIDIA 入口、Inkling 2 Small 与 Nemotron 3 Ultra NVFP4 的 Fireworks 入口、Mistral Large 4 的 NVIDIA 入口、Qwen4 Max 的个人套餐入口）。其余厂商的旗舰判断沿用 2026-11-26：Google 官方仍将 Carbon 用于深度验证与长时推理、Neon 用于复杂交互式工程任务，因此 Carbon 保留 reasoning，Neon 标记 general／coding，而非仅凭榜单名次认定 Carbon 已被淘汰。GLM-5.4 官方目前说明 Coding Plan 可用、Model API 待安全评估，标记不代表所有入口均已开放调用。
 
-固定快照、区域和 batch 仅在身份清楚时继承；Highspeed／UltraSpeed 需官方同能力说明。未确认的 Fast、Ultrafast、Prime、Pro、免费变体及动态 latest 不自动继承。Qwen4 Max Preview 不自动等同正式版。Ling 3.2 Flash 的官方卡未能读取，Air 与旧 Flash 的全面替代关系也未确认，因此保留旧标记及日期，未把新版本直接标为旗舰。
+固定快照、区域和 batch 仅在身份清楚时继承；Highspeed／UltraSpeed 需官方同能力说明。未确认的 Fast、Ultrafast、Prime、Pro、免费变体及动态 latest 不自动继承。Qwen4 Max Preview 不自动等同正式版。inclusionAI：ant-ling 官网仍把 Ling-3.1-flash 标为 Flagship，Ling-3.2-flash（2026-11-05 上线）定位为原生多模态型号，Ling-3.2-air 为轻量开源型号，因此保留 Ling 3.1 Flash 1019 的标记及原日期。Step 5 正式版在官方下线文档中没有对 Preview 作弃用标注，移除 Preview 标记的依据是官方模型文档把正式版称为「最新旗舰模型」。
 
 当前目录尚未收录 GPT Image 2.6；页面保留已入库的图像旗舰标记，不新增目录外型号。其他小型厂商仍有未核实项，全目录扫描不等于每个厂商均已确认。目录同步脚本按 `(p, id)` 保留存量标记，新型号默认未标记；同步本身不会刷新核对日期或自动认定旗舰。
 
-发布时间补充见 [2026-11-19 日期核对记录](model-release-review-2026-11-19.md)。`release.date`／`release.source` 为 SOTA 页和 PK 共用的发布信息；远端现有日期与来源完整保留。
+发布时间补充见 [2026-11-19 日期核对记录](model-release-review-2026-11-19.md)。`release.date`／`release.source` 为 SOTA 页和 PK 共用的发布信息；远端现有日期与来源完整保留。本轮为 GPT-6.2 Sol 四个入口补充 2026-11-17（与 Astra 同一 OpenAI 公告），DaisyRose-27B 为 2026-11-18；Step 5 正式版的官方文档与定价页均无日期，保留未知，不以 OpenRouter 上架日期代替。
 
-SOTA 独立页继续直接读取 `data.json`，通过精确入口映射补齐 GLM-5.4、Hy4、Step 5 Preview、Inkling 2 Small、Beam、Command A+、Ling 3.1 Flash 1019、Solar Pro 4 与 Nano Banana Pro。目前展示 27 个不同型号，不重复展示地区与托管平台。补齐 31 条同型号入口的发布信息后，170 个 SOTA 入口均有 `release`；GLM-5.4 的 2026-11-23 日期来自 BenchLM 次级来源，已用 `sourceType: secondary` 标注。
+SOTA 独立页继续直接读取 `data.json`，通过精确入口映射补齐 GLM-5.4、Hy4、Step 5、DaisyRose-27B、Inkling 2 Small、Beam、Command A+、Ling 3.1 Flash 1019、Solar Pro 4 与 Nano Banana Pro。目前展示 28 个不同型号，不重复展示地区与托管平台；177 个 SOTA 入口中 174 个有 `release`，Step 5 三个入口显示发布日期未知并排在末尾。GLM-5.4 的 2026-11-23 日期来自 BenchLM 次级来源，已用 `sourceType: secondary` 标注。
 
 SOTA 页标题右侧的图标可一键切换时间线卡片与紧凑列表，默认使用时间线；视图偏好保存在浏览器本地，刷新和切换语言后保留。列表保留研发方、模型名称、发布日期、能力与官方来源。
 
@@ -114,3 +114,5 @@ OpenAI 分组收录 10 个 GPT 生图型号，包含通用别名及带日期的�
 首批依据包括 [OpenAI 开放模型](https://openai.com/open-models/)、[Llama 模型仓库](https://github.com/meta-llama/llama-models)、[Gemma 文档](https://ai.google.dev/gemma/docs)、[DeepSeek](https://huggingface.co/deepseek-ai)、[Qwen](https://huggingface.co/Qwen)、[Kimi](https://huggingface.co/moonshotai)、[MiniMax](https://huggingface.co/MiniMaxAI)、[GLM](https://huggingface.co/zai-org)、[小米 MiMo 权重发布说明](https://mimo.mi.com/docs/en-US/news/latest/v2.5-open-sourced)。尚未核实的新型号和匿名模型保留未知，不能根据同厂商其他型号自动推断。
 
 目录同步按 `(provider, id)` 保留标识，新型号默认未知。更新时逐型号核实来源，不自动继承同厂商或同系列的开放状态，也不要刷新未经复核的日期。
+
+2026-12-01 按实际读取的官方模型卡补了 14 条入口：[DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B)（开源，国产未知）、[Step 5](https://platform.stepfun.com/docs/zh/guides/models/step-5)（国产，开源未知）、[Ling-3.2-air](https://huggingface.co/inclusionAI/Ling-3.2-air)（开源、国产）与 [Ling-3.2-flash](https://www.ant-ling.com/en/docs/models/ling/)（国产，开源未知）、[Hy4 Flash](https://huggingface.co/tencent/Hy4-flash)（开源、国产）、[MiMo-V2.6-Pro-RL](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL)（开源、国产）。同型号的各平台入口保持一致；其他新型号和既有未核实型号仍为未知。
