@@ -714,3 +714,14 @@ html[lang=en] .changelog span[lang=zh-CN], html[lang=zh-CN] .changelog span[lang
   .catalog-tools #task-filter-panel button { min-height: 36px; }
   .catalog-tools .quick-filters:has(#task-filter) { gap: 9px; }
 }
+
+@keyframes image-in {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  img, .pi-logo-mark { transition: opacity .24s ease, filter .3s ease; }
+  img.image-loaded, .pi-logo-mark { animation: image-in .36s ease-out; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  img:hover, .pi-logo-mark:hover { opacity: .78; }
+}

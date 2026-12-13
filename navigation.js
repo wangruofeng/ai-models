@@ -1,3 +1,8 @@
+// 在导航插入首张图片前监听，覆盖动态列表和懒加载图片。
+document.addEventListener('load', event => {
+  if (event.target instanceof HTMLImageElement) event.target.classList.add('image-loaded');
+}, true);
+
 // 所有静态入口共用一套导航。目录内的子视图保留筛选和对比状态。
 const catalogNav = (() => {
   const paths = {
