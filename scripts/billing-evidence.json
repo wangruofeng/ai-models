@@ -1,0 +1,510 @@
+[
+  {
+    "provider": "qwen-token-plan",
+    "ids": [
+      "deepseek-v4-flash-0731",
+      "deepseek-v4-pro",
+      "deepseek-v4-pro-0813",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1017",
+      "glm-5.1",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.4",
+      "kimi-k2.6",
+      "kimi-k2.7-code",
+      "kimi-k3.1-pro",
+      "qwen3.6-flash",
+      "qwen3.6-plus",
+      "qwen3.7-max",
+      "qwen3.7-plus",
+      "qwen3.8-flash",
+      "qwen3.8-max",
+      "qwen4-max"
+    ],
+    "kind": "subscription",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+    "verifiedAt": "2026-12-13",
+    "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
+    "en": "Usage draws on Token Plan credits, not free direct API calls.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "qwen-token-plan-cn",
+    "ids": [
+      "deepseek-v4-flash-0731",
+      "deepseek-v4-pro",
+      "deepseek-v4-pro-0813",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1017",
+      "glm-5.1",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.4",
+      "kimi-k2.6",
+      "kimi-k2.7-code",
+      "kimi-k3.1-pro",
+      "qwen3.6-flash",
+      "qwen3.6-plus",
+      "qwen3.7-max",
+      "qwen3.7-plus",
+      "qwen3.8-flash",
+      "qwen3.8-max",
+      "qwen4-max"
+    ],
+    "kind": "subscription",
+    "source": "https://help.aliyun.com/zh/model-studio/token-plan-team-overview",
+    "verifiedAt": "2026-12-13",
+    "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
+    "en": "Usage draws on Token Plan credits, not free direct API calls.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "qwen-token-plan-individual",
+    "ids": [
+      "deepseek-v4-flash-0731",
+      "deepseek-v4-pro",
+      "deepseek-v4-pro-0813",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1017",
+      "glm-5.2",
+      "glm-5.3",
+      "qwen3.6-flash",
+      "qwen3.7-max",
+      "qwen3.7-plus",
+      "qwen3.8-flash",
+      "qwen3.8-max",
+      "qwen4-max"
+    ],
+    "kind": "subscription",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+    "verifiedAt": "2026-12-13",
+    "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
+    "en": "Usage draws on Token Plan credits, not free direct API calls.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "qwen-token-plan-individual-cn",
+    "ids": [
+      "deepseek-v4-flash-0731",
+      "deepseek-v4-pro",
+      "deepseek-v4-pro-0813",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1017",
+      "glm-5.2",
+      "glm-5.3",
+      "qwen3.6-flash",
+      "qwen3.7-max",
+      "qwen3.7-plus",
+      "qwen3.8-flash",
+      "qwen3.8-max",
+      "qwen4-max"
+    ],
+    "kind": "subscription",
+    "source": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+    "verifiedAt": "2026-12-13",
+    "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
+    "en": "Usage draws on Token Plan credits, not free direct API calls.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "xiaomi-token-plan-ams",
+    "ids": [
+      "mimo-v2.6-flash",
+      "mimo-v2.6-pro",
+      "mimo-v2.6-pro-ultraspeed"
+    ],
+    "kind": "subscription",
+    "source": "https://docs.pi.dev/latest/subscriptions#xiaomi-mimo-token-plan",
+    "verifiedAt": "2026-12-13",
+    "zh": "MiMo Token Plan 使用套餐额度，直连 API 另行定价。",
+    "en": "MiMo Token Plan uses plan credits. Direct API pricing is separate.",
+    "catalog": "https://platform.xiaomimimo.com/docs/en-US/news/v2.5-tts-release"
+  },
+  {
+    "provider": "xiaomi-token-plan-cn",
+    "ids": [
+      "mimo-v2.6-flash",
+      "mimo-v2.6-pro",
+      "mimo-v2.6-pro-ultraspeed"
+    ],
+    "kind": "subscription",
+    "source": "https://docs.pi.dev/latest/subscriptions#xiaomi-mimo-token-plan",
+    "verifiedAt": "2026-12-13",
+    "zh": "MiMo Token Plan 使用套餐额度，直连 API 另行定价。",
+    "en": "MiMo Token Plan uses plan credits. Direct API pricing is separate.",
+    "catalog": "https://platform.xiaomimimo.com/docs/en-US/news/v2.5-tts-release"
+  },
+  {
+    "provider": "xiaomi-token-plan-sgp",
+    "ids": [
+      "mimo-v2.6-flash",
+      "mimo-v2.6-pro",
+      "mimo-v2.6-pro-ultraspeed"
+    ],
+    "kind": "subscription",
+    "source": "https://docs.pi.dev/latest/subscriptions#xiaomi-mimo-token-plan",
+    "verifiedAt": "2026-12-13",
+    "zh": "MiMo Token Plan 使用套餐额度，直连 API 另行定价。",
+    "en": "MiMo Token Plan uses plan credits. Direct API pricing is separate.",
+    "catalog": "https://platform.xiaomimimo.com/docs/en-US/news/v2.5-tts-release"
+  },
+  {
+    "provider": "google-ai-ultra",
+    "ids": [
+      "gemini-3.5-flash-lite",
+      "gemini-4-carbon",
+      "gemini-4-hydrogen",
+      "gemini-4-neon"
+    ],
+    "kind": "subscription",
+    "source": "https://one.google.com/about/google-ai-plans/",
+    "verifiedAt": "2026-12-13",
+    "zh": "此渠道使用 Google AI Ultra 会员权益，受账户额度限制。",
+    "en": "This route uses Google AI Ultra membership benefits and limits.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "google",
+    "ids": [
+      "gemma-4-26b-a4b-it",
+      "gemma-4-31b-it"
+    ],
+    "kind": "free",
+    "source": "https://ai.google.dev/gemini-api/docs/pricing#gemma-4",
+    "verifiedAt": "2026-12-13",
+    "zh": "Gemma 4 免费层的输入、输出和缓存免费，受速率限制。",
+    "en": "Gemma 4 input, output and caching are free on the free tier. Rate limits apply."
+  },
+  {
+    "provider": "zai-api",
+    "ids": [
+      "glm-4.7-flash",
+      "glm-4.5-flash",
+      "glm-4.6v-flash"
+    ],
+    "kind": "free",
+    "source": "https://docs.z.ai/guides/overview/pricing",
+    "verifiedAt": "2026-12-13",
+    "zh": "国际站价表明确标注该 Flash 型号免费，不含 FlashX。",
+    "en": "The international price list marks this Flash model free, excluding FlashX."
+  },
+  {
+    "provider": "zai-api-cn",
+    "ids": [
+      "glm-4.7-flash",
+      "glm-4-flash-250414",
+      "glm-4.6v-flash"
+    ],
+    "kind": "free",
+    "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "verifiedAt": "2026-12-13",
+    "zh": "国内站输入输出免费，缓存存储为限时优惠，其他工具另计。",
+    "en": "Input and output are free in China. Cache storage is promotional. Tools may cost extra."
+  },
+  {
+    "provider": "nvidia",
+    "ids": [
+      "z-ai/glm-5.3-flash",
+      "thinkingmachines/inkling-2-mini",
+      "thinkingmachines/inkling-2-small",
+      "moonshotai/kimi-k3.1-pro",
+      "poolside/laguna-xs-2.1",
+      "minimaxai/minimax-m3.1-flash",
+      "mistralai/mistral-large-4-1t-a52b",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "stepfun-ai/step-5-preview"
+    ],
+    "kind": "quota",
+    "source": "https://docs.api.nvidia.com/nim/docs/product",
+    "verifiedAt": "2026-12-13",
+    "zh": "开发者计划仅提供有用量限制的原型测试，不代表生产部署免费。",
+    "en": "Developer access covers limited prototyping, not production deployment.",
+    "catalog": "https://integrate.api.nvidia.com/v1/models"
+  },
+  {
+    "provider": "ant-ling",
+    "ids": [
+      "ling-3.0-tiny"
+    ],
+    "kind": "unknown",
+    "source": "https://developer.ant-ling.com/en/docs/models/price/",
+    "verifiedAt": "2026-12-13",
+    "zh": "当前价表未列明 Tiny，不能沿用零价。",
+    "en": "Tiny is not listed in the current price table."
+  },
+  {
+    "provider": "ant-ling",
+    "ids": [
+      "ling-3.2-flash"
+    ],
+    "kind": "paid",
+    "source": "https://developer.ant-ling.com/en/docs/models/price/",
+    "verifiedAt": "2026-12-13",
+    "zh": "每百万 Token 输入 ¥2、输出 ¥6、缓存读取 ¥0.40。",
+    "en": "Per million tokens: CNY 2 input, 6 output, 0.40 cache read."
+  },
+  {
+    "provider": "opencode",
+    "ids": [
+      "big-pickle",
+      "deepseek-v4.1-flash-free",
+      "flint-v1.1-free",
+      "hy4-flash-free",
+      "iceman-free",
+      "mimo-v2.6-flash-free",
+      "muse-ember-1.1-free",
+      "nemotron-3.5-lightning-free",
+      "nemotron-3.5-super-vl-free",
+      "subq-savant-1.4-free"
+    ],
+    "kind": "limited",
+    "source": "https://opencode.ai/docs/console/models/#free-models",
+    "verifiedAt": "2026-12-13",
+    "zh": "仅 OpenCode 客户端限时开放，受地区、请求或数据使用条款限制。",
+    "en": "Limited-time OpenCode client offer. Region, request and data-use conditions apply.",
+    "catalog": "https://opencode.ai/zen/v1/models"
+  },
+  {
+    "provider": "opencode",
+    "ids": [
+      "seaglass-alpha-free"
+    ],
+    "kind": "unknown",
+    "source": "https://opencode.ai/zen/v1/models",
+    "verifiedAt": "2026-12-13",
+    "zh": "当前 API 清单未列出此 ID，无法确认优惠仍有效。",
+    "en": "This ID is absent from the current API list. Offer not confirmed.",
+    "catalog": "https://opencode.ai/docs/console/models/#free-models"
+  },
+  {
+    "provider": "opencode",
+    "ids": [
+      "tidepool-alpha-free"
+    ],
+    "kind": "unknown",
+    "source": "https://opencode.ai/zen/v1/models",
+    "verifiedAt": "2026-12-13",
+    "zh": "当前 API 清单未列出此 ID，无法确认优惠仍有效。",
+    "en": "This ID is absent from the current API list. Offer not confirmed.",
+    "catalog": "https://opencode.ai/docs/console/models/#free-models"
+  },
+  {
+    "provider": "opencode-go",
+    "ids": [
+      "beam-contributor"
+    ],
+    "kind": "subscription",
+    "source": "https://opencode.ai/docs/console/go",
+    "verifiedAt": "2026-12-13",
+    "zh": "Go 套餐内免额外模型费，受地区和数据贡献条款限制，未确认免订阅。",
+    "en": "No additional model fee under Go. Region and data contribution terms apply.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "opencode-go",
+    "ids": [
+      "iceman-contributor-free",
+      "muse-ember-1.1-free",
+      "subq-savant-1.4-free"
+    ],
+    "kind": "subscription",
+    "source": "https://opencode.ai/docs/console/go",
+    "verifiedAt": "2026-12-13",
+    "zh": "Go 订阅渠道内限时免额外模型费，受数据使用或地区条款限制。",
+    "en": "Temporary model fee waiver within Go. Data use or region terms apply.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "radius",
+    "ids": [
+      "recursive/flint"
+    ],
+    "kind": "free",
+    "source": "https://pi.dev/models/radius/recursive-flint",
+    "verifiedAt": "2026-12-13",
+    "zh": "Pi Radius 明示免费，输入输出可用于训练。",
+    "en": "Pi Radius lists this model as free. Data may be used for training."
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "google/gemma-4-26b-a4b-it:free",
+      "google/gemma-4-31b-it:free",
+      "liquid/lfm-3-1.7b:free",
+      "meta/muse-ember-1.1:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "recursive/flint-v1.1:free",
+      "~recursive/flint-latest:free",
+      "scaledown/toolcall:free"
+    ],
+    "kind": "free",
+    "source": "https://openrouter.ai/collections/free-models",
+    "verifiedAt": "2026-12-13",
+    "zh": "官方免费变体，无需购买点数，有每日及每分钟请求上限。",
+    "en": "Free variant without a credit purchase. Daily and per-minute limits apply.",
+    "catalog": "https://openrouter.ai/api/v1/models"
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "openrouter/free"
+    ],
+    "kind": "free",
+    "source": "https://openrouter.ai/openrouter/free",
+    "verifiedAt": "2026-12-13",
+    "zh": "只路由到免费模型，受可用性与请求频率限制。",
+    "en": "Routes only to free models. Availability and rate limits apply."
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "openrouter/auto-code"
+    ],
+    "kind": "paid",
+    "source": "https://openrouter.ai/openrouter/auto-code",
+    "verifiedAt": "2026-12-13",
+    "zh": "由路由实际选中的模型决定费用，单价浮动。",
+    "en": "Billed at the selected underlying model rate.",
+    "variable": true
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "openrouter/auto-beta"
+    ],
+    "kind": "paid",
+    "source": "https://openrouter.ai/openrouter/auto-beta",
+    "verifiedAt": "2026-12-13",
+    "zh": "由路由实际选中的模型决定费用，单价浮动。",
+    "en": "Billed at the selected underlying model rate.",
+    "variable": true
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "openrouter/pareto-code"
+    ],
+    "kind": "paid",
+    "source": "https://openrouter.ai/openrouter/pareto-code",
+    "verifiedAt": "2026-12-13",
+    "zh": "由路由实际选中的模型决定费用，单价浮动。",
+    "en": "Billed at the selected underlying model rate.",
+    "variable": true
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "typesafe/jev-router"
+    ],
+    "kind": "paid",
+    "source": "https://openrouter.ai/typesafe/jev-router",
+    "verifiedAt": "2026-12-13",
+    "zh": "由路由实际选中的模型决定费用，单价浮动。",
+    "en": "Billed at the selected underlying model rate.",
+    "variable": true
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "reflection/beam-contributor"
+    ],
+    "kind": "free",
+    "source": "https://vercel.com/ai-gateway/models/reflection/beam-contributor",
+    "verifiedAt": "2026-12-13",
+    "zh": "输入输出免费，需接受贡献者的数据使用条款。",
+    "en": "Free input and output under contributor data-use terms.",
+    "catalog": "https://vercel.com/ai-gateway/models?freeTier=true"
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "recursive/flint-v1.1"
+    ],
+    "kind": "free",
+    "source": "https://vercel.com/ai-gateway/models/recursive/flint-v1.1",
+    "verifiedAt": "2026-12-13",
+    "zh": "网关免费层列出此型号，输入输出免费，受限流和数据使用条款约束。",
+    "en": "Gateway free tier lists this model with free input and output. Rate and data-use terms apply.",
+    "catalog": "https://vercel.com/ai-gateway/models?freeTier=true"
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "stealth/glyph-cluster"
+    ],
+    "kind": "free",
+    "source": "https://vercel.com/ai-gateway/models/stealth/glyph-cluster",
+    "verifiedAt": "2026-12-13",
+    "zh": "网关免费层列出此型号，输入输出免费，受限流和数据使用条款约束。",
+    "en": "Gateway free tier lists this model with free input and output. Rate and data-use terms apply.",
+    "catalog": "https://vercel.com/ai-gateway/models?freeTier=true"
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "spacexai/grok-voice-3.0"
+    ],
+    "kind": "paid",
+    "source": "https://vercel.com/ai-gateway/models/spacexai/grok-voice-3.0",
+    "verifiedAt": "2026-12-13",
+    "zh": "实时语音每条客户端消息 $0.004，另收每秒 $0.001334。",
+    "en": "Realtime voice costs $0.004 per client message plus $0.001334 per second.",
+    "catalog": "https://ai-gateway.vercel.sh/v1/models"
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "meta/muse-ember-1.1"
+    ],
+    "kind": "paid",
+    "source": "https://vercel.com/ai-gateway/models/meta/muse-ember-1.1",
+    "verifiedAt": "2026-12-13",
+    "zh": "输入输出免费，联网搜索按每千次 $2.50 计费。",
+    "en": "Tokens are free. Web search costs $2.50 per 1,000 calls.",
+    "toolOnly": true
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "nvidia/nemotron-3.5-lightning-free"
+    ],
+    "kind": "free",
+    "source": "https://vercel.com/ai-gateway/models/nvidia/nemotron-3.5-lightning-free",
+    "verifiedAt": "2026-12-13",
+    "zh": "免费端点会记录提示词和输出，用于改进产品。",
+    "en": "The free endpoint logs prompts and outputs for product improvement.",
+    "catalog": "https://vercel.com/ai-gateway/models?freeTier=true"
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "subquadratic/subq-savant-1.4"
+    ],
+    "kind": "free",
+    "source": "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
+    "verifiedAt": "2026-12-13",
+    "zh": "网关免费层列出此型号，输入输出免费，受限流和数据使用条款约束。",
+    "en": "Gateway free tier lists this model with free input and output. Rate and data-use terms apply.",
+    "catalog": "https://vercel.com/ai-gateway/models?freeTier=true"
+  },
+  {
+    "provider": "vercel-ai-gateway",
+    "ids": [
+      "scaledown/toolcall"
+    ],
+    "kind": "free",
+    "source": "https://vercel.com/ai-gateway/models/scaledown/toolcall",
+    "verifiedAt": "2026-12-13",
+    "zh": "网关免费层列出此型号，输入输出免费，受限流和数据使用条款约束。",
+    "en": "Gateway free tier lists this model with free input and output. Rate and data-use terms apply.",
+    "catalog": "https://vercel.com/ai-gateway/models?freeTier=true"
+  }
+]

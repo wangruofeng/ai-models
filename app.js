@@ -3,6 +3,8 @@ function mountCatalog(scope) {
   'use strict';
   const {signal, listen} = scope;
 
+  // 数据复核按北京时间计日。静态目录即使未重新发布，过期标记也应失效。
+  const billingDay = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
   var sotaList = document.getElementById('sota-models');
   const $ = id => document.getElementById(id);
   const icon = catalogNav.icon;
@@ -159,6 +161,7 @@ function mountCatalog(scope) {
       badgeOpen: 'Open',
       badgeChina: 'Chinese',
       badgeFree: 'Free',
+      billingLabels: { quota: 'Free quota', limited: 'Limited-time free', subscription: 'Subscription', paid: 'Pay per use', unknown: 'Unverified', tool: 'Paid search' },
       openHelp: 'Includes released model weights with usage restrictions; check the original license.',
       chinaHelp: 'Based on the model developer, regardless of API hosting provider.',
       sotaAll: 'All',
@@ -277,6 +280,7 @@ function mountCatalog(scope) {
       badgeOpen: '开源',
       badgeChina: '国产',
       badgeFree: '免费',
+      billingLabels: { quota: '免费额度', limited: '限时免费', subscription: '订阅套餐', paid: '按量付费', unknown: '待确认', tool: '搜索另计' },
       openHelp: '包含已开放权重但带使用限制的模型，使用时请查阅原始许可证。',
       chinaHelp: '按模型研发方判断，与 API 托管平台无关。',
       sotaAll: '不限',
@@ -791,7 +795,12 @@ function mountCatalog(scope) {
     return scoped.filter(attributes);
   }
 
+  function currentBilling(bill) {
+    return bill?.source?.startsWith('https://') && bill.verifiedAt <= billingDay && billingDay <= bill.reviewBy;
+  }
+
   function isFreeModel(model) {
+    if (model.billing?.kind !== 'free' || !currentBilling(model.billing)) return false;
     if (model.in !== 0 || model.out !== 0) return false;
     if (model.imagePricing && model.imagePricing.input !== 0) return false;
     return [model.cr, model.cw, model.imagePricing?.cachedInput].every(function (price) {
@@ -817,7 +826,7 @@ function mountCatalog(scope) {
   }
 
   function modelPrice(model, key) {
-    var value = formatPrice(model[key]);
+    var value = model[key] === 'Varies' && lang === 'zh-CN' ? '浮动' : formatPrice(model[key]);
     if (!model.imagePricing) return value;
     if (key === 'out') return t('imageImage') + ' ' + value;
     if (key === 'cw') return value;
@@ -832,12 +841,34 @@ function mountCatalog(scope) {
   }
 
   function alternateRate(d) {
+    if (d.billing?.kind === 'paid' && d.in == null && currentBilling(d.billing)) {
+      return d.billing[lang === 'zh-CN' ? 'zh' : 'en'];
+    }
     if (!d.tasks || d.in != null || d.out != null) return '';
     return (lang === 'zh-CN' && d.descriptionZh) || d.description || '';
   }
 
+  function billingBadge(m) {
+    const bill = m.billing;
+    if (!bill) return '';
+    const free = isFreeModel(m);
+    const valid = currentBilling(bill) && (bill.kind !== 'free' || free);
+    const kind = valid ? (bill.toolOnly ? 'tool' : bill.kind) : 'unknown';
+    const label = free ? t('badgeFree') : t('billingLabels')[kind];
+    if (!bill.source?.startsWith('https://')) return '<span class="trait-badge">' + label + '</span>';
+    const reason = valid && bill[lang === 'zh-CN' ? 'zh' : 'en'];
+    const title = [reason, bill.verifiedAt, t('apiOfficial')].filter(Boolean).join(' · ');
+    return '<a class="trait-badge billing-badge' + (free ? ' free-badge' : '') +
+      '" href="' + escapeHtml(bill.source) + '" target="_blank" rel="noopener noreferrer" title="' +
+      escapeHtml(title) + '" aria-label="' + escapeHtml(label + ' · ' + title) + '">' + label + '</a>';
+  }
+
   function modelDetails(d, urlOverride) {
     var description = lang === 'zh-CN' && d.descriptionZh ? d.descriptionZh : d.description;
+    if (currentBilling(d.billing) && d.billing.zh) {
+      const note = d.billing[lang === 'zh-CN' ? 'zh' : 'en'];
+      description = [note, d.billing.verifiedAt, description].filter(Boolean).join(' · ');
+    }
     if (d.priceNote) description = (description ? description + '\n' : '') + d.priceNote[lang === 'zh-CN' ? 'zh' : 'en'];
     var url = urlOverride || d.source || ORIGIN + '/models/' + encodeURIComponent(d.p) + '/' + encodeURIComponent(d.id);
     var source = d.sota && t('sotaDetail')(d.sota.categories.map(function (key) { return t('sotaCategories')[key]; }).join(' / '), d.sota.verifiedAt);
@@ -853,7 +884,7 @@ function mountCatalog(scope) {
       (d.sota ? '<a class="sota-badge" href="' + escapeHtml(d.sota.source) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(source) + '">SOTA</a>' : '') +
       (d.traits?.openWeights ? '<span class="trait-badge" title="' + escapeHtml(t('openHelp')) + '">' + t('badgeOpen') + '</span>' : '') +
       (d.traits?.china ? '<span class="trait-badge" title="' + escapeHtml(t('chinaHelp')) + '">' + t('badgeChina') + '</span>' : '') +
-      (isFreeModel(d) ? '<span class="trait-badge free-badge">' + t('badgeFree') + '</span>' : '') +
+      billingBadge(d) +
       badges + info + '</div>' +
       (alternateRate(d) ? '<div class="task-rate">' +
         escapeHtml(alternateRate(d)) + '</div>' : '') +
@@ -1160,6 +1191,9 @@ function mountCatalog(scope) {
     ];
     for (const [key, label] of [['openWeights', 'filterOpen'], ['china', 'filterChina']]) {
       if (pkModels.some(m => typeof m.traits?.[key] === 'boolean')) rows.push([t(label), m => trait(m, key)]);
+    }
+    if (pkModels.some(m => m.billing)) {
+      rows.push([lang === 'zh-CN' ? '计费方式' : 'Billing', m => billingBadge(m) || '—']);
     }
     if (pkModels.some(alternateRate)) rows.push([t('pkPriceNote'), m => escapeHtml(alternateRate(m)) || '—']);
     const notes = pkModels.filter(m => m.priceNote);

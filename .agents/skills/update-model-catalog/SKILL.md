@@ -18,9 +18,16 @@ git diff --check
 
 第一条只抓取、校验并预览新增／移除／变更统计。用户已经要求更新时，校验通过后直接执行 `--write`，无需重复确认。第二条会重新获取最新数据并写入文件。离线回归同时指定 `--html /tmp/pi-models.html --sources-dir /tmp/snapshots`，目录下 dev、or、vercel、oa、log 对应脚本 URLS 的原始响应。
 
-完整同步在旗舰归组后按渠道刷新任务，Vercel AI Gateway 仅用于任务和能力。只更新任务时运行 `python3 -B scripts/refresh_tasks.py` 预览，再加 `--write`。离线时用 `--sources-dir` 提供 dev、or、vercel。具体型号和系列推断分开记录，规则及验证见 docs/maintenance.md「单独更新任务标签」。复核 docs/catalog-data.md 的统计，并运行 `npm run insights:snapshot`。
+完整同步在旗舰归组后按渠道刷新任务，Vercel AI Gateway 用于任务、能力和计费冲突检查。只更新任务时运行 `python3 -B scripts/refresh_tasks.py` 预览，再加 `--write`。离线时用 `--sources-dir` 提供 dev、or、vercel。具体型号和系列推断分开记录，规则及验证见 docs/maintenance.md「单独更新任务标签」。复核 docs/catalog-data.md 的统计，并运行 `npm run insights:snapshot`。
 
 写入后检查 reference/catalog-review.json 的 added、new_pi、review、conflicts、retained，按近期发布和官方公告优先核对。Pi 无变化也必须检查其他来源，不能把待核对项当作已合并。官方确认但缺少第二来源的重点型号应主动查官网模型卡、价格表、发布公告或其他平台，核实后补入带 source 的条目并重跑。按 update-sota-models 核实旗舰、发布日期和页面，核对 docs/catalog-data.md 统计。
+
+## 免费资格与计费复核
+
+1. 全量同步在合并所有渠道后执行 `scripts/billing.py`。逐条检查输出和 `reference/catalog-review.json` 中的 billing.pending、missing、counts。新增零价、证据过期、价格冲突或已消失的 ID 均要核查，不能仅凭源站数字、名称含 free、开放权重或同型号其他渠道的价格判定免费。
+2. 按精确 (provider, id) 查官方价表和 API 目录，核对地区、订阅门槛、配额、限时活动、缓存、图片、工具和非 Token 收费。只在官方明确无需付费订阅且模型调用免费时使用 free。普通请求限速可保留并注明。试用额度 quota、限时免费 limited、套餐 subscription、按量 paid、未确认 unknown 均不进入免费筛选。渠道有订阅前提时优先标套餐，优惠条件写入说明。路由浮动价使用 variable，非 Token 金额保留原币种和单位。
+3. 在 `scripts/billing-evidence.json` 维护精确 ID 清单、kind、官方 HTTPS source、实际核对日 verifiedAt、双语说明 zh/en。活动有截止日时填 endsAt。仅本次核过的 ID 可更新日期，必要时拆组。常规复核周期 30 天，限时 7 天。到期只降级待确认，不自动延长。检查原始渠道价格后再恢复被置空的字段。
+4. 只更新资格时无需刷新其他目录。保存 OpenRouter、Vercel 官方原始 JSON，运行 `python3 -B scripts/billing.py --router /tmp/or --gateway /tmp/vercel` 预览，加 `--write` 写入。复查 pending 和 diff，运行 `python3 -B -m unittest discover -s scripts`、`node --test local-insights/*.test.cjs`、`npm run insights:snapshot`，用浏览器检查免费筛选、搜索、标签来源、订阅空价。报告待确认项和核对范围，勿宣称已实测付费接口。
 
 ## 发布日期核对
 

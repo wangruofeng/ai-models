@@ -9,12 +9,12 @@ function catalogHealth({models, providers}) {
   for (const m of models) ids.set(key(m), (ids.get(key(m)) || 0) + 1);
 
   function price(m) {
-    if (subscription.has(m.p)) return null;
+    if (subscription.has(m.p) || m.billing?.kind === 'subscription') return null;
     const valid = v => Number.isFinite(v) && v >= 0;
     if ([m.in, m.out, m.cr, m.cw].some(v => v != null && v !== 'Varies' && !valid(v))) return false;
     if ([m.in, m.out].every(valid) || (m.in === 'Varies' && m.out === 'Varies')) return true;
-    const note = [m.descriptionZh, m.description, m.priceNote?.zh, m.priceNote?.en].join(' ');
-    return source(m.priceNote?.source || m.source) && /(?:[¥$￥]\s*\d|\d\s*美元|人民币[^。]*\d)/.test(note);
+    const note = [m.descriptionZh, m.description, m.priceNote?.zh, m.priceNote?.en, m.billing?.zh].join(' ');
+    return source(m.priceNote?.source || m.billing?.source || m.source) && /(?:[¥$￥]\s*\d|\d\s*美元|人民币[^。]*\d)/.test(note);
   }
   function release(m) {
     const date = m.release?.date;

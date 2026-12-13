@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 URL = 'https://pi.dev/models'
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'scripts'))
+import billing
 import catalog_sources
 import model_tasks
 import release_archive
@@ -162,6 +163,8 @@ def main():
         models.insert(index, model)
     report['sota'] = sota_audit.reconcile(models)
     vercel = catalog_sources.fetch_gateway(args.sources_dir)
+    report['billing'] = billing.update(models, feeds={'openrouter': router, 'vercel-ai-gateway': vercel})
+    print('计费核查：', report['billing'])
     report['tasks'] = model_tasks.update(models, previous, dev, router,
                                          datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat(), vercel)
     print('模型任务：', report['tasks'])
@@ -176,7 +179,7 @@ def main():
     date = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y-%m-%d')
     readme_path = ROOT / 'README.md'
     readme = readme_path.read_text()
-    note = f'最近同步：{date}。pi.dev/models 源站共 {expected} 个模型，另合并 {len(supplements)} 个多源补充条目，合计 {len(models)} 个模型、{len(providers)} 个 provider。'
+    note = f'最近同步：{date}。pi.dev/models 源站共 {expected} 个模型，另合并 {len(supplements)} 个多源补充条目，合计 {len(models)} 个模型入口、{len(providers)} 个供应商入口。同一型号在不同供应商或套餐下分别计数。'
     readme, replacements = re.subn(r'(?m)^## 数据\n\n最近同步：[^\n]*$', f'## 数据\n\n{note}', readme)
     if replacements != 1:
         raise ValueError('README 的「数据」章节需要且只能有一条同步摘要')

@@ -19,6 +19,12 @@ Gemini 4 Neon 尚未被本次 Pi 快照收录，已根据 [Google 2026-11-18 官
 
 API 地址于 2026-11-26 做了增量核对：补充 Baseten 的 Responses／Messages、Hugging Face Messages、Vertex Grok Responses，以及 Cloudflare 推荐的单模型 Chat 入口；更新失效或跳转的来源。Vertex 的 Responses 有模型与区域限制，Cloudflare 旧 `/compat` 仅保留兼容用途。完整依据和待核实项见 [本轮 API 地址记录](api-protocol-audit-2026-11-26.md)。
 
+### 免费资格与计费依据
+
+[逐项核查记录](billing-review-2026-12-13.md)覆盖原来按零价判定的全部 141 个入口。供应商、地区、套餐或模型 ID 任一不同均分开判断。[证据清单](../scripts/billing-evidence.json)按相同条款归组，每组显式列出精确 ID。只有已核实的免费入口参加免费筛选，不能从价格、模型名称或权重许可反推资格。
+
+全量同步合并主目录和补充项后运行 [billing.py](../scripts/billing.py)，复用 OpenRouter 和 Vercel 的实时价格记录检查冲突。未登记的双零价、冲突和过期条目进入 billing.pending，缺失入口列在 billing.missing。常规 30 天复核，限时 7 天复核，已知结束日更早的以结束日为准，按北京时间计。复核期限由本站设置，不代表厂商承诺。来源或渠道变化后须人工重新核对，不得自动续期。原始价保存在来源快照中，套餐和未证实的零价不参与计价。不同计价单位保留原币种及单位，动态路由显示浮动。
+
 ### 智谱 API 与 Coding Plan
 
 国际区使用 **Z.ai API**（`zai-api`）和 **Z.ai Coding Plan**（`zai`），中国区使用 **BigModel API**（`zai-api-cn`）和 **BigModel Coding Plan**（`zai-coding-cn`）。两个按量 API 的 Chat Completions 地址使用各区域域名下的 `/api/paas/v4`，Coding Plan 对应 `/api/coding/paas/v4`。各协议和对应来源可在「API 地址」中查看。

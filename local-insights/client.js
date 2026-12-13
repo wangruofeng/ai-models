@@ -93,14 +93,14 @@ function mountInsights(scope) {
     const rules = en ? {
       identity:'Known provider, nonempty name and ID, unique provider–ID pair.',
       tasks:'At least one task with an ID, inputs, outputs and source URL.',
-      price:'Nonnegative input and output rates, variable rates or a sourced monetary quote. Excludes Z.AI and Volcengine subscription channels.',
+      price:'Nonnegative input and output rates, variable rates or a sourced monetary quote. Excludes subscription-only entries.',
       release:'A valid month or day with a source URL.',
       context:'Positive integer context size for text or code generation entries.',
       traits:'Both origin and open-weight flags have explicit yes or no values.'
     } : {
       identity:'供应商已登记，名称与 ID 非空，供应商与模型 ID 组合唯一。',
       tasks:'至少一项任务有标识、输入、输出和来源网址。',
-      price:'有非负输入输出价、明确的浮动价或附来源的金额说明。排除智谱和火山方舟的指定套餐渠道。',
+      price:'有非负输入输出价、明确的浮动价或附来源的金额说明。排除按订阅套餐计费的入口。',
       release:'发布日期精确到月或日，日期有效且附有来源网址。',
       context:'仅检查标注为文本或代码生成的入口，要求上下文为正整数。',
       traits:'国产和开放权重两项均明确标注是或否。'

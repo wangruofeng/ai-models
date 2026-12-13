@@ -123,7 +123,7 @@ python3 -B scripts/release_dates.py --write
 | --- | ---: | --- |
 | 入口标识 | 20% | 供应商已登记，名称与 ID 非空，供应商与 ID 的组合唯一。重复双方均扣分 |
 | 任务标注 | 25% | 至少一项任务含标识、输入、输出与来源网址 |
-| 计费信息 | 20% | 有非负输入输出价、双向 Varies 或带来源的金额说明。排除 zai、zai-coding-cn、volcengine-coding-plan 和 volcengine-agent-plan |
+| 计费信息 | 20% | 有非负输入输出价、双向 Varies 或带来源的金额说明。排除 billing.kind 为 subscription 的入口及 zai、zai-coding-cn、volcengine-coding-plan 和 volcengine-agent-plan |
 | 发布依据 | 15% | 有效年月或完整日期，并附来源网址 |
 | 文本上下文 | 10% | 已标注文本生成或代码生成的入口具有正整数上下文 |
 | 模型属性 | 10% | 国产和开放权重均为明确的布尔值 |
