@@ -48,11 +48,9 @@
   <script defer src="navigation.js"></script>
 
   <main class="lab">
-    <img hidden src="assets/lab/summits.webp" alt="">
     <header class="lab-hero">
       <div class="lab-landscape" aria-hidden="true">
-        <img class="day" data-src="assets/sun-ridge.webp" alt="">
-        <img class="night" data-src="assets/moon-ridge.webp" alt="">
+        <img src="assets/lab/reactor.webp" alt="" fetchpriority="high">
       </div>
       <div class="content-shell">
         <h1 data-i18n="sotaPage"><span lang="zh-CN">SOTA 榜单</span><span lang="en">SOTA models</span></h1>
@@ -66,6 +64,9 @@
     <div class="content-shell sota-page">
       <div class="sota-tools">
         <div id="sota-filters" class="quick-filters"></div>
+        <select id="sota-developer" data-i18n-aria="developers">
+          <option value="" data-i18n="allDevelopers"></option>
+        </select>
         <div class="lab-sort">
           <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 4v16m-4-4 4 4 4-4m3-12h7m-7 5h5m-5 5h3"/></svg>
           <select id="sota-sort" data-i18n-aria="sortModels">

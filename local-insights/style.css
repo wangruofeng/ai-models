@@ -76,7 +76,7 @@
 .profile-tables .share-label {
   background: linear-gradient(to right, var(--provider-text) var(--share), transparent var(--share)) left bottom 4px / 100% 2px no-repeat;
 }
-.release-ref summary { cursor: pointer; width: fit-content; }
+.release-ref summary { cursor: pointer; width: fit-content; margin-inline: auto; }
 .release-ref details[open] { padding: 8px 12px; background: var(--bg-panel); overflow-wrap: anywhere; }
 .release-ref ul { margin: 8px 0; padding-inline-start: 18px; }
 #cadence-empty:empty, #range-error:empty { display: none; }
@@ -93,6 +93,14 @@ thead th { border-bottom: 1px solid var(--border); }
 .scope-grid { display: grid; grid-template-columns: 1.28fr 1fr; gap: 5%; }
 .scope-grid article { min-width: 0; }
 .scope-grid h3 { margin: 0 0 12px; font-size: 15px; }
+.task-tail summary {
+  display: flex; align-items: center; gap: 6px; width: fit-content;
+  padding-block: 9px; color: var(--provider-text); font-size: 13px;
+}
+.task-tail summary::after { content: ''; width: 12px; height: 12px; background: var(--select-chevron) center / contain no-repeat; }
+.task-tail[open] summary::after { transform: rotate(180deg); }
+.task-tail[open] summary span:first-child,
+.task-tail:not([open]) summary span:last-child { display: none; }
 .scope-bar {
   display: grid; align-items: center; grid-template-columns: minmax(105px, 35%) 1fr 46px 54px;
   gap: 8px; padding: 6px 0; font-size: 13px; font-variant-numeric: tabular-nums;
@@ -159,23 +167,26 @@ thead th { border-bottom: 1px solid var(--border); }
   .health-meter { grid-column: 2/-1; grid-row: 2; height: 4px; }
 }
 
-/* 统计标签和发布表格共用列起点，间距只留在列尾。 */
-#release-cadence { --date-col: calc(100% / 3); --gap-col: calc(100% / 3); }
+/* 统计、表头和数据行共用对称列宽，让中列始终位于模块中心。 */
+#release-cadence { --side-col: 33.333333%; --column-gap: 16px; }
 .cadence-summary {
   display: grid;
-  grid-template-columns: var(--date-col) minmax(0, 1fr) var(--gap-col);
+  grid-template-columns: var(--side-col) minmax(0, 1fr) var(--side-col);
   padding-block: 20px;
   align-items: end;
 }
 .release-table { table-layout: fixed; }
-.release-table th:first-child { width: var(--date-col); }
-.release-table th:last-child { width: var(--gap-col); }
+.release-table th:is(:first-child, :last-child) { width: var(--side-col); }
 .release-table :is(th, td), .cadence-summary > div {
-  padding-inline: 0 16px;
+  padding-inline: 0;
+  text-align: left;
   overflow-wrap: anywhere;
 }
-.release-table :is(th, td):last-child, .cadence-summary > div:last-child { padding-inline-end: 0; }
+.release-table :is(th, td):nth-child(2), .cadence-summary > div:nth-child(2) {
+  padding-inline: var(--column-gap);
+  text-align: center;
+}
+.release-table :is(th, td):last-child, .cadence-summary > div:last-child { text-align: right; }
 @media (max-width: 600px) {
-  #release-cadence { --date-col: 29%; --gap-col: 25%; }
-  .release-table :is(th, td), .cadence-summary > div { padding-inline-end: 8px; }
+  #release-cadence { --side-col: 28%; --column-gap: 8px; }
 }

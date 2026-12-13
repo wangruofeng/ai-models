@@ -206,6 +206,28 @@ async function check(browser, width, lang, theme) {
     assert.deepEqual(new Set(await p.locator('.sota-card code').allTextContents()), new Set(filtered.map(m => m.id)));
   }
   await viewportFits();
+  const company = 'OpenAI';
+  const companyCards = cards.filter(m => m.sota.display.developer === company);
+  await choose('sota-developer', company);
+  assert.equal(new URL(p.url()).searchParams.get('developer'), company);
+  assert.equal(await p.innerText('#developer-count'), '1');
+  assert.equal(await p.innerText('#lab-count'), String(companyCards.length));
+  assert.deepEqual(new Set(await p.locator('.sota-card code').allTextContents()), new Set(companyCards.map(m => m.id)));
+  const images = companyCards.filter(m => m.sota.categories.includes('image'));
+  assert.equal(await p.textContent('[data-capability=image] small'), String(images.length));
+  await p.click('[data-capability=image]');
+  await p.reload();
+  await p.waitForSelector('#sota-filters button');
+  assert.equal(await p.inputValue('#sota-developer'), company);
+  assert.equal(await p.innerText('#lab-count'), String(images.length));
+  await p.click('#sota-view-toggle');
+  assert.deepEqual(await p.locator('.sota-card code').allTextContents(), images.map(m => m.id));
+  await viewportFits();
+  await choose('sota-developer', '');
+  await p.click('[data-capability=all]');
+  assert.equal(new URL(p.url()).searchParams.has('developer'), false);
+  assert.equal(new URL(p.url()).searchParams.has('capability'), false);
+  assert.equal(await p.locator('.sota-card').count(), cards.length);
   assert.deepEqual(errors,[]);
   console.log(width,lang,theme,providers.length,marked.length,cards.length);
   await p.close();

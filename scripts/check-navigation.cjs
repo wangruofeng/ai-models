@@ -24,9 +24,9 @@ async function check(browser, width) {
     assert(await side.evaluate(node => node.isConnected));
   }
   await open('sota', '.sota-card');
-  assert.equal(count('moon-ridge.webp'), 0);
+  await page.waitForSelector('.lab-landscape img.image-loaded');
   await page.click('#theme-toggle');
-  await page.waitForSelector('.night.image-loaded');
+  assert.equal(count('reactor.webp'), 1);
   await open('about', '#intro-preview img');
   await open('insights', '.health-ring');
   assert.equal(await page.locator('.health-parts li').count(), 0);
@@ -66,6 +66,20 @@ async function check(browser, width) {
   const lang = await page.getAttribute('html', 'lang');
   await page.click('#lang-toggle');
   assert.notEqual(await page.getAttribute('html', 'lang'), lang);
+  const workspace = page.locator('.breadcrumb a[data-nav=workspace]');
+  if (await workspace.isVisible()) {
+    for (const [key, selector] of Object.entries({
+      sota: '.sota-card', releases: '#releases-view', compare: '#compare-view',
+      api: '#api-view', insights: '.health-ring', changelog: '.changelog-page', about: '#intro-preview img'
+    })) {
+      await open(key, selector);
+      if (key === 'about') await workspace.press('Enter');
+      else await workspace.click();
+      await page.waitForSelector('#models-tbody img');
+      assert.equal(await page.getAttribute('[data-route][aria-current]', 'data-route'), 'catalog');
+      assert(await side.evaluate(node => node.isConnected));
+    }
+  }
   await page.goto(new URL('about.html', origin).href);
   await page.waitForSelector('#intro-preview img');
   await page.keyboard.press('Control+k');

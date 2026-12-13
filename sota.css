@@ -1,4 +1,4 @@
-/* 榜单复用工作台主题，页头随主题切换日景和夜景。 */
+/* 榜单复用工作台主题。 */
 .lab {
   container-type: inline-size;
   --face: linear-gradient(130deg, color-mix(in srgb, var(--tint) 45%, var(--bg-panel)), var(--bg-panel));
@@ -10,17 +10,13 @@
 
 .lab-hero { display: flex; height: 216px; align-items: center; position: relative; isolation: isolate; overflow: hidden; }
 .lab-landscape {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  --ridge-position: 68% center;
-  mask-image: linear-gradient(90deg, transparent 12%, #000 57%);
+  position: absolute; inset: 0 0 0 40%; z-index: -1; pointer-events: none;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse 49% 50%, rgb(91 155 255 / 15%), transparent);
 }
 .lab-landscape img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: var(--ridge-position);
-  transition: opacity .5s ease;
+  width: 100%; height: 100%; max-height: 196px; object-fit: contain;
 }
-[data-theme=dark] .lab-landscape:has(.night.image-loaded) .day,
-html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opacity: 0; }
 .lab-hero .content-shell { padding-bottom: 8px; }
 .lab-hero h1 { font-size: 46px; margin-block: 0 18px; letter-spacing: -1.5px; }
 .lab-summary, .lab-summary > span { display: flex; align-items: center; color: var(--text-3); }
@@ -38,7 +34,9 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
 .sota-tools .view-switch [aria-pressed=true] {
   background: color-mix(in srgb, var(--tint) 72%, var(--bg-panel));
 }
-.lab-sort { margin-left: auto; display: flex; align-items: center; height: 33px; font-size: 13px; color: var(--text-2); }
+#sota-developer-dropdown { margin-left: auto; font-size: 13px; color: var(--text-2); }
+#sota-developer-dropdown .select-control { height: 33px; }
+.lab-sort { display: flex; align-items: center; height: 33px; font-size: 13px; color: var(--text-2); }
 .lab-sort > .ic { display: none; }
 .lab-sort .select-control { height: 33px; }
 .lab-sort, .view-switch { flex: none; }
@@ -54,17 +52,13 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
   border-color: color-mix(in srgb, var(--provider-text) 26%, var(--border));
 }
 [data-view=grid] .sota-event .sota-card:has(:focus-visible) { border-color: var(--provider-text); }
-/* 四列三行的水墨山景，白底随卡片底色融合。 */
 .form {
-  position: absolute; z-index: -1; pointer-events: none; top: 50%; right: 12px; translate: 0 -50%;
-  width: min(33%, 128px); aspect-ratio: 1;
-  background: url("assets/lab/summits.webp") var(--summit) / 400% 300% no-repeat;
-  mix-blend-mode: multiply;
+  position: absolute; z-index: -1; pointer-events: none; top: 50%; translate: 0 -50%;
+  width: min(28%, 106px); right: 5%; aspect-ratio: 1; object-fit: contain;
+  filter: drop-shadow(0 7px 6px #18295d24) hue-rotate(var(--shift, 0deg));
 }
-[data-theme=dark] .form { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg); }
 @media (prefers-reduced-motion: no-preference) {
   .form { transition: scale .4s ease, opacity .3s ease; }
-  .lab:has(> img.image-loaded) .form { animation: image-in .4s ease-out; }
   .sota-card:hover .form { scale: 1.04; opacity: .82; }
 }
 .sota-card header, .sota-card footer { display: flex; align-items: center; color: var(--text-2); gap: 10px; }
@@ -92,31 +86,35 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
 [data-view=list] .sota-card footer { margin: 0; border: 0; padding: 0; flex-wrap: wrap; }
 @container (max-width: 1240px) {
   .sota-card { padding: 20px; }
-  .form { right: 9px; }
 }
 @container (max-width: 1020px) {
   .sota-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .lab-landscape { mask-image: linear-gradient(90deg, transparent 24%, #000 63%); }
+  .lab-landscape { left: max(42%, 266px); }
   #lab-order { display: none; }
 }
 @container (max-width: 900px) {
-  .quick-filters { gap: 14px; }
+  .sota-tools { height: auto; flex-wrap: wrap; }
+  .quick-filters { flex-basis: 100%; gap: 14px; }
+  #sota-developer-dropdown { margin-left: 0; margin-right: auto; }
   [data-view=list] .sota-card { display: flex; align-items: stretch; }
 }
 @media(max-width: 760px) {
   .lab-hero { height: 154px; }
-  .lab-landscape {
-    --ridge-position: 65% center;
-    mask-image: linear-gradient(90deg, transparent max(158px, 36%), #000 72%);
+  .lab-landscape { left: max(42%, 168px); }
+  .lab-landscape img {
+    height: clamp(90px, 26vw, 138px); object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, #000 17% 83%, transparent);
   }
-  html[lang=en] .lab-landscape { mask-image: linear-gradient(90deg, transparent max(190px, 36%), #000 75%); }
+  html[lang=en] .lab-landscape { left: max(42%, 205px); }
   .lab-hero .content-shell { padding-bottom: 10px; }
   .lab-hero h1 { font-size: 31px; margin: 8px 0 15px; letter-spacing: -1px; }
   .lab-summary, .lab-summary > span { font-size: 11.5px; gap: 5px; }
   .lab-summary b { font-size: 14px; }
   .lab-summary { gap: 15px; }
-  .sota-tools, .quick-filters button { height: 46px; min-height: 46px; }
-  .sota-tools { margin-bottom: 15px; gap: 7px; }
+  .quick-filters button { height: 46px; min-height: 46px; }
+  .sota-tools { margin-bottom: 15px; gap: 10px; }
+  .quick-filters { justify-content: space-between; }
+  #sota-developer-dropdown { max-width: calc(100% - 100px); }
   .sota-tools small { display: none; }
   .sota-tools [data-capability=all] small { display: block; font-size: 10px; padding: 0 4px; }
   .sota-tools .view-switch, .lab-sort { border: 0; padding: 0; background: transparent; margin: 0; }
@@ -141,15 +139,6 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
 }
 @media(max-width: 690px) {
   .sota-cards { grid-template-columns: minmax(0,1fr); }
-}
-@media(max-width: 430px) {
-  html[lang=en] .sota-tools { height: auto; flex-wrap: wrap; gap: 12px; }
-  html[lang=en] .quick-filters { flex-basis: 100%; justify-content: space-between; }
-  html[lang=en] .lab-sort { margin: 0 auto 0 0; width: auto; }
-  html[lang=en] .lab-sort .dropdown { position: static; }
-  html[lang=en] .lab-sort .select-control { opacity: 1; padding: 0 8px 0 11px; }
-  html[lang=en] .lab-sort > .ic { display: none; }
-  html[lang=en] .view-switch button { width: 32px; height: 32px; }
 }
 @media(max-width: 380px) {
   .quick-filters { gap: 11px; }

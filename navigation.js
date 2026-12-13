@@ -75,7 +75,7 @@ const catalogNav = (() => {
   const menuButton = `<button id="nav-menu" data-hint="menu" aria-expanded="false" aria-controls="nav-links">${icon('menu')}</button>`;
   const searchButton = `<button data-search data-hint="find">${icon('search')}</button>`;
   const crumb = `<button id="collapse" data-hint="collapse" aria-keyshortcuts="Meta+B">${icon('panel')}</button>
-    <span class="breadcrumb"><span data-nav="workspace"></span>${icon('chevron')}<strong id="current-view"></strong></span>
+    <span class="breadcrumb"><a href="index.html" data-nav="workspace"></a>${icon('chevron')}<strong id="current-view"></strong></span>
     <span id="verified" hidden>${icon('clock')}<span data-nav="verified"></span><time></time></span>`;
   nav.innerHTML = `<div class="nav-bar">
     ${menuButton}${logo}${crumb}

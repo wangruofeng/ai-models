@@ -166,16 +166,23 @@ function mountInsights(scope) {
     $('scope-summary').textContent = en
       ? `${number(total)} entries · ${counts.size} tasks · ${number(sum('sota'))} SOTA · ${pending} unclassified. An entry can support several tasks.`
       : `${number(total)} 个入口，覆盖 ${counts.size} 项任务，含 ${number(sum('sota'))} 个旗舰入口，${pending} 个入口待分类。同一入口可支持多项任务。`;
-    function bars(title, values) {
-      return '<h3>' + title + '</h3>' + values.map(([name, count]) => {
+    function bars(values) {
+      return values.map(([name, count]) => {
         const share = total ? 100 * count / total : 0;
         return `<div class="scope-bar"><span>${esc(name)}</span><i style="--share:${share}%"></i><b>${number(count)}</b><small>${share.toFixed(1)}%</small></div>`;
       }).join('');
     }
     const tasks = [...counts].sort((a,b) => b[1] - a[1]).map(([id, n]) => [taxonomy.label(id), n]);
-    $('task-bars').innerHTML = bars(en ? 'Entries by task' : '各任务入口数', tasks) +
-      (tasks.length ? '' : '<p class="insight-note">' + (en ? 'No classified entries.' : '暂无已分类入口。') + '</p>');
-    $('coverage-bars').innerHTML = bars(en ? 'Data coverage' : '数据完整度', [
+    const limit = 5;
+    const remaining = tasks.length - limit;
+    const more = en ? `Show ${remaining} more ${remaining === 1 ? 'task' : 'tasks'}` : `展开剩余 ${remaining} 项任务`;
+    $('task-bars').innerHTML = `<h3>${en ? 'Entries by task' : '各任务入口数'}</h3>` +
+      (tasks.length ? bars(tasks.slice(0, limit)) : '<p class="insight-note">' + (en ? 'No classified entries.' : '暂无已分类入口。') + '</p>') +
+      (remaining > 0 ? `<details class="task-tail">
+        <summary><span>${more}</span><span>${en ? 'Show less' : '收起'}</span></summary>
+        ${bars(tasks.slice(limit))}
+      </details>` : '');
+    $('coverage-bars').innerHTML = `<h3>${en ? 'Data coverage' : '数据完整度'}</h3>` + bars([
       [en ? 'Task labels' : '任务标注', sum('classified')],
       [en ? 'Release date' : '发布日期', sum('dated')],
       [en ? 'Context size' : '上下文长度', sum('context')],

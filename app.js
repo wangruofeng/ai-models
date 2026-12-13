@@ -8,13 +8,7 @@ function mountCatalog(scope) {
   const icon = catalogNav.icon;
   var view = 'catalog';
   var sotaView = 'grid';
-  function loadLandscape() {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'night' : 'day';
-    const img = document.querySelector('.lab-landscape .' + theme);
-    if (!img.hasAttribute('src')) img.src = img.dataset.src;
-  }
   if (sotaList) {
-    loadLandscape();
     try { if (localStorage.getItem('pi-sota-view') === 'list') sotaView = 'list'; } catch {}
     $('sota-sort').onchange = renderSotaPage;
     $('sota-grid').onclick = () => setSotaView('grid');
@@ -102,7 +96,7 @@ function mountCatalog(scope) {
       archived: 'Archived', archiveHint: 'No longer in this catalog. Showing the last recorded context window.',
       archiveError: 'Archive unavailable. Showing the current catalog only.', releaseSource: 'Release source',
       secondarySource: 'Secondary source', releaseEmpty: 'No matching models', releaseDays: n => n === 1 ? '1 day later' : n + ' days later',
-      developers: 'developers', latest: 'Newest first', earliest: 'Oldest first',
+      developers: 'developers', allDevelopers: 'All developers', latest: 'Newest first', earliest: 'Oldest first',
       byDev: 'Developer', sortModels: 'Sort models', sotaGrid: 'Card view', all: 'All',
       pageSize: 'Rows per page', previous: 'Previous page', next: 'Next page',
       addModels: 'Add models', diffOnly: 'Differences only', estimate: 'Usage estimate',
@@ -176,7 +170,7 @@ function mountCatalog(scope) {
       sotaPageSource: 'Official source',
       sotaPageReleaseUnknown: 'Release date unknown',
       sotaPageLoading: 'Loading models…',
-      sotaPageEmpty: 'No first-party SOTA models available.',
+      sotaPageEmpty: 'No flagship models match these filters.',
       sotaDetail: function (categories, date) { return 'Flagship: ' + categories + ' · Verified ' + date; },
       contextUnknown: 'Unknown',
       contextSelected: function (n) { return n + ' selected'; },
@@ -220,7 +214,7 @@ function mountCatalog(scope) {
       archived: '已归档', archiveHint: '已移出当前目录，仅展示最后收录的上下文。',
       archiveError: '归档加载失败，当前仅展示在库型号。', releaseSource: '发布来源',
       secondarySource: '第三方来源', releaseEmpty: '没有匹配的型号', releaseDays: n => '间隔 ' + n + ' 天',
-      developers: '研发方', latest: '最新发布', earliest: '最早发布', byDev: '按研发方',
+      developers: '研发方', allDevelopers: '全部研发方', latest: '最新发布', earliest: '最早发布', byDev: '按研发方',
       sortModels: '模型排序', sotaGrid: '卡片视图', all: '全部',
       pageSize: '每页条数', previous: '上一页', next: '下一页',
       addModels: '添加模型', diffOnly: '只看差异', estimate: '用量估算',
@@ -294,7 +288,7 @@ function mountCatalog(scope) {
       sotaPageSource: '官方依据',
       sotaPageReleaseUnknown: '发布日期未知',
       sotaPageLoading: '正在读取模型…',
-      sotaPageEmpty: '暂无原厂 SOTA 模型。',
+      sotaPageEmpty: '暂无符合当前筛选条件的旗舰模型。',
       sotaDetail: function (categories, date) { return '旗舰能力：' + categories + ' · 核对日期：' + date; },
       contextUnknown: '未知',
       contextSelected: function (n) { return '已选 ' + n + ' 项'; },
@@ -634,12 +628,38 @@ function mountCatalog(scope) {
   }
 
   var capability = 'all';
+  function initSotaFilters() {
+    const picker = $('sota-developer');
+    const names = new Set(data.models.filter(m => m.sota?.display).map(m => m.sota.display.developer));
+    for (const name of [...names].sort((a, b) => a.localeCompare(b, 'en'))) {
+      picker.add(new Option(name, name));
+    }
+    const params = new URLSearchParams(location.search);
+    const developer = params.get('developer');
+    picker.value = names.has(developer) ? developer : '';
+    picker.dropdown.sync();
+    const requested = params.get('capability');
+    if (Object.hasOwn(t('sotaCategories'), requested)) capability = requested;
+    picker.onchange = applySotaFilters;
+  }
+
+  function applySotaFilters() {
+    const url = new URL(location.href);
+    const developer = $('sota-developer').value;
+    if (developer) url.searchParams.set('developer', developer);
+    else url.searchParams.delete('developer');
+    if (capability !== 'all') url.searchParams.set('capability', capability);
+    else url.searchParams.delete('capability');
+    history.replaceState(history.state, '', url);
+    renderSotaPage();
+  }
+
   var sotaFilters = document.getElementById('sota-filters');
   if (sotaFilters) sotaFilters.addEventListener('click', function (event) {
     var button = event.target.closest('[data-capability]');
     if (!button || !data) return;
     capability = button.dataset.capability;
-    renderSotaPage();
+    applySotaFilters();
     sotaFilters.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
   });
 
@@ -652,29 +672,39 @@ function mountCatalog(scope) {
     return model.sota.categories.map(key => '<span>' + t('sotaCategories')[key] + '</span>').join('');
   }
 
+  // 同一开发方在不同筛选、排序下使用固定装置和配色。
+  const sotaArtwork = new Map(Object.entries({
+    OpenAI: ['gyro'], 'Google Gemini': ['prism'], MiniMax: ['pulse'], 'Z.ai': ['matrix'],
+    Anthropic: ['amber'], DeepSeek: ['quantum'], Meta: ['infinity'], xAI: ['singularity'],
+    Qwen: ['octahedron'], NVIDIA: ['circuit'], Mistral: ['knot'], StepFun: ['layers'],
+    ByteDance: ['ribbon'], Kimi: ['iris'], Meituan: ['gold'], Cohere: ['star'],
+    Tencent: ['matrix', 38], Xiaomi: ['pulse', 35], inclusionAI: ['octahedron', -70],
+  }));
+
   function renderSotaPage() {
     if (!data) return;
     const order = $('sota-sort').value;
     const all = data.models.filter(m => m.sota?.display)
       .sort((a, b) => (b.release?.date || '').localeCompare(a.release?.date || ''));
-    // 按默认顺序分配山景，切换分类或排序时保留每个模型的图案。
-    const summits = new Map(all.map((m, i) => [m, `${i % 4 * 100 / 3}% ${Math.floor(i / 4) % 3 * 50}%`]));
-    $('lab-count').textContent = all.length;
-    $('developer-count').textContent = new Set(all.map(m => m.sota.display.developer)).size;
+    const developer = $('sota-developer').value;
+    const scoped = developer ? all.filter(m => m.sota.display.developer === developer) : all;
     $('lab-order').textContent = order === 'latest' && lang === 'zh-CN' ? '按发布时间倒序' : $('sota-sort').selectedOptions[0].textContent;
     const matches = (model, key) => key === 'all' || model.sota.categories.includes(key);
     sotaFilters.innerHTML = Object.entries({ all: t('all'), ...t('sotaCategories') }).map(([key, label]) =>
-      `<button data-capability="${key}" aria-pressed="${capability === key}">${label}<small>${all.filter(m => matches(m, key)).length}</small></button>`
+      `<button data-capability="${key}" aria-pressed="${capability === key}">${label}<small>${scoped.filter(m => matches(m, key)).length}</small></button>`
     ).join('');
-    const entries = all.filter(m => matches(m, capability));
+    const entries = scoped.filter(m => matches(m, capability));
+    $('lab-count').textContent = entries.length;
+    $('developer-count').textContent = new Set(entries.map(m => m.sota.display.developer)).size;
     if (order === 'earliest') entries.sort((a, b) => (a.release?.date || '9999').localeCompare(b.release?.date || '9999'));
     if (order === 'developer') entries.sort((a, b) => a.sota.display.developer.localeCompare(b.sota.display.developer, lang));
     const cards = entries.map(m => {
       const { release, sota, id } = m;
+      const [art, shift = 0] = sotaArtwork.get(sota.display.developer) || ['gyro'];
       const date = release ? `<a href="${escapeHtml(release.source)}" target="_blank" rel="noopener noreferrer"><time datetime="${escapeHtml(release.date)}">${escapeHtml(release.date)}</time></a>` : t('sotaPageReleaseUnknown');
       const info = t('sotaDetail')(sota.categories.map(key => t('sotaCategories')[key]).join(' / '), sota.verifiedAt);
       return `<li class="sota-event"><article class="sota-card" data-provider="${escapeHtml(m.p)}">
-        <span class="form" aria-hidden="true" style="--summit:${summits.get(m)}"></span>
+        <img class="form" alt="" loading="lazy" decoding="async" src="assets/lab/${art}.webp" style="--shift:${shift}deg">
         <header>${brandIcon(modelBrand(m) || sota.display.brand)} ${escapeHtml(sota.display.developer)}${date}</header>
         <div class="sota-main"><h2><a href="index.html?model=${encodeURIComponent(id)}" title="${escapeHtml(id)}">${modelTitle(m)}</a></h2>
           <code>${escapeHtml(id)}</code><div class="sota-capabilities">${capabilities(m)}</div>
@@ -923,6 +953,15 @@ function mountCatalog(scope) {
   }
 
   function bindCatalogTools() {
+    // 键盘切换到部分可见的筛选项时，只滚动筛选栏，避免页面跳动。
+    const quickFilters = document.querySelector('.catalog-tools .quick-filters');
+    quickFilters.addEventListener('focusin', ({ target }) => {
+      if (!target.matches('[data-quick], #task-filter > summary')) return;
+      const bar = quickFilters.getBoundingClientRect();
+      const item = target.getBoundingClientRect();
+      if (item.left < bar.left) quickFilters.scrollLeft += Math.floor(item.left - bar.left);
+      else if (item.right > bar.right) quickFilters.scrollLeft += Math.ceil(item.right - bar.right);
+    });
     var advanced = document.getElementById('advanced');
     // 手机复用同一组输入控件，避免两套筛选状态不同步。
     const mobile = matchMedia('(max-width: 840px)');
@@ -1485,7 +1524,6 @@ function mountCatalog(scope) {
       var current = document.documentElement.dataset.theme || 'auto';
       var next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      if (sotaList) loadLandscape();
       try { localStorage.setItem('pi-theme', next); } catch (err) { /* ignore */ }
       refreshToggleLabels();
     });
@@ -1732,6 +1770,7 @@ function mountCatalog(scope) {
       data = json;
       if (sotaList) {
         catalogNav.secondary(data, signal);
+        initSotaFilters();
         renderSotaPage();
         return;
       }

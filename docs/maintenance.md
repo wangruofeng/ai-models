@@ -34,8 +34,7 @@ Cloudflare Pages 直接连接 GitHub 仓库，推送到 `main` 后自动部署�
 ├── dropdown.css    # 触发器、弹层和选项的公共样式
 ├── assets/check.svg # 对比、多选、单选和复制成功共用的对号
 ├── sota.css        # 榜单内容区配色与响应式布局
-├── assets/sun-ridge.webp、moon-ridge.webp # 榜单日景和夜景页头
-├── assets/lab/summits.webp # 榜单卡片山景图，四列三行
+├── assets/lab/ # 榜单能量核心页头和各开发方的透明装置插画
 ├── api-examples.js # 本地生成接入示例
 ├── navigation.js   # 五个入口共用的导航、收藏和计数
 ├── router.js       # 局部导航、页面依赖及事件清理
