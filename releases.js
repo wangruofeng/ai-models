@@ -1,5 +1,5 @@
 // 发布历史以供应商和完整模型 ID 区分入口，沿用目录里的报价和 PK 选择。
-function createReleaseHistory({data, $, t, escapeHtml: esc, brandIcon, providerName, favoriteButton,
+function createReleaseHistory({signal, data, $, t, escapeHtml: esc, brandIcon, providerName, favoriteButton,
   orderProviders, modelDetails, modelPrice, priceLabel, formatContext, pkControl}) {
   const providers = new Map(data.providers.map(p => [p.name, []]));
   for (const m of data.models) providers.get(m.p).push(m);
@@ -16,10 +16,8 @@ function createReleaseHistory({data, $, t, escapeHtml: esc, brandIcon, providerN
   const currentView = () => !$('releases-view').hidden;
 
   // 只在首次进入时读取历史记录。与当前目录重合时以当前条目为准。
-  fetch('release-archive.json', {cache: 'no-cache'}).then(response => {
-    if (!response.ok) throw new Error('Archive unavailable');
-    return response.json();
-  }).then(records => {
+  loadCatalogJSON('release-archive.json').then(records => {
+    if (signal.aborted) return;
     for (const entry of records) {
       if (!providers.has(entry.p)) providers.set(entry.p, []);
       const models = providers.get(entry.p);
@@ -28,14 +26,14 @@ function createReleaseHistory({data, $, t, escapeHtml: esc, brandIcon, providerN
       models.push(entry);
     }
     if (currentView()) render();
-  }).catch(() => { $('release-warning').hidden = false; });
+  }).catch(() => { if (!signal.aborted) $('release-warning').hidden = false; });
 
   function arrange() {
     if (picker.open) picker.dropdown.close();
     const parent = compact.matches ? picker.querySelector('.release-popup') : $('release-sidebar');
     parent.append($('release-directory'));
   }
-  compact.addEventListener('change', arrange);
+  compact.addEventListener('change', arrange, {signal});
   arrange();
   picker.addEventListener('toggle', () => {
     if (picker.open) vendorSearch.focus({preventScroll: true});

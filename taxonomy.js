@@ -9,6 +9,7 @@ const taxonomy = (() => {
     ['向量与检索', 'Retrieval', ['embedding', 'rerank', 'code-search']],
     ['专用接口', 'Specialized', ['code-editing', 'moderation', 'extraction', 'summarization', 'tool-selection', 'routing']]
   ];
+  const taskGroups = new Map(groups.flatMap(group => group[2].map(id => [id, group])));
   const names = {
     'text-generation': ['对话与写作', 'Text generation', '对话', '写作', '文本生成', 'chat'],
     'code-generation': ['代码生成', 'Code generation', '编程', '代码', 'coding', '生成代码', '写代码', '代码编写', 'generate code', 'programming'],
@@ -119,12 +120,24 @@ const taxonomy = (() => {
     return restored;
   }
   function render(models, s) {
-    const eligible = models.filter(m => matches(m, s, true));
+    // 每个模型在每个任务和分组中至多计一次，输入输出仍须匹配同一条路径。
+    const counts = new Map();
+    for (const model of models) {
+      if (!matches(model, s, true)) continue;
+      const seen = new Set();
+      if (!model.tasks?.length) seen.add('unknown');
+      for (const path of model.tasks || []) {
+        if (!matchingPath(path, s, true)) continue;
+        seen.add(path.id);
+        seen.add(taskGroups.get(path.id));
+      }
+      for (const key of seen) counts.set(key, (counts.get(key) || 0) + 1);
+    }
     const zh = document.documentElement.lang === 'zh-CN';
     function choice(k, ids, title, group=false) {
       const selected = ids.every(id => s[k].includes(id));
-      const scoped = {...s, tasks:ids};
-      const count = k === 'tasks' ? eligible.filter(m => matches(m, scoped)).length : null;
+      const key = group ? taskGroups.get(ids[0]) : ids[0];
+      const count = k === 'tasks' ? counts.get(key) || 0 : null;
       return '<button type="button" data-facet="'+k+'" data-values="'+ids.join(',')+'" aria-pressed="'+selected+'"'+
         (group ? ' class="task-group"' : '')+(count === 0 && !selected ? ' disabled' : '')+'>'+title+
         (count === null ? '' : '<small>'+count+'</small>')+'</button>';

@@ -19,8 +19,8 @@
   object-fit: cover; object-position: var(--ridge-position);
   transition: opacity .5s ease;
 }
-[data-theme=dark] .lab-landscape .day,
-html:not([data-theme=dark]) .lab-landscape .night { opacity: 0; }
+[data-theme=dark] .lab-landscape:has(.night.image-loaded) .day,
+html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opacity: 0; }
 .lab-hero .content-shell { padding-bottom: 8px; }
 .lab-hero h1 { font-size: 46px; margin-block: 0 18px; letter-spacing: -1.5px; }
 .lab-summary, .lab-summary > span { display: flex; align-items: center; color: var(--text-3); }

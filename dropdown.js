@@ -103,6 +103,7 @@ class CatalogDropdown {
   }
 
   show() {
+    if (!this.root.isConnected) return;
     CatalogDropdown.closeOutside(this.root);
     CatalogDropdown.expanded.add(this);
     if (this.select) this.renderChoices();
@@ -198,7 +199,6 @@ class CatalogDropdown {
   }
 }
 
-CatalogDropdown.mount();
 for (const type of ['pointerdown', 'focusin']) {
   document.addEventListener(type, event => CatalogDropdown.closeOutside(event.target), true);
 }

@@ -1,5 +1,6 @@
-(function () {
+function mountAbout(scope) {
   'use strict';
+  const {signal, listen} = scope;
   var lang = /^zh/i.test(navigator.language) ? 'zh-CN' : 'en';
   try { lang = localStorage.getItem('pi-lang') || lang; } catch (e) {}
   var view = 'price';
@@ -66,12 +67,12 @@
     document.querySelector('.preview-tabs').setAttribute('aria-label', en ? 'Preview content' : '预览内容');
     renderPreview();
   }
-  document.getElementById('lang-toggle').addEventListener('click', function () {
+  listen(document.getElementById('lang-toggle'), 'click', function () {
     lang = lang === 'en' ? 'zh-CN' : 'en';
     try { localStorage.setItem('pi-lang', lang); } catch (e) {}
     applyLanguage();
   });
-  document.getElementById('theme-toggle').addEventListener('click', function () {
+  listen(document.getElementById('theme-toggle'), 'click', function () {
     var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('pi-theme', next); } catch (e) {}
@@ -111,13 +112,15 @@
     });
   });
   applyLanguage();
-  fetch('data.json').then(function (response) { if (!response.ok) throw Error('HTTP ' + response.status); return response.json(); }).then(function (data) {
-    catalogNav.secondary(data);
+  loadCatalogJSON('data.json').then(function (data) {
+    if (signal.aborted) return;
+    catalogNav.secondary(data, signal);
     models = data.models;
     document.getElementById('intro-model-count').textContent = models.length.toLocaleString(lang);
     document.getElementById('intro-provider-count').textContent = data.providers.length;
     renderPreview();
   }).catch(function () {
+    if (signal.aborted) return;
     document.getElementById('intro-preview').innerHTML = '<tr><td colspan="3">' + (lang === 'en' ? 'Preview unavailable. Please open the full catalog.' : '预览暂时不可用，请打开完整目录。') + '</td></tr>';
   });
-})();
+}

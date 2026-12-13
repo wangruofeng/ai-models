@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-  <script src="insights-mode.js"></script>
+  <link rel="preload" as="fetch" href="data.json" crossorigin>
+  <script defer src="insights-mode.js"></script>
+  <script defer src="catalog-data.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>关于项目 — 模型图鉴</title>
@@ -30,7 +32,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-copy="skip">跳到正文</a>
-  <nav class="sticky-nav" data-page="about"><script src="navigation.js"></script></nav>
+  <nav class="sticky-nav" data-page="about"></nav>
+  <script defer src="navigation.js"></script>
   <main id="main">
     <header class="page-intro">
       <div class="content-shell">
@@ -94,6 +97,7 @@
     </div>
   </main>
   <footer class="wrap footer"><span>© 2026 <a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer">wangruofeng</a></span><div><a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer" data-copy="blog">博客</a><a href="https://x.com/oneruofeng" target="_blank" rel="noopener noreferrer" aria-label="X @oneruofeng"><svg class="footer-x-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><span data-copy="source">基础数据来自</span><a href="https://pi.dev/models" target="_blank" rel="noopener noreferrer">Pi</a></div></footer>
-  <script src="about.js"></script>
+  <script defer src="about.js"></script>
+  <script defer src="router.js"></script>
 </body>
 </html>

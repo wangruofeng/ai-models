@@ -1,13 +1,20 @@
 /* Model Catalog — 数据加载、筛选、渲染与多语言 */
-(function () {
+function mountCatalog(scope) {
   'use strict';
+  const {signal, listen} = scope;
 
   var sotaList = document.getElementById('sota-models');
   const $ = id => document.getElementById(id);
   const icon = catalogNav.icon;
   var view = 'catalog';
   var sotaView = 'grid';
+  function loadLandscape() {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'night' : 'day';
+    const img = document.querySelector('.lab-landscape .' + theme);
+    if (!img.hasAttribute('src')) img.src = img.dataset.src;
+  }
   if (sotaList) {
+    loadLandscape();
     try { if (localStorage.getItem('pi-sota-view') === 'list') sotaView = 'list'; } catch {}
     $('sota-sort').onchange = renderSotaPage;
     $('sota-grid').onclick = () => setSotaView('grid');
@@ -58,8 +65,8 @@
     var syncBackToTop = function () {
       backToTop.classList.toggle('is-visible', window.pageYOffset > 400);
     };
-    window.addEventListener('scroll', syncBackToTop, { passive: true });
-    window.addEventListener('resize', syncBackToTop);
+    listen(window, 'scroll', syncBackToTop, { passive: true });
+    listen(window, 'resize', syncBackToTop);
     syncBackToTop();
     backToTop.addEventListener('click', function () {
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -512,6 +519,7 @@
       exchangeError = true;
     } finally {
       clearTimeout(timeout);
+      if (signal.aborted) return;
       exchangeLoading = false;
       updateCurrencyUI();
       if (data) render();
@@ -584,10 +592,8 @@
 
   function loadProviderDirectory() {
     if (!providerDirectoryRequest) {
-      providerDirectoryRequest = fetch('provider-apis.json').then(function (response) {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      }).then(function (providers) {
+      providerDirectoryRequest = loadCatalogJSON('provider-apis.json').then(function (providers) {
+        if (signal.aborted) return;
         providerDetails = new Map(providers.map(function (provider) { return [provider.id, provider]; }));
         if (data) {
           if (sotaList) renderSotaPage();
@@ -885,9 +891,15 @@
   }
 
   function render() {
-    updateProviderSummary();
     state.facets ||= taxonomy.blank();
     saveFilters();
+    if (view !== 'catalog') {
+      renderPK();
+      if (view === 'api') renderApiDirectory();
+      if (view === 'releases') releases.render();
+      return;
+    }
+    updateProviderSummary();
     var models = filteredModels();
     var sort = priceSort.direction === 'none' ? defaultOrder : comparePrices;
     updateToolbar(models.length);
@@ -898,8 +910,6 @@
         escapeHtml(t(emptyFavorites ? 'noFavorites' : 'empty')) + '<button type="button" data-clear>' + t('reset') + '</button></td></tr>';
     }
     renderPK();
-    if (view === 'api') renderApiDirectory();
-    if (view === 'releases') releases.render();
   }
 
   function filterProviders() {
@@ -936,14 +946,14 @@
       }
     }
     arrange();
-    mobile.addEventListener('change', arrange);
+    listen(mobile, 'change', arrange);
     var search = document.getElementById('provider-search');
     search.addEventListener('input', filterProviders);
     search.addEventListener('change', function (event) { event.stopPropagation(); });
     els.providerFilter.addEventListener('toggle', function () {
       if (!els.providerFilter.open) { search.value = ''; filterProviders(); }
     });
-    document.addEventListener('keydown', function (event) {
+    listen(document, 'keydown', function (event) {
       if (event.isComposing || event.defaultPrevented) return;
       if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey ||
           event.target.closest('input, textarea, select, [contenteditable]')) return;
@@ -1001,7 +1011,7 @@
       delete copy.dataset.feedback;
       delete copy.dataset.manualCopy;
     }
-    document.addEventListener('click', async function (event) {
+    listen(document, 'click', async function (event) {
       if (event.target.closest('[data-clear]')) els.reset.click();
       const copy = event.target.closest('.copy-id');
       if (!copy) return;
@@ -1034,7 +1044,8 @@
     const showBar = view === 'releases' ? pkModels.length > 0 : pkMode && view === 'catalog';
     $('pk-bar').hidden = !showBar;
     document.body.classList.toggle('pk-mode', showBar);
-    $('compare-count').textContent = pkModels.length || '';
+    const count = String(pkModels.length || '');
+    if ($('compare-count').textContent !== count) $('compare-count').textContent = count;
     try {
       sessionStorage.setItem('pi-comparison', JSON.stringify(pkModels.map(m => [m.p, m.id])));
     } catch {}
@@ -1153,13 +1164,13 @@
     CatalogDropdown.closeOutside(null);
     if (hash === '#pick') pkMode = true;
     if (view === 'releases') {
-      releases ??= createReleaseHistory({data, $, t, escapeHtml, brandIcon, providerName, favoriteButton,
+      releases ??= createReleaseHistory({signal, data, $, t, escapeHtml, brandIcon, providerName, favoriteButton,
         orderProviders, modelDetails, modelPrice, priceLabel, formatContext, pkControl});
       releases.open(hash.split('/')[1]);
     }
     if (view === 'api' && !providerDetails.size) {
       $('api-status').textContent = t('apiLoading');
-      loadProviderDirectory().catch(() => $('api-status').textContent = t('apiError'));
+      loadProviderDirectory().catch(() => { if (!signal.aborted) $('api-status').textContent = t('apiError'); });
     }
     render();
     window.scrollTo(0, 0);
@@ -1240,7 +1251,10 @@
   function bindEvents() {
     bindCatalogTools();
     bindApiDirectory();
-    window.addEventListener('hashchange', route);
+    const catalogPath = location.pathname;
+    listen(window, 'hashchange', () => {
+      if (location.pathname === catalogPath) route();
+    });
     function exitPK() {
       pkMode = false;
       pkModels = [];
@@ -1357,7 +1371,7 @@
 
     $('api-view').addEventListener('click', toggleFavorite);
     $('release-star').addEventListener('click', toggleFavorite);
-    $('nav-links').addEventListener('click', event => {
+    listen($('nav-links'), 'click', event => {
       const link = event.target.closest('[data-saved]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
@@ -1420,7 +1434,7 @@
       render();
     });
 
-    document.addEventListener('keydown', function (event) {
+    listen(document, 'keydown', function (event) {
       if (event.defaultPrevented) return;
       if (event.key === 'Escape' && event.target === els.nameFilter && state.query) return;
       if (event.key === 'Escape' && view === 'releases' && pkModels.length &&
@@ -1466,16 +1480,17 @@
 
   function bindPreferences() {
     // 太阳／月亮图标在浅色与深色之间切换
-    els.themeToggle.addEventListener('click', function () {
+    listen(els.themeToggle, 'click', function () {
       var current = document.documentElement.dataset.theme || 'auto';
       var next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
+      if (sotaList) loadLandscape();
       try { localStorage.setItem('pi-theme', next); } catch (err) { /* ignore */ }
       refreshToggleLabels();
     });
 
     // 语言切换：EN ↔ 简体中文
-    els.langToggle.addEventListener('click', function () {
+    listen(els.langToggle, 'click', function () {
       setLang(lang === 'en' ? 'zh-CN' : 'en');
     });
   }
@@ -1705,19 +1720,17 @@
   bindPreferences();
   applyI18n();
   if (isChangelog) {
-    fetch('data.json').then(r => r.json()).then(catalogNav.secondary).catch(() => {});
+    loadCatalogJSON('data.json').then(data => catalogNav.secondary(data, signal)).catch(() => {});
     return;
   }
 
-  fetch('data.json', { cache: 'no-cache' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
+  if (!sotaList) loadProviderDirectory().catch(function () { /* Retry on opening the API directory. */ });
+  loadCatalogJSON('data.json')
     .then(function (json) {
+      if (signal.aborted) return;
       data = json;
       if (sotaList) {
-        catalogNav.secondary(data);
+        catalogNav.secondary(data, signal);
         renderSotaPage();
         return;
       }
@@ -1739,6 +1752,7 @@
       if (currency !== 'USD') loadExchange(false);
     })
     .catch(function (err) {
+      if (signal.aborted) return;
       if (sotaList) {
         sotaList.textContent = t('loadError') + err.message;
         return;
@@ -1747,5 +1761,4 @@
         escapeHtml(t('loadError') + err.message) + '</td></tr>';
       els.count.textContent = '—';
     });
-  if (!sotaList) loadProviderDirectory().catch(function () { /* Retry on opening the API directory. */ });
-})();
+}

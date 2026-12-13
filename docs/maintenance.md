@@ -37,12 +37,22 @@ Cloudflare Pages 直接连接 GitHub 仓库，推送到 `main` 后自动部署�
 ├── assets/sun-ridge.webp、moon-ridge.webp # 榜单日景和夜景页头
 ├── assets/lab/summits.webp # 榜单卡片山景图，四列三行
 ├── api-examples.js # 本地生成接入示例
-├── navigation.js   # 目录、旗舰、日志及介绍页共用导航
+├── navigation.js   # 五个入口共用的导航、收藏和计数
+├── router.js       # 局部导航、页面依赖及事件清理
+├── catalog-data.js # 目录及关联 JSON 的请求与缓存
 ├── app.js          # 数据加载、筛选、渲染、主题切换
 ├── data.json       # 模型目录数据
 ├── provider-apis.json # 厂商 API 地址与来源
 └── reference/      # 提取过程中间产物（快照、DOM 样式、原始数据、截图）
 ```
+
+## 页面切换与数据缓存
+
+五个 HTML 入口都可以直接打开。站内切换时保留导航，只替换正文和页面专属样式。目录、发布历史、PK 与 API 地址仍由 `app.js` 按 URL 片段切换。页面模板与依赖首次加载后在当前文档中复用。桌面端指针在侧栏链接停留 100 毫秒后预加载目标模块，浏览器开启节省流量时跳过。局部导航失败时回退到普通页面跳转。
+
+页面入口脚本只定义挂载函数，由 `router.js` 调用。绑定到窗口、文档或常驻导航的事件用挂载参数中的 `listen` 注册，异步回调写入页面前检查 `signal.aborted`，避免切换后更新错误的模块。
+
+`loadCatalogJSON` 合并同一文件的并发请求。目录、供应商 API、发布归档和洞察快照分别缓存 10 分钟，过期后下次读取时重新请求，失败不缓存。刷新网页会清空内存缓存。洞察页的「重新读取」主动请求目录和快照。运行 `node scripts/check-navigation.cjs http://localhost:3456/` 可用 Playwright 和本机 Chrome 验证桌面与移动端的侧栏保留、历史导航、请求次数和缓存失效。
 
 ## 品牌图标
 
@@ -108,7 +118,7 @@ python3 -B scripts/release_dates.py --write
 
 圆环显示总分和等级，分数保留一位小数。展开检查项可查看通过数、适用记录数和待检查的供应商与模型 ID。每项右侧的负数表示该项从总分中扣除的分值。
 
-洞察页每次加载或重新读取时，直接使用当前 `data.json`，按全站入口计算，不受下方的供应商和日期选择影响。历史曲线仍读快照。规则位于 `local-insights/health.js`，执行 `node --test local-insights/*.test.cjs` 可回归验证。
+洞察页使用[共享缓存](#页面切换与数据缓存)中的 `data.json` 按全站入口计算，不受下方的供应商和日期选择影响。历史曲线仍读快照。规则位于 `local-insights/health.js`，执行 `node --test local-insights/*.test.cjs` 可回归验证。
 
 | 检查项 | 权重 | 通过条件 |
 | --- | ---: | --- |

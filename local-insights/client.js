@@ -1,5 +1,6 @@
-(function () {
+function mountInsights(scope) {
   'use strict';
+  const {signal, listen} = scope;
   if (!window.insightsTestEnabled()) return;
   const $ = id => document.getElementById(id);
   let data, lang = document.documentElement.lang === 'en' ? 'en' : 'zh-CN';
@@ -9,9 +10,10 @@
   };
   const t = key => copy[lang][key];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const number = value => new Intl.NumberFormat(lang).format(value);
+  let number;
   const days = value => value === null ? '—' : `${number(value)} ${t('days')}`;
   function applyLanguage() {
+    number = new Intl.NumberFormat(lang).format;
     document.documentElement.lang = lang;
     document.title = `${t('title')} · ${t('brand')}`;
     document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = t(el.dataset.copy); });
@@ -132,12 +134,21 @@
           <span>${p.total ? pct.toFixed(1)+'%' : '—'}</span>
           <b>${p.loss ? '−'+p.loss.toFixed(2) : '—'}</b>
         </summary><p>${rules[p.id]} <strong>${en ? 'Passed' : '通过'} ${number(p.passed)} / ${number(p.total)} · ${en ? 'Review' : '待检查'} ${failed}</strong></p>
-        ${p.issues.length ? `<ul tabindex="0">${p.issues.map(m => `<li>${esc(m.p)} / ${esc(m.id)}</li>`).join('')}</ul>` : ''}
+        ${p.issues.length ? '<ul tabindex="0"></ul>' : ''}
         </details>`;
       }).join('')}</div></div>
       <p class="insight-note">${en
         ? 'Current catalog, all providers. Expand a row for its rules and flagged entries. Score = weighted mean of pass rates, excluding inapplicable checks. Excellent ≥90, good ≥80, fair ≥70. Measures completeness and consistency, not factual accuracy.'
         : '基于当前全站目录，展开分项可查看规则与待检查清单。总分为各项通过率的加权平均，不适用项不计入。90 分起优秀，80 分起良好，70 分起一般。评分衡量记录完整性和一致性，未逐条核验事实准确性。'}</p>`;
+    // 待检查条目可能上千，展开时再生成对应的列表。
+    $('health-body').querySelectorAll('details').forEach((row, index) => {
+      const list = row.querySelector('ul');
+      if (!list) return;
+      row.addEventListener('toggle', () => {
+        if (!row.open || list.childElementCount) return;
+        list.innerHTML = parts[index].issues.map(m => `<li>${esc(m.p)} / ${esc(m.id)}</li>`).join('');
+      });
+    });
   }
 
   function renderScope() {
@@ -184,9 +195,10 @@
     }
     const en = lang === 'en';
     const { total, largest, context: windows, weights: availability } = data.profile;
-    const share = n => total ? new Intl.NumberFormat(lang, {
+    const percent = new Intl.NumberFormat(lang, {
       style: 'percent', maximumFractionDigits: 1
-    }).format(n / total) : '—';
+    });
+    const share = n => total ? percent.format(n / total) : '—';
     const context = [
       ['< 128k', windows.short], ['128k – < 1M', windows.medium],
       ['≥ 1M', windows.long], [en ? 'Unknown' : '未记录', windows.unknown]
@@ -232,22 +244,21 @@
     renderGrowth();renderCadence();renderCatalogProfile();
   }
   const refreshNote = $('refresh-note');
-  async function load() {
+  async function load(refresh = false) {
     const prior = data;
     if (prior) refreshNote.textContent = lang === 'en' ? 'Checking…' : '正在检查…';
     $('insight-status').hidden=Boolean(prior);$('insight-status').textContent=t('loading');$('reload-insights').disabled=true;
     try {
-      const [response, catalog] = await Promise.all([
-        fetch('local-insights/snapshot.json', {cache:'no-store'}),
-        fetch('data.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)
+      const [next, catalog] = await Promise.all([
+        loadCatalogJSON('local-insights/snapshot.json', refresh),
+        loadCatalogJSON('data.json', refresh).catch(() => null)
       ]);
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      const next = await response.json();
+      if (signal.aborted) return;
       if (!next.history?.length) throw new Error('No snapshots');
       const from = $('date-from').value, to = $('date-to').value;
       const previousHealth = health;
       health = catalog ? catalogHealth(catalog) : null;
-      if (catalog) catalogNav.secondary(catalog).catch(() => {});
+      if (catalog) catalogNav.secondary(catalog, signal).catch(() => {});
       data = next;
       for(const id of ['date-from','date-to']) {$(id).min=data.history[0].date;$(id).max=data.history.at(-1).date;}
       $('date-from').value = prior && from !== prior.history[0].date ? from : data.history[0].date;
@@ -267,21 +278,22 @@
         refreshNote.textContent = time + ' · ' + result;
       }
     } catch(error) {
+      if (signal.aborted) return;
       if (prior) {
         data = prior;
         refreshNote.textContent = lang === 'en' ? 'Refresh failed. Try again.' : '刷新失败，请重试。';
         return;
       }
       $('insight-status').textContent=t('error');$('insight-content').hidden=true;
-      const retry=document.createElement('button');retry.type='button';retry.textContent=t('reload');retry.addEventListener('click',load);$('insight-status').append(' ',retry);
-    } finally {$('reload-insights').disabled=false;}
+      const retry=document.createElement('button');retry.type='button';retry.textContent=t('reload');retry.addEventListener('click', () => load(true));$('insight-status').append(' ',retry);
+    } finally {if (!signal.aborted) $('reload-insights').disabled=false;}
   }
   $('scope').addEventListener('change', renderScope);
-  $('lang-toggle').addEventListener('click',()=>{lang=lang==='en'?'zh-CN':'en';try{localStorage.setItem('pi-lang',lang)}catch(_){}applyLanguage()});
-  $('theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('pi-theme',theme)}catch(_){}});
+  listen($('lang-toggle'), 'click',()=>{lang=lang==='en'?'zh-CN':'en';try{localStorage.setItem('pi-lang',lang)}catch(_){}applyLanguage()});
+  listen($('theme-toggle'), 'click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('pi-theme',theme)}catch(_){}});
   for(const id of ['date-from','date-to'])$(id).addEventListener('change',renderGrowth);
   $('range-reset').addEventListener('click',()=>{$('date-from').value=data.history[0].date;$('date-to').value=data.history.at(-1).date;renderGrowth()});
-  $('developer').addEventListener('change',renderCadence);$('reload-insights').addEventListener('click',load);
+  $('developer').addEventListener('change',renderCadence);$('reload-insights').addEventListener('click', () => load(true));
   $('hide-insights').onclick = () => setInsightsTest(false);
   applyLanguage();load();
-})();
+}

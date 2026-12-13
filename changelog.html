@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
 <head>
-  <script src="insights-mode.js"></script>
+  <link rel="preload" as="fetch" href="data.json" crossorigin>
+  <script defer src="insights-mode.js"></script>
+  <script defer src="catalog-data.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Changelog · Model Catalog</title>
@@ -38,7 +40,8 @@
   </script>
 </head>
 <body class="changelog">
-  <nav class="sticky-nav" data-page="changelog"><script src="navigation.js"></script></nav>
+  <nav class="sticky-nav" data-page="changelog"></nav>
+  <script defer src="navigation.js"></script>
 
   <header class="page-intro"><div class="content-shell">
       <h1 data-i18n="changelog">Changelog</h1>
@@ -132,6 +135,7 @@
       </ol>
     </section>
   </main>
-  <script src="app.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="router.js"></script>
 </body>
 </html>

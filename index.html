@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
 <head>
-  <script src="insights-mode.js"></script>
+  <link rel="preload" as="fetch" href="data.json" crossorigin>
+  <script defer src="insights-mode.js"></script>
+  <script defer src="catalog-data.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Model Catalog</title>
@@ -61,7 +63,8 @@
   </script>
 </head>
 <body>
-  <nav class="sticky-nav" data-page="catalog"><script src="navigation.js"></script></nav>
+  <nav class="sticky-nav" data-page="catalog"></nav>
+  <script defer src="navigation.js"></script>
 
   <main class="content-shell models-dashboard" id="catalog-view">
     <header class="page-title">
@@ -318,10 +321,11 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="api-examples.js"></script>
-  <script src="dropdown.js"></script>
-  <script src="releases.js"></script>
-  <script src="taxonomy.js"></script>
-  <script src="app.js"></script>
+  <script defer src="api-examples.js"></script>
+  <script defer src="dropdown.js"></script>
+  <script defer src="releases.js"></script>
+  <script defer src="taxonomy.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="router.js"></script>
 </body>
 </html>

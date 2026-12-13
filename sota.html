@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
 <head>
-  <script src="insights-mode.js"></script>
+  <link rel="preload" as="fetch" href="data.json" crossorigin>
+  <script defer src="insights-mode.js"></script>
+  <script defer src="catalog-data.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOTA models · Model Catalog</title>
@@ -40,14 +42,15 @@
   </script>
 </head>
 <body>
-  <nav class="sticky-nav" data-page="sota" id="page-top"><script src="navigation.js"></script></nav>
+  <nav class="sticky-nav" data-page="sota" id="page-top"></nav>
+  <script defer src="navigation.js"></script>
 
   <main class="lab">
     <img hidden src="assets/lab/summits.webp" alt="">
     <header class="lab-hero">
       <div class="lab-landscape" aria-hidden="true">
-        <img class="day" src="assets/sun-ridge.webp" alt="">
-        <img class="night" src="assets/moon-ridge.webp" alt="">
+        <img class="day" data-src="assets/sun-ridge.webp" alt="">
+        <img class="night" data-src="assets/moon-ridge.webp" alt="">
       </div>
       <div class="content-shell">
         <h1 data-i18n="sotaPage">SOTA models</h1>
@@ -83,7 +86,8 @@
   </main>
   <footer class="site-footer"></footer>
 
-  <script src="dropdown.js"></script>
-  <script src="app.js"></script>
+  <script defer src="dropdown.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="router.js"></script>
 </body>
 </html>

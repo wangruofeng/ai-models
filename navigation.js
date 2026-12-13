@@ -34,8 +34,8 @@ const catalogNav = (() => {
   const $ = id => document.getElementById(id);
   const icon = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
   const nav = document.querySelector('.sticky-nav');
-  const page = nav.dataset.page;
-  const home = page === 'catalog' ? '' : 'index.html';
+  let page = nav.dataset.page;
+  let home = page === 'catalog' ? '' : 'index.html';
   const routes = {
     catalog: [home || '#catalog', 'grid', '模型目录', 'Catalog'],
     sota: ['sota.html', 'trophy', 'SOTA 榜单', 'SOTA'],
@@ -96,26 +96,44 @@ const catalogNav = (() => {
   window.addEventListener('storage', syncInsights);
 
   let active = page;
-  let directory;
+  let lastLanguage, lastCatalog, savedKey;
+  function setPage(next) {
+    if (next !== page) {
+      page = nav.dataset.page = next;
+      home = page === 'catalog' ? '' : 'index.html';
+      for (const key of ['catalog','releases','compare','api']) {
+        nav.querySelector('[data-route="' + key + '"]').href = home + '#' + key;
+      }
+      nav.querySelectorAll('.saved-label a, .all-providers').forEach(a => a.href = home + '#providers');
+    }
+    const view = location.hash.slice(1).split('/')[0];
+    sync(next === 'catalog' && ['api','releases','compare'].includes(view) ? view : next);
+  }
   function sync(view = active) {
     active = view;
     const index = document.documentElement.lang === 'zh-CN' ? 0 : 1;
     const name = key => routes[key] ? routes[key][2 + index] : labels[key][index];
-    nav.querySelectorAll('[data-nav]').forEach(el => el.textContent = name(el.dataset.nav));
-    nav.querySelectorAll('[data-hint]').forEach(el => {
-      el.title = name(el.dataset.hint);
-      el.setAttribute('aria-label', el.title);
-    });
+    if (lastLanguage !== index) {
+      lastLanguage = index;
+      nav.querySelectorAll('[data-nav]').forEach(el => el.textContent = name(el.dataset.nav));
+      nav.querySelectorAll('[data-hint]').forEach(el => {
+        el.title = name(el.dataset.hint);
+        el.setAttribute('aria-label', el.title);
+      });
+    }
     nav.querySelectorAll('[data-route]').forEach(link => {
-      if (link.dataset.route === active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
+      if (link.dataset.route === active) {
+        if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'page');
+      } else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
     });
-    $('current-view').textContent = name(active);
-    if (directory) renderSaved(...directory);
+    if ($('current-view').textContent !== name(active)) $('current-view').textContent = name(active);
   }
 
   function renderSaved(data, favorites, name, brand) {
-    directory = [data, favorites, name, brand];
+    const key = JSON.stringify(favorites.map(id => [id, name(id), brand(id)]));
+    if (lastCatalog === data && key === savedKey) return;
+    lastCatalog = data;
+    savedKey = key;
     const marked = data.models.filter(m => m.sota);
     $('total-flagships').textContent = marked.filter(m => m.sota.display).length;
     $('total-providers').textContent = data.providers.length;
@@ -167,7 +185,8 @@ const catalogNav = (() => {
     else if (active === 'catalog') {
       $('name-filter').focus();
       $('name-filter').select();
-    } else location.href = home + '#search';
+    } else if (page === 'catalog') location.hash = 'search';
+    else nav.dispatchEvent(new Event('catalog-search'));
   }
   nav.querySelectorAll('[data-search]').forEach(el => el.onclick = search);
   document.addEventListener('keydown', e => {
@@ -227,17 +246,20 @@ const catalogNav = (() => {
     return [...selected];
   }
 
-  async function secondary(data) {
-    $('compare-count').textContent = comparisonModels(data).length || '';
+  async function secondary(data, signal) {
+    if (signal.aborted) return;
+    const count = String(comparisonModels(data).length || '');
+    if ($('compare-count').textContent !== count) $('compare-count').textContent = count;
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem('pi-favorite-providers')) || []; } catch {}
     const ids = data.providers.map(p => p.name).filter(id => Array.isArray(saved) && saved.includes(id));
-    const details = ids.length ? await fetch('provider-apis.json').then(r => r.json()).catch(() => []) : [];
+    const details = ids.length ? await loadCatalogJSON('provider-apis.json').catch(() => []) : [];
+    if (signal.aborted) return;
     renderSaved(data, ids, id => {
       const p = details.find(p => p.id === id);
       return (document.documentElement.lang === 'zh-CN' && p?.nameZh) || p?.name || id;
     }, id => brands[id] || 'model');
   }
   sync();
-  return { icon, renderSaved, sync, secondary, comparisonModels, brands };
+  return { icon, setPage, renderSaved, sync, secondary, comparisonModels, brands };
 })();
