@@ -614,7 +614,7 @@
       { provider: 'cohere', name: 'Cohere', brand: 'cohere', p: 'openrouter', id: 'cohere/command-a-plus' },
       { provider: 'ant-ling', name: 'inclusionAI', brand: 'antgroup', p: 'vercel-ai-gateway', id: 'inclusionai/ling-3.1-flash-1019' },
       { provider: 'upstage', name: 'Upstage', brand: 'model', p: 'openrouter', id: 'upstage/solar-pro4' },
-      { provider: 'google', name: 'Google Gemini', brand: 'gemini', p: 'openrouter', id: 'google/gemini-3-pro-image' }
+      { provider: 'google', name: 'Google Gemini', brand: 'gemini', p: 'openrouter', id: 'google/gemini-nano-banana-3' }
     ];
     representatives.forEach(function (entry) {
       var model = data.models.find(function (m) { return m.p === entry.p && m.id === entry.id && m.sota; });

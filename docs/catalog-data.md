@@ -66,21 +66,15 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 ## SOTA 标记
 
-最近核对：2026-12-01
+最近核对：2026-12-13
 
-本项目将 SOTA 用作「模型厂商在相应能力方向的当前旗舰」标记，依据官方发布与模型说明人工维护，并参考 [AIHOT 模型榜](https://aihot.news/leaderboard)交叉核对。它不表示跨厂商榜单第一，也不把所有上榜型号自动标记。未标记可能表示未核实、当前旗舰未入库或入口映射不明。
+SOTA 表示各研发厂商在相应能力方向的当前旗舰。以官方说明为准，用 [AIHOT](https://aihot.news/leaderboard) 发现候选。未标记可能表示尚未核实、型号缺失或映射不明。目录同步按精确的 provider 和 ID 保留标记，不自动继承到新版本、动态别名或加速变体。
 
-`data.json` 的 `sota` 包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 与官方 `source`。当前目录共 1803 条、47 个 provider；SOTA 为 177 个入口、44 个 provider。本轮新增与变更的标记使用 2026-12-01 日期，未重新核实的存量标记保留原日期。详细来源与未核实范围见 [本轮记录](sota-review-2026-12-01.md)，上轮记录见 [2026-11-26](sota-review-2026-11-26.md)。SOTA 阶段没有改动其他数据字段；目录同步阶段另有型号、上下文和价格变化。
+目录共 1840 个入口、48 个 provider，其中 178 个入口具有 `sota` 标记，覆盖 42 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
 
-本轮用 Step 5 正式版替代 Step 5 Preview，新增 RadixArk DaisyRose-27B，并补充上轮之后新入库的已确认同型号入口（Kimi K3.1 Pro 的印度区域推理配置与 NVIDIA 入口、Inkling 2 Small 与 Nemotron 3 Ultra NVFP4 的 Fireworks 入口、Mistral Large 4 的 NVIDIA 入口、Qwen4 Max 的个人套餐入口）。其余厂商的旗舰判断沿用 2026-11-26：Google 官方仍将 Carbon 用于深度验证与长时推理、Neon 用于复杂交互式工程任务，因此 Carbon 保留 reasoning，Neon 标记 general／coding，而非仅凭榜单名次认定 Carbon 已被淘汰。GLM-5.4 官方目前说明 Coding Plan 可用、Model API 待安全评估，标记不代表所有入口均已开放调用。
+MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 尚未入库，已撤下 6.2 Astra 标记。独立页读取 data.json，按自研系列、地区和精确第三方映射去重，展示 27 个型号。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
 
-固定快照、区域和 batch 仅在身份清楚时继承；Highspeed／UltraSpeed 需官方同能力说明。未确认的 Fast、Ultrafast、Prime、Pro、免费变体及动态 latest 不自动继承。Qwen4 Max Preview 不自动等同正式版。inclusionAI：ant-ling 官网仍把 Ling-3.1-flash 标为 Flagship，Ling-3.2-flash（2026-11-05 上线）定位为原生多模态型号，Ling-3.2-air 为轻量开源型号，因此保留 Ling 3.1 Flash 1019 的标记及原日期。Step 5 正式版在官方下线文档中没有对 Preview 作弃用标注，移除 Preview 标记的依据是官方模型文档把正式版称为「最新旗舰模型」。
-
-当前目录尚未收录 GPT Image 2.6；页面保留已入库的图像旗舰标记，不新增目录外型号。其他小型厂商仍有未核实项，全目录扫描不等于每个厂商均已确认。目录同步脚本按 `(p, id)` 保留存量标记，新型号默认未标记；同步本身不会刷新核对日期或自动认定旗舰。
-
-发布时间补充见 [2026-11-19 日期核对记录](model-release-review-2026-11-19.md)。`release.date`／`release.source` 为 SOTA 页和 PK 共用的发布信息；远端现有日期与来源完整保留。本轮为 GPT-6.2 Sol 四个入口补充 2026-11-17（与 Astra 同一 OpenAI 公告），DaisyRose-27B 为 2026-11-18；Step 5 正式版的官方文档与定价页均无日期，保留未知，不以 OpenRouter 上架日期代替。
-
-SOTA 独立页继续直接读取 `data.json`，通过精确入口映射补齐 GLM-5.4、Hy4、Step 5、DaisyRose-27B、Inkling 2 Small、Beam、Command A+、Ling 3.1 Flash 1019、Solar Pro 4 与 Nano Banana Pro。目前展示 28 个不同型号，不重复展示地区与托管平台；177 个 SOTA 入口中 174 个有 `release`，Step 5 三个入口显示发布日期未知并排在末尾。GLM-5.4 的 2026-11-23 日期来自 BenchLM 次级来源，已用 `sourceType: secondary` 标注。
+SOTA 与 PK 共用 `release.date` 和 `release.source`。178 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
 
 SOTA 页标题右侧的图标可一键切换时间线卡片与紧凑列表，默认使用时间线；视图偏好保存在浏览器本地，刷新和切换语言后保留。列表保留研发方、模型名称、发布日期、能力与官方来源。
 
