@@ -2,7 +2,7 @@
 .lab {
   container-type: inline-size;
   --face: linear-gradient(130deg, color-mix(in srgb, var(--tint) 45%, var(--bg-panel)), var(--bg-panel));
-  --featured: linear-gradient(130deg, var(--tint), color-mix(in srgb, var(--tint) 60%, var(--bg-panel)));
+  --featured: linear-gradient(130deg, color-mix(in srgb, var(--tint) 72%, var(--bg-panel)), color-mix(in srgb, var(--tint) 30%, var(--bg-panel)));
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -30,6 +30,14 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
 .sota-tools { height: 59px; margin-bottom: 20px; }
 .quick-filters { gap: clamp(18px, 2.4cqw, 35px); }
 .quick-filters button { min-height: 59px; }
+.sota-tools .quick-filters button[aria-pressed=true] {
+  font-weight: 600;
+  box-shadow: inset 0 -2px color-mix(in srgb, currentColor 70%, transparent);
+}
+.sota-tools .quick-filters [aria-pressed=true] small,
+.sota-tools .view-switch [aria-pressed=true] {
+  background: color-mix(in srgb, var(--tint) 72%, var(--bg-panel));
+}
 .lab-sort { margin-left: auto; display: flex; align-items: center; height: 33px; font-size: 13px; color: var(--text-2); }
 .lab-sort > .ic { display: none; }
 .lab-sort .select-control { height: 33px; }
@@ -40,8 +48,12 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
   overflow: hidden; position: relative; isolation: isolate; height: 100%; min-height: 224px;
   display: flex; flex-direction: column; padding: 24px; transition: border-color .2s, transform .25s;
 }
-[data-view=grid] .sota-event:first-child .sota-card { background: var(--featured); border-color: color-mix(in srgb,var(--provider-text) 34%,var(--border)); }
-.sota-card:hover, .sota-card:focus-within { transform: translateY(-2px); border-color: var(--provider-text); }
+[data-view=grid] .sota-event:first-child .sota-card { background: var(--featured); border-color: color-mix(in srgb,var(--provider-text) 19%,var(--border)); }
+[data-view=grid] .sota-event .sota-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--provider-text) 26%, var(--border));
+}
+[data-view=grid] .sota-event .sota-card:has(:focus-visible) { border-color: var(--provider-text); }
 /* 四列三行的水墨山景，白底随卡片底色融合。 */
 .form {
   position: absolute; z-index: -1; pointer-events: none; top: 50%; right: 12px; translate: 0 -50%;
@@ -71,7 +83,6 @@ html:not([data-theme=dark]) .lab-landscape:has(.day.image-loaded) .night { opaci
 [data-view=list] .sota-cards { grid-template-columns: 1fr; gap: 0; }
 [data-view=list] .sota-card { background: none; min-height: 0; border: 0; border-radius: 0; padding: 17px 0; display: grid; grid-template-columns: 23% 1fr 25%; gap: 18px; align-items: center; }
 [data-view=list] .sota-event + .sota-event { border-top: 1px solid var(--border); }
-[data-view=list] .sota-card:hover { transform: none; }
 [data-view=list] .sota-card .form { display: none; }
 [data-view=list] .sota-card header { flex-wrap: wrap; }
 [data-view=list] .sota-main { padding: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; }
