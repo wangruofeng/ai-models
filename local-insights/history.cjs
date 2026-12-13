@@ -97,7 +97,20 @@ function buildInsights(snapshots, current, generatedAt = new Date().toISOString(
     else weights.unknown++;
   }
   const largest = [...providers].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
-  const profile = { total: entries.size, largest, context, weights };
+  // 按入口计数，同一任务有多条输入输出路径时只算一次。
+  const breakdown = [...providers].sort(([a], [b]) => a.localeCompare(b)).map(([id, total]) =>
+    ({ id, total, tasks: {}, classified: 0, dated: 0, priced: 0, context: 0, sota: 0 }));
+  const byProvider = new Map(breakdown.map(row => [row.id, row]));
+  for (const m of entries.values()) {
+    const row = byProvider.get(m.p);
+    if (m.tasks?.length) row.classified++;
+    if (m.release?.date) row.dated++;
+    if (Number.isFinite(m.in) && Number.isFinite(m.out)) row.priced++;
+    if (Number.isFinite(m.ctx) && m.ctx > 0) row.context++;
+    if (m.sota) row.sota++;
+    for (const id of new Set(m.tasks?.map(task => task.id))) row.tasks[id] = (row.tasks[id] || 0) + 1;
+  }
+  const profile = { total: entries.size, largest, context, weights, breakdown };
   return { generatedAt, profile, history: [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)), releases,
     coverage: { commits: snapshots.length, missingDate, partialDate, unknownDeveloper, historicalEntrances: identities.size } };
 }

@@ -1,11 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
 <head>
+  <script src="insights-mode.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Changelog · Model Catalog</title>
   <meta name="description" content="Major updates to the model catalog, pricing, and API directory.">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="site.webmanifest?v=5">
+  <link rel="canonical" href="https://ai-models.wangruofeng007.com/changelog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="模型图鉴 · Model Catalog">
+  <meta property="og:title" content="Changelog · Model Catalog">
+  <meta property="og:url" content="https://ai-models.wangruofeng007.com/changelog.html">
+  <meta property="og:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="模型图鉴 · Model Catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
   <link rel="stylesheet" href="styles.css">
   <script>
     // 尽早应用主题与语言，避免闪烁
@@ -22,36 +38,13 @@
   </script>
 </head>
 <body class="changelog">
-  <nav class="sticky-nav">
-    <div class="sticky-nav-inner">
-      <a class="nav-project-name" href="index.html"><img class="nav-project-icon" src="icon.svg" width="32" height="32" alt=""><span data-i18n="h1">Model Catalog</span></a>
-      <div class="sticky-nav-controls">
-        <button class="nav-toggle" id="lang-toggle" type="button" data-i18n-title="langTitle" title="Switch language">中文</button>
-        <span class="sticky-nav-controls-sep" aria-hidden="true">&middot;</span>
-        <button class="nav-toggle theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <mask id="theme-moon-mask">
-          <rect width="24" height="24" fill="#fff"></rect>
-          <circle class="theme-toggle-hole" cx="17" cy="7" r="7" fill="#000"></circle>
-        </mask>
-        <circle class="theme-toggle-core" cx="12" cy="12" mask="url(#theme-moon-mask)"></circle>
-        <g class="theme-toggle-rays">
-          <line x1="12" y1="1.6" x2="12" y2="3.8"></line><line x1="12" y1="20.2" x2="12" y2="22.4"></line>
-          <line x1="1.6" y1="12" x2="3.8" y2="12"></line><line x1="20.2" y1="12" x2="22.4" y2="12"></line>
-          <line x1="4.6" y1="4.6" x2="6.2" y2="6.2"></line><line x1="17.8" y1="17.8" x2="19.4" y2="19.4"></line>
-          <line x1="4.6" y1="19.4" x2="6.2" y2="17.8"></line><line x1="17.8" y1="6.2" x2="19.4" y2="4.6"></line>
-        </g>
-      </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+  <nav class="sticky-nav" data-page="changelog"><script src="navigation.js"></script></nav>
 
-  <main class="content-shell changelog-page">
-    <header class="changelog-heading">
+  <header class="page-intro"><div class="content-shell">
       <h1 data-i18n="changelog">Changelog</h1>
       <p data-i18n="changelogDescription">Major updates to the model catalog, pricing, and API directory.</p>
-    </header>
+  </div></header>
+  <main class="content-shell changelog-page">
 
     <section class="changelog-entry">
       <header>
@@ -109,7 +102,7 @@
 
     <section class="changelog-entry">
       <header>
-        <h2><span lang="zh-CN">模型对比与移动端</span><span lang="en">Model comparison and mobile layout</span></h2>
+        <h2><span lang="zh-CN">模型 PK 与移动端</span><span lang="en">Model comparison and mobile layout</span></h2>
         <time datetime="2026-10-20">2026-10-20</time>
       </header>
       <ol>

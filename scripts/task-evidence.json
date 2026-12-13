@@ -1,0 +1,5212 @@
+[
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/azure.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "azure": [
+        "chat-latest",
+        "gpt-daybreak-blue-latest",
+        "gpt-daybreak-red-latest",
+        "gpt-5.2-pro",
+        "gpt-5.5-pro",
+        "gpt-5.6-cyber",
+        "gpt-6-astra-healthcare",
+        "gpt-6-cyber",
+        "gpt-6.1-sol-healthcare",
+        "gpt-6.2-astra-healthcare",
+        "gpt-6.2-sol-healthcare",
+        "o3",
+        "o3-pro",
+        "gpt-6.3-astra"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/azure.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "azure": [
+        "gpt-4o-2024-08-06",
+        "gpt-4o-2024-11-20"
+      ]
+    },
+    "features": []
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/cloudflare-ai-gateway.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "workers-ai/@cf/google/gemma-4-26b-a4b-it",
+        "workers-ai/@cf/thinkingmachines/inkling-2-small",
+        "workers-ai/@cf/qwen/qwen3.8-27b"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/cloudflare-ai-gateway.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/meta/llama-4-scout-17b-16e-instruct",
+        "workers-ai/@cf/mistralai/mistral-small-3.1-24b-instruct"
+      ]
+    },
+    "features": []
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/cloudflare-ai-gateway.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/zai-org/glm-5.3",
+        "workers-ai/@cf/zai-org/glm-4.7-flash",
+        "workers-ai/@cf/openai/gpt-oss-120b",
+        "workers-ai/@cf/openai/gpt-oss-20b"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/cloudflare-ai-gateway.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/ibm-granite/granite-4.0-h-micro",
+        "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "workers-ai/@cf/daily-co/phonellm-mini-alpha-2"
+      ]
+    },
+    "features": []
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/google.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "google": [
+        "gemini-robotics-er-2-preview"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/google-ai-ultra.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "google-ai-ultra": [
+        "gemini-3.5-flash-lite",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/google-vertex.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "google-vertex": [
+        "gemini-robotics-er-2-preview"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/openai.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "openai": [
+        "chat-latest",
+        "gpt-5",
+        "gpt-5-mini",
+        "gpt-5-nano",
+        "gpt-5-pro",
+        "gpt-5.6-cyber",
+        "gpt-6-cyber",
+        "o3",
+        "o3-pro"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/openai-codex.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "openai-codex": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/qwen-token-plan-individual.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "qwen-token-plan-individual": [
+        "deepseek-v4-flash-0731",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "glm-5.2",
+        "glm-5.3",
+        "qwen3.7-max"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/qwen-token-plan-individual.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "qwen-token-plan-individual": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "qwen3.6-flash",
+        "qwen3.7-plus",
+        "qwen3.8-flash",
+        "qwen3.8-max",
+        "qwen4-max"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/qwen-token-plan-individual-cn.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4-flash-0731",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "glm-5.2",
+        "glm-5.3",
+        "qwen3.7-max"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/qwen-token-plan-individual-cn.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "qwen3.6-flash",
+        "qwen3.7-plus",
+        "qwen3.8-flash",
+        "qwen3.8-max",
+        "qwen4-max"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/radius.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "radius": [
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-fable-5-2",
+        "claude-haiku-4-5",
+        "claude-haiku-5-5",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5",
+        "claude-sonnet-5-5",
+        "deepseek-v4.1-flash",
+        "gemini-3.8-flash",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-4-neon-fast",
+        "glm-5.3-flash",
+        "glm-5.4",
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "grok-4.7",
+        "kimi-k3",
+        "kimi-k3.1-pro",
+        "minimax-m3",
+        "minimax-m3.1-flash",
+        "mistral-large-4"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/radius.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "radius": [
+        "recursive/flint",
+        "glm-5.3"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.10.0/dist/providers/data/zai.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "zai": [
+        "glm-4.7",
+        "glm-5-turbo",
+        "glm-5.2",
+        "glm-5.2-highspeed",
+        "glm-5.3-highspeed"
+      ]
+    },
+    "features": [
+      "reasoning"
+    ]
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image",
+      "video"
+    ],
+    "source": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-0-lite",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "volcengine": [
+        "doubao-seed-2-0-lite-260215"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image",
+      "video"
+    ],
+    "source": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-0-mini",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "volcengine": [
+        "doubao-seed-2-0-mini-260215"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-0-code",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "volcengine": [
+        "doubao-seed-2-0-code-preview-260215"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-character",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "volcengine": [
+        "doubao-seed-character-251128"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=deepseek-v4-pro",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "volcengine": [
+        "deepseek-v4-pro-260425"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://console.volcengine.com/ark/region:cn-beijing/docs/agent-plan-personal-plan-overview#supported-models-harness",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "volcengine-agent-plan": [
+        "doubao-seed-2.0-mini",
+        "doubao-seed-2.1-lite",
+        "doubao-seed-2.1-pro",
+        "doubao-seed-evolving",
+        "glm-5.3",
+        "glm-5.3-flash",
+        "kimi-k2.8-preview",
+        "kimi-k3",
+        "kimi-k3.1-pro",
+        "deepseek-v4-flash",
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-economy"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://docs.z.ai/guides/overview/pricing",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "zai-api": [
+        "glm-4.5-x",
+        "glm-4.5-airx"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image",
+      "video"
+    ],
+    "source": "https://docs.z.ai/guides/overview/pricing",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "zai-api": [
+        "glm-4.6v-flashx"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text"
+    ],
+    "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "zai-api-cn": [
+        "glm-5-turbo",
+        "glm-4-plus",
+        "glm-4-air-250414",
+        "glm-4-long",
+        "glm-4-flashx-250414",
+        "glm-4-flash-250414"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image",
+      "video"
+    ],
+    "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "zai-api-cn": [
+        "glm-4.6v-flashx"
+      ]
+    }
+  },
+  {
+    "chatInputs": [
+      "text",
+      "image"
+    ],
+    "source": "https://unpkg.com/@earendil-works/pi-ai@1.9.0/dist/providers/data/vercel-ai-gateway.json",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "vercel-ai-gateway": [
+        "openai/gpt-5-batch",
+        "openai/gpt-5-fast",
+        "openai/gpt-5-mini-batch",
+        "openai/gpt-5-mini-fast",
+        "openai/gpt-5-nano-batch",
+        "openai/gpt-5-pro",
+        "openai/gpt-5-pro-batch",
+        "openai/o3",
+        "openai/o3-fast",
+        "openai/o3-pro"
+      ]
+    }
+  },
+  {
+    "label": "Claude Haiku 4.5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/news/claude-haiku-4-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告中的编程能力与软件工程评测。",
+    "entries": {
+      "amazon-bedrock": [
+        "anthropic.claude-haiku-4-5-20251001-v1:0",
+        "au.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+      ],
+      "anthropic": [
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-haiku-4-5"
+      ],
+      "github-copilot": [
+        "claude-haiku-4.5"
+      ],
+      "opencode": [
+        "claude-haiku-4-5"
+      ],
+      "openrouter": [
+        "anthropic/claude-haiku-4.5",
+        "anthropic/claude-haiku-4.5:batch"
+      ],
+      "radius": [
+        "claude-haiku-4-5"
+      ]
+    }
+  },
+  {
+    "label": "Claude Haiku 5.5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告列出编程子任务和 FrontierCode。",
+    "entries": {
+      "amazon-bedrock": [
+        "anthropic.claude-haiku-5-5",
+        "au.anthropic.claude-haiku-5-5",
+        "ca.anthropic.claude-haiku-5-5",
+        "eu.anthropic.claude-haiku-5-5",
+        "global.anthropic.claude-haiku-5-5",
+        "jp.anthropic.claude-haiku-5-5",
+        "us.anthropic.claude-haiku-5-5"
+      ],
+      "anthropic": [
+        "claude-haiku-5-5"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-haiku-5-5"
+      ],
+      "github-copilot": [
+        "claude-haiku-5.5"
+      ],
+      "opencode": [
+        "claude-haiku-5-5"
+      ],
+      "opencode-go": [
+        "claude-haiku-5-5"
+      ],
+      "radius": [
+        "claude-haiku-5-5"
+      ],
+      "vercel-ai-gateway": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5-batch"
+      ]
+    }
+  },
+  {
+    "label": "Claude Fable 5.1 / Mythos 5.1",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "联合公告明确说明两款模型的编程能力。",
+    "entries": {
+      "amazon-bedrock": [
+        "anthropic.claude-fable-5-1",
+        "global.anthropic.claude-fable-5-1",
+        "us.anthropic.claude-fable-5-1"
+      ],
+      "anthropic": [
+        "claude-fable-5-1"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-fable-5-1"
+      ],
+      "github-copilot": [
+        "claude-fable-5.1"
+      ],
+      "opencode": [
+        "claude-fable-5-1"
+      ],
+      "openrouter": [
+        "anthropic/claude-mythos-5.1"
+      ],
+      "radius": [
+        "claude-fable-5-1"
+      ]
+    }
+  },
+  {
+    "label": "Claude Mythos 5.2",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "联合公告明确说明两款模型在编程任务上的提升。",
+    "entries": {
+      "openrouter": [
+        "anthropic/claude-mythos-5.2"
+      ]
+    }
+  },
+  {
+    "label": "Claude Fable 5 / Mythos 5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告的 Coding 部分及两者使用同一底层模型的说明。",
+    "entries": {
+      "amazon-bedrock": [
+        "anthropic.claude-fable-5",
+        "global.anthropic.claude-fable-5",
+        "us.anthropic.claude-fable-5"
+      ],
+      "anthropic": [
+        "claude-fable-5"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-fable-5"
+      ],
+      "opencode": [
+        "claude-fable-5"
+      ],
+      "openrouter": [
+        "anthropic/claude-mythos-5"
+      ],
+      "radius": [
+        "claude-fable-5"
+      ],
+      "vercel-ai-gateway": [
+        "anthropic/claude-fable-5",
+        "anthropic/claude-fable-5-batch"
+      ]
+    }
+  },
+  {
+    "label": "Claude Opus 4.7",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/news/claude-opus-4-7"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告中的软件工程与编程任务。",
+    "entries": {
+      "amazon-bedrock": [
+        "anthropic.claude-opus-4-7",
+        "au.anthropic.claude-opus-4-7",
+        "eu.anthropic.claude-opus-4-7",
+        "global.anthropic.claude-opus-4-7",
+        "jp.anthropic.claude-opus-4-7",
+        "us.anthropic.claude-opus-4-7"
+      ],
+      "anthropic": [
+        "claude-opus-4-7"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-opus-4-7"
+      ]
+    }
+  },
+  {
+    "label": "Claude Opus 4.8",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/news/claude-opus-4-8"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告中的编程任务。",
+    "entries": {
+      "openrouter": [
+        "anthropic/claude-opus-4.8:batch"
+      ],
+      "radius": [
+        "claude-opus-4-8"
+      ]
+    }
+  },
+  {
+    "label": "Claude Opus 5.5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/claude-opus-5-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告中的智能体编程评测。",
+    "entries": {
+      "radius": [
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  {
+    "label": "Claude Opus 5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/news/claude-opus-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告中的编程评测。",
+    "entries": {
+      "radius": [
+        "claude-opus-5"
+      ]
+    }
+  },
+  {
+    "label": "Claude Sonnet 5.5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/claude-sonnet-5-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Terminal-Bench 4.0 和 CursorBench。",
+    "entries": {
+      "openrouter": [
+        "anthropic/claude-sonnet-5.5:batch"
+      ],
+      "radius": [
+        "claude-sonnet-5-5"
+      ],
+      "vercel-ai-gateway": [
+        "anthropic/claude-sonnet-5.5-batch"
+      ]
+    }
+  },
+  {
+    "label": "Claude Sonnet 5",
+    "tasks": {
+      "code-generation": "https://www.anthropic.com/claude-sonnet-5-5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "同表列出 Sonnet 5 的 Terminal-Bench 4.0 成绩。",
+    "entries": {
+      "radius": [
+        "claude-sonnet-5"
+      ]
+    }
+  },
+  {
+    "label": "Claude 浮动别名",
+    "tasks": {
+      "code-generation": "https://platform.claude.com/docs/en/overview"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "未绑定固定版本，保留系列依据。",
+    "entries": {
+      "openrouter": [
+        "~anthropic/claude-fable-latest",
+        "~anthropic/claude-haiku-latest"
+      ]
+    }
+  },
+  {
+    "label": "GPT-4o mini",
+    "tasks": {
+      "code-generation": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "首发公告列出 HumanEval，含首发的 2024-07-18 快照。",
+    "entries": {
+      "azure": [
+        "gpt-4o-mini"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-4o-mini"
+      ],
+      "openai": [
+        "gpt-4o-mini"
+      ],
+      "openrouter": [
+        "openai/gpt-4o-mini",
+        "openai/gpt-4o-mini-2024-07-18",
+        "openai/gpt-4o-mini:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-4o-mini",
+        "openai/gpt-4o-mini-batch",
+        "openai/gpt-4o-mini-fast"
+      ]
+    }
+  },
+  {
+    "label": "GPT-4o 2024-11-20",
+    "tasks": {
+      "code-generation": "https://openai.com/index/gpt-4-1/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "GPT-4.1 公告在 SWE-bench Verified 对照项中明确列出该快照。",
+    "entries": {
+      "azure": [
+        "gpt-4o-2024-11-20"
+      ]
+    }
+  },
+  {
+    "label": "GPT-4o 2024-08-06",
+    "tasks": {
+      "code-generation": "https://ai.azure.com/catalog/models/gpt-4o"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Microsoft Foundry 的 HumanEval 对照表明确列出 2024-08-06 快照。",
+    "entries": {
+      "azure": [
+        "gpt-4o-2024-08-06"
+      ]
+    }
+  },
+  {
+    "label": "GPT-4o",
+    "tasks": {
+      "code-generation": "https://openai.com/index/hello-gpt-4o/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "首发公告明确说明编程能力。",
+    "entries": {
+      "openrouter": [
+        "openai/gpt-4o:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-4o-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-4.1 / mini / nano",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-for-developers/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 表分别列出三个型号的 SWE-Lancer 和代码评测。",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "gpt-4.1-nano"
+      ],
+      "openrouter": [
+        "openai/gpt-4.1-mini:batch",
+        "openai/gpt-4.1-nano"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-4.1-batch",
+        "openai/gpt-4.1-mini-batch",
+        "openai/gpt-4.1-nano"
+      ]
+    }
+  },
+  {
+    "label": "o3-pro",
+    "tasks": {
+      "code-generation": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "o3-pro 发布说明明确包含编程。",
+    "entries": {
+      "azure": [
+        "o3-pro"
+      ],
+      "openai": [
+        "o3-pro"
+      ],
+      "vercel-ai-gateway": [
+        "openai/o3-pro"
+      ]
+    }
+  },
+  {
+    "label": "o3",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-o3-and-o4-mini/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告的编程与软件工程评测。",
+    "entries": {
+      "azure": [
+        "o3"
+      ],
+      "openai": [
+        "o3"
+      ],
+      "vercel-ai-gateway": [
+        "openai/o3",
+        "openai/o3-fast"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5 Pro",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "GPT-5 pro 章节的专家评测明确列出编程表现。",
+    "entries": {
+      "openai": [
+        "gpt-5-pro"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5-pro",
+        "openai/gpt-5-pro-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5 / mini / nano",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-for-developers/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 表逐项列出 SWE-bench Verified、SWE-Lancer。",
+    "entries": {
+      "azure": [
+        "gpt-5-mini",
+        "gpt-5-nano"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-5-nano"
+      ],
+      "openai": [
+        "gpt-5",
+        "gpt-5-mini",
+        "gpt-5-nano"
+      ],
+      "opencode": [
+        "gpt-5-nano"
+      ],
+      "openrouter": [
+        "openai/gpt-5-nano"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5-batch",
+        "openai/gpt-5-fast",
+        "openai/gpt-5-mini-batch",
+        "openai/gpt-5-mini-fast",
+        "openai/gpt-5-nano",
+        "openai/gpt-5-nano-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.1 Thinking",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-2/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 对照表列出 SWE-Bench Pro、SWE-Lancer。",
+    "entries": {
+      "vercel-ai-gateway": [
+        "openai/gpt-5.1-thinking",
+        "openai/gpt-5.1-thinking-fast"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.1",
+    "tasks": {
+      "code-generation": "https://openai.com/index/gpt-5-1-for-developers/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "开发者公告的 Coding 章节。",
+    "entries": {
+      "openrouter": [
+        "openai/gpt-5.1:batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.2 Chat / Instant",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-2/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 表列出 Thinking 的结果，不能直接用于 Instant。",
+    "entries": {
+      "openrouter": [
+        "openai/gpt-5.2-chat"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.2",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-2/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "公告将 GPT-5.2 Thinking 对应到 API 的 gpt-5.2，附 SWE-Bench Pro 成绩。",
+    "entries": {
+      "openrouter": [
+        "openai/gpt-5.2:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.2-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.4 mini / nano",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "两档均有 SWE-Bench Pro 和 Terminal-Bench 2.0 成绩。",
+    "entries": {
+      "azure": [
+        "gpt-5.4-nano"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-5.4-nano"
+      ],
+      "github-copilot": [
+        "gpt-5.4-nano"
+      ],
+      "openai": [
+        "gpt-5.4-nano"
+      ],
+      "opencode": [
+        "gpt-5.4-mini",
+        "gpt-5.4-nano"
+      ],
+      "openrouter": [
+        "openai/gpt-5.4-nano",
+        "openai/gpt-5.4-nano:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.4-mini-batch",
+        "openai/gpt-5.4-nano",
+        "openai/gpt-5.4-nano-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.4",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-4/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "SWE-Bench Pro 和 Terminal-Bench 2.0。",
+    "entries": {
+      "openrouter": [
+        "openai/gpt-5.4:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.4-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.5",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-5/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Agentic coding 章节与 SWE-Bench Pro。",
+    "entries": {
+      "openrouter": [
+        "openai/gpt-5.5:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.5-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.5 Pro",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-5/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "系统卡第 5 页明确 Pro 是同一模型的并行推理设置。编程能力见原模型评测，未把分数当作 Pro 实测。",
+    "references": [
+      "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf#page=5"
+    ],
+    "entries": {
+      "azure": [
+        "gpt-5.5-pro"
+      ],
+      "openrouter": [
+        "openai/gpt-5.5-pro:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.5-pro-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.6 Sol / Terra / Luna",
+    "tasks": {
+      "code-generation": "https://openai.com/index/gpt-5-6/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 表分别列出三个型号的 SWE-Bench Pro 和 DeepSWE。OpenRouter 对应的 Pro 入口在同一型号上切换 reasoning.mode。",
+    "references": [
+      "https://developers.openai.com/api/docs/guides/reasoning",
+      "https://openrouter.ai/api/v1/models"
+    ],
+    "entries": {
+      "amazon-bedrock": [
+        "openai.gpt-5.6-luna",
+        "global.openai.gpt-5.6-luna",
+        "in.openai.gpt-5.6-luna",
+        "us.openai.gpt-5.6-luna",
+        "openai.gpt-5.6-terra",
+        "global.openai.gpt-5.6-terra",
+        "in.openai.gpt-5.6-terra",
+        "us.openai.gpt-5.6-terra"
+      ],
+      "azure": [
+        "gpt-5.6-luna",
+        "gpt-5.6-terra"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-5.6-luna",
+        "gpt-5.6-terra"
+      ],
+      "github-copilot": [
+        "gpt-5.6-luna"
+      ],
+      "openai": [
+        "gpt-5.6-luna",
+        "gpt-5.6-terra"
+      ],
+      "openai-codex": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra"
+      ],
+      "opencode": [
+        "gpt-5.6-luna",
+        "gpt-5.6-terra"
+      ],
+      "opencode-go": [
+        "gpt-5.6-luna"
+      ],
+      "openrouter": [
+        "openai/gpt-5.6-luna:batch",
+        "openai/gpt-5.6-luna-pro:batch",
+        "openai/gpt-5.6-sol-pro:batch",
+        "openai/gpt-5.6-terra-pro:batch"
+      ],
+      "radius": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.6-luna-batch",
+        "openai/gpt-5.6-luna-fast",
+        "openai/gpt-5.6-terra-batch",
+        "openai/gpt-5.6-terra-fast"
+      ]
+    }
+  },
+  {
+    "label": "GPT-6 Astra",
+    "tasks": {
+      "code-generation": "https://openai.com/index/gpt-6-astra/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 表列出 DeepSWE 和 FrontierCode。OpenRouter 对应的 Pro 入口在同一型号上切换 reasoning.mode。",
+    "references": [
+      "https://developers.openai.com/api/docs/guides/reasoning",
+      "https://openrouter.ai/api/v1/models"
+    ],
+    "entries": {
+      "openai-codex": [
+        "gpt-6-astra"
+      ],
+      "openrouter": [
+        "openai/gpt-6-astra-pro:batch"
+      ],
+      "radius": [
+        "gpt-6-astra"
+      ]
+    }
+  },
+  {
+    "label": "GPT-6 Sol / Luna",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Coding 章节明确说明两款模型的代码能力。OpenRouter 对应的 Pro 入口在同一型号上切换 reasoning.mode。",
+    "references": [
+      "https://developers.openai.com/api/docs/guides/reasoning",
+      "https://openrouter.ai/api/v1/models"
+    ],
+    "entries": {
+      "amazon-bedrock": [
+        "openai.gpt-6-luna",
+        "global.openai.gpt-6-luna",
+        "us.openai.gpt-6-luna"
+      ],
+      "azure": [
+        "gpt-6-luna"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-6-luna"
+      ],
+      "github-copilot": [
+        "gpt-6-luna"
+      ],
+      "openai": [
+        "gpt-6-luna"
+      ],
+      "openai-codex": [
+        "gpt-6-luna",
+        "gpt-6-sol"
+      ],
+      "opencode": [
+        "gpt-6-luna"
+      ],
+      "opencode-go": [
+        "gpt-6-luna"
+      ],
+      "openrouter": [
+        "openai/gpt-6-luna:batch",
+        "openai/gpt-6-luna-pro:batch",
+        "openai/gpt-6-sol:batch",
+        "openai/gpt-6-sol-pro:batch"
+      ],
+      "radius": [
+        "gpt-6-luna",
+        "gpt-6-sol"
+      ]
+    }
+  },
+  {
+    "label": "GPT-6.1 Terra",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-6-1-terra/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "软件工程和 Terminal-Bench 4.0 评测。OpenRouter 对应的 Pro 入口在同一型号上切换 reasoning.mode。",
+    "references": [
+      "https://developers.openai.com/api/docs/guides/reasoning",
+      "https://openrouter.ai/api/v1/models"
+    ],
+    "entries": {
+      "amazon-bedrock": [
+        "openai.gpt-6.1-terra",
+        "global.openai.gpt-6.1-terra",
+        "us.openai.gpt-6.1-terra"
+      ],
+      "azure": [
+        "gpt-6.1-terra"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-6.1-terra"
+      ],
+      "github-copilot": [
+        "gpt-6.1-terra"
+      ],
+      "openai": [
+        "gpt-6.1-terra"
+      ],
+      "openai-codex": [
+        "gpt-6.1-terra"
+      ],
+      "openrouter": [
+        "openai/gpt-6.1-terra-pro:batch"
+      ],
+      "radius": [
+        "gpt-6.1-terra"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-6.1-terra-fast"
+      ]
+    }
+  },
+  {
+    "label": "GPT-6.1 Sol",
+    "tasks": {
+      "code-generation": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "API 型号页明确推荐用于复杂编程。OpenRouter 对应的 Pro 入口在同一型号上切换 reasoning.mode。",
+    "references": [
+      "https://developers.openai.com/api/docs/guides/reasoning",
+      "https://openrouter.ai/api/v1/models"
+    ],
+    "entries": {
+      "openai-codex": [
+        "gpt-6.1-sol"
+      ],
+      "openrouter": [
+        "openai/gpt-6.1-sol-pro:batch"
+      ],
+      "radius": [
+        "gpt-6.1-sol"
+      ]
+    }
+  },
+  {
+    "label": "GPT-6.2 Astra / Sol",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "两款模型分别有 FrontierCode 2.0 结果。OpenRouter 对应的 Pro 入口在同一型号上切换 reasoning.mode。",
+    "references": [
+      "https://developers.openai.com/api/docs/guides/reasoning",
+      "https://openrouter.ai/api/v1/models"
+    ],
+    "entries": {
+      "openai-codex": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "openrouter": [
+        "openai/gpt-6.2-astra:batch",
+        "openai/gpt-6.2-astra-pro:batch",
+        "openai/gpt-6.2-sol:batch",
+        "openai/gpt-6.2-sol-pro:batch"
+      ],
+      "radius": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ]
+    }
+  },
+  {
+    "label": "Chat / GPT 浮动别名",
+    "tasks": {
+      "code-generation": "https://developers.openai.com/api/docs/guides/code-generation"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "底层型号会变化，不绑定固定版本的评测。",
+    "entries": {
+      "azure": [
+        "chat-latest"
+      ],
+      "openai": [
+        "chat-latest"
+      ],
+      "openrouter": [
+        "openai/gpt-chat-latest",
+        "~openai/gpt-mini-latest"
+      ]
+    }
+  },
+  {
+    "label": "gpt-oss-120b / 20b",
+    "tasks": {
+      "code-generation": "https://deploymentsafety.openai.com/data/eval-sets/gpt-oss/assets/capabilities_plots/gptoss_coding_tools.pdf"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "OpenAI 同表列出两个尺寸的 Codeforces 和 SWE-Bench Verified。",
+    "references": [
+      "https://openai.com/index/introducing-gpt-oss/"
+    ],
+    "entries": {
+      "amazon-bedrock": [
+        "openai.gpt-oss-120b",
+        "openai.gpt-oss-120b-1:0",
+        "us-gov.openai.gpt-oss-120b-1:0",
+        "openai.gpt-oss-20b",
+        "openai.gpt-oss-20b-1:0",
+        "us-gov.openai.gpt-oss-20b-1:0"
+      ],
+      "baseten": [
+        "openai/gpt-oss-120b"
+      ],
+      "cerebras": [
+        "gpt-oss-120b"
+      ],
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/openai/gpt-oss-120b",
+        "workers-ai/@cf/openai/gpt-oss-20b"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/openai/gpt-oss-120b",
+        "@cf/openai/gpt-oss-20b"
+      ],
+      "groq": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b"
+      ],
+      "huggingface": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b"
+      ],
+      "openrouter": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b:batch",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 2.5 Flash / 2.5 Flash-Lite / 3.1 Flash-Lite",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench 的代码生成评测列出这三个型号。",
+    "entries": {
+      "google": [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "google-vertex": [
+        "gemini-3.1-flash-lite"
+      ],
+      "openrouter": [
+        "google/gemini-2.5-flash-lite",
+        "google/gemini-3.1-flash-lite",
+        "google/gemini-3.1-flash-lite:batch",
+        "google/gemini-3.1-flash-lite-preview"
+      ],
+      "vercel-ai-gateway": [
+        "google/gemini-2.5-flash",
+        "google/gemini-2.5-flash-lite",
+        "google/gemini-2.5-flash-lite-batch"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 3 Flash",
+    "tasks": {
+      "code-generation": "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布公告中的 SWE-bench Verified。",
+    "entries": {
+      "google": [
+        "gemini-3-flash-preview"
+      ],
+      "google-vertex": [
+        "gemini-3-flash-preview"
+      ],
+      "vercel-ai-gateway": [
+        "google/gemini-3-flash",
+        "google/gemini-3-flash-batch"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 3.1 Pro",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "vercel-ai-gateway": [
+        "google/gemini-3.1-pro-preview-batch"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 3.5 Flash Lite",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "google": [
+        "gemini-3.5-flash-lite"
+      ],
+      "google-ai-ultra": [
+        "gemini-3.5-flash-lite"
+      ],
+      "google-vertex": [
+        "gemini-3.5-flash-lite"
+      ],
+      "opencode": [
+        "gemini-3.5-flash-lite"
+      ],
+      "openrouter": [
+        "google/gemini-3.5-flash-lite",
+        "google/gemini-3.5-flash-lite:batch"
+      ],
+      "vercel-ai-gateway": [
+        "google/gemini-3.5-flash-lite",
+        "google/gemini-3.5-flash-lite-batch"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 3.5 Flash",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-3-5-flash/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "google": [
+        "gemini-3.5-flash"
+      ],
+      "google-vertex": [
+        "gemini-3.5-flash"
+      ],
+      "opencode": [
+        "gemini-3.5-flash"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 3.6 Flash",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "google": [
+        "gemini-3.6-flash"
+      ],
+      "google-vertex": [
+        "gemini-3.6-flash"
+      ],
+      "opencode": [
+        "gemini-3.6-flash"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 3.8 Flash",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-3-8-flash/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "radius": [
+        "gemini-3.8-flash"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 4 Carbon",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "google-ai-ultra": [
+        "gemini-4-carbon"
+      ],
+      "radius": [
+        "gemini-4-carbon"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 4 Hydrogen",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "google-ai-ultra": [
+        "gemini-4-hydrogen"
+      ],
+      "radius": [
+        "gemini-4-hydrogen"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 4 Argon",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-4-argon/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "DeepMind 对应型号的编程评测。",
+    "entries": {
+      "vercel-ai-gateway": [
+        "google/gemini-4-argon"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 4 Neon Fast（Radius）",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "仅找到标准版评测，未找到 Radius 对 Fast 版本的映射说明。",
+    "entries": {
+      "radius": [
+        "gemini-4-neon-fast"
+      ]
+    }
+  },
+  {
+    "label": "Gemini 浮动别名",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/gemini/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "动态指向，保留系列依据。",
+    "entries": {
+      "google": [
+        "gemini-flash-lite-latest"
+      ],
+      "openrouter": [
+        "~google/gemini-carbon-latest",
+        "~google/gemini-flash-latest",
+        "~google/gemini-hydrogen-latest",
+        "~google/gemini-neon-latest"
+      ]
+    }
+  },
+  {
+    "label": "Gemma 4 E2B / 26B-A4B / 31B",
+    "tasks": {
+      "code-generation": "https://ai.google.dev/gemma/docs/core/model_card_4"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡逐档列出 LiveCodeBench v6 与 Codeforces。",
+    "entries": {
+      "amazon-bedrock": [
+        "google.gemma-4-26b-a4b",
+        "google.gemma-4-31b",
+        "google.gemma-4-e2b"
+      ],
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/google/gemma-4-26b-a4b-it"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/google/gemma-4-26b-a4b-it"
+      ],
+      "google": [
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it"
+      ],
+      "huggingface": [
+        "google/gemma-4-26b-a4b-it",
+        "google/gemma-4-31b-it"
+      ],
+      "openrouter": [
+        "google/gemma-4-26b-a4b-it",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-26b-a4b-it:tee",
+        "google/gemma-4-31b-it",
+        "google/gemma-4-31b-it:free",
+        "google/gemma-4-31b-it:tee"
+      ],
+      "vercel-ai-gateway": [
+        "google/gemma-4-26b-a4b-it",
+        "google/gemma-4-31b-it"
+      ]
+    }
+  },
+  {
+    "label": "Gemma 3 4B / 12B / 27B IT",
+    "tasks": {
+      "code-generation": "https://ai.google.dev/gemma/docs/core/model_card_3"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "指令版本逐档列出 LiveCodeBench、HumanEval 与 MBPP。",
+    "entries": {
+      "huggingface": [
+        "google/gemma-3-12b-it",
+        "google/gemma-3-27b-it"
+      ],
+      "openrouter": [
+        "google/gemma-3-12b-it",
+        "google/gemma-3-27b-it",
+        "google/gemma-3-4b-it"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V4 Flash 0731",
+    "tasks": {
+      "code-generation": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "7 月更新模型卡中的编程智能体评测。",
+    "entries": {
+      "huggingface": [
+        "deepseek-ai/deepseek-v4-flash-0731"
+      ],
+      "qwen-token-plan": [
+        "deepseek-v4-flash-0731"
+      ],
+      "qwen-token-plan-cn": [
+        "deepseek-v4-flash-0731"
+      ],
+      "qwen-token-plan-individual": [
+        "deepseek-v4-flash-0731"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4-flash-0731"
+      ],
+      "vercel-ai-gateway": [
+        "deepseek/deepseek-v4-flash-0731"
+      ],
+      "volcengine": [
+        "deepseek-v4-flash-ga-260731"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V4 Pro 0813",
+    "tasks": {
+      "code-generation": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "8 月更新模型卡中的编程智能体评测。",
+    "entries": {
+      "openrouter": [
+        "deepseek/deepseek-v4-pro-0813"
+      ],
+      "qwen-token-plan": [
+        "deepseek-v4-pro-0813"
+      ],
+      "qwen-token-plan-cn": [
+        "deepseek-v4-pro-0813"
+      ],
+      "qwen-token-plan-individual": [
+        "deepseek-v4-pro-0813"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4-pro-0813"
+      ],
+      "volcengine": [
+        "deepseek-v4-pro-ga-260813"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V4.1 Flash",
+    "tasks": {
+      "code-generation": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡中的 Codeforces 结果。火山方舟确认经济版与标准版权重一致。",
+    "references": [
+      "https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh"
+    ],
+    "entries": {
+      "openrouter": [
+        "deepseek/deepseek-v4.1-flash:batch"
+      ],
+      "qwen-token-plan-individual": [
+        "deepseek-v4.1-flash"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4.1-flash"
+      ],
+      "radius": [
+        "deepseek-v4.1-flash"
+      ],
+      "volcengine-agent-plan": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-economy"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V4 Flash",
+    "tasks": {
+      "code-generation": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该型号的代码评测。",
+    "entries": {
+      "volcengine-coding-plan": [
+        "deepseek-v4-flash"
+      ],
+      "volcengine-agent-plan": [
+        "deepseek-v4-flash"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V4 Pro",
+    "tasks": {
+      "code-generation": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该型号的代码评测。",
+    "entries": {
+      "deepseek": [
+        "deepseek-v4-pro"
+      ],
+      "qwen-token-plan-individual": [
+        "deepseek-v4-pro"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4-pro"
+      ],
+      "volcengine": [
+        "deepseek-v4-pro-260425"
+      ],
+      "volcengine-coding-plan": [
+        "deepseek-v4-pro"
+      ],
+      "volcengine-agent-plan": [
+        "deepseek-v4-pro"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V3.1",
+    "tasks": {
+      "code-generation": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "AWS 模型卡将 deepseek.v3-v1:0 对应到 V3.1，模型卡给出 LiveCodeBench 和 SWE-bench。",
+    "references": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-v3-1.html"
+    ],
+    "entries": {
+      "amazon-bedrock": [
+        "deepseek.v3-v1:0"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek V3.2",
+    "tasks": {
+      "code-generation": "https://arxiv.org/pdf/2512.02556#page=22"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "技术报告附录 C 表 9 分列普通版两种模式的 SWE Verified 和 SWE Multilingual。",
+    "entries": {
+      "amazon-bedrock": [
+        "deepseek.v3.2"
+      ]
+    }
+  },
+  {
+    "label": "Kimi K3",
+    "tasks": {
+      "code-generation": "https://www.kimi.com/en/blog/kimi-k3"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "发布说明明确列出长程编程任务。",
+    "entries": {
+      "amazon-bedrock": [
+        "global.moonshotai.kimi-k3",
+        "in.moonshotai.kimi-k3",
+        "us.moonshotai.kimi-k3"
+      ],
+      "fireworks": [
+        "accounts/fireworks/models/kimi-k3",
+        "accounts/fireworks/routers/kimi-k3-us",
+        "accounts/fireworks/routers/kimi-k3-fast",
+        "accounts/fireworks/routers/kimi-k3-spot",
+        "accounts/fireworks/routers/kimi-k3-us-spot"
+      ],
+      "kimi-coding": [
+        "k3"
+      ],
+      "moonshotai": [
+        "kimi-k3"
+      ],
+      "moonshotai-cn": [
+        "kimi-k3"
+      ],
+      "opencode": [
+        "kimi-k3"
+      ],
+      "opencode-go": [
+        "kimi-k3"
+      ],
+      "radius": [
+        "kimi-k3"
+      ],
+      "together": [
+        "moonshotai/kimi-k3"
+      ],
+      "volcengine-coding-plan": [
+        "kimi-k3"
+      ],
+      "volcengine-agent-plan": [
+        "kimi-k3"
+      ]
+    }
+  },
+  {
+    "label": "Kimi Fast Latest",
+    "tasks": {
+      "code-generation": "https://www.kimi.com/en/blog/kimi-k3"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "路由未绑定 K3，保留系列依据。",
+    "entries": {
+      "fireworks": [
+        "accounts/fireworks/routers/kimi-fast-latest"
+      ]
+    }
+  },
+  {
+    "label": "Kimi K2.8 Preview",
+    "tasks": {
+      "code-generation": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Kimi Code 的 9 月 11 日公告明确说明本预览版的编程改进。",
+    "entries": {
+      "volcengine-agent-plan": [
+        "kimi-k2.8-preview"
+      ]
+    }
+  },
+  {
+    "label": "GLM-4.5",
+    "tasks": {
+      "code-generation": "https://huggingface.co/zai-org/GLM-4.5"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "GLM-4.5 模型卡的编程能力说明。",
+    "entries": {
+      "openrouter": [
+        "z-ai/glm-4.5"
+      ],
+      "vercel-ai-gateway": [
+        "zai/glm-4.5"
+      ],
+      "zai-api": [
+        "glm-4.5"
+      ]
+    }
+  },
+  {
+    "label": "GLM-4.7 Flash",
+    "tasks": {
+      "code-generation": "https://huggingface.co/zai-org/GLM-4.7-Flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "本型号有 SWE-bench Verified 成绩。",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/zai-org/glm-4.7-flash"
+      ]
+    }
+  },
+  {
+    "label": "GLM-4.7",
+    "tasks": {
+      "code-generation": "https://huggingface.co/zai-org/GLM-4.7"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Core Coding 评测。",
+    "entries": {
+      "zai": [
+        "glm-4.7"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5-Turbo",
+    "tasks": {
+      "code-generation": "https://docs.z.ai/guides/llm/glm-5-turbo"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该型号的 ZClawBench 软件开发任务。",
+    "references": [
+      "https://huggingface.co/datasets/zai-org/ZClawBench"
+    ],
+    "entries": {
+      "zai": [
+        "glm-5-turbo"
+      ],
+      "zai-api-cn": [
+        "glm-5-turbo"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5.3 Flash / FlashX",
+    "tasks": {
+      "code-generation": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "官方对两个型号共同说明原生视觉编程和前端开发。",
+    "entries": {
+      "baseten": [
+        "zai-org/glm-5.3-flash"
+      ],
+      "openrouter": [
+        "z-ai/glm-5.3-flashx"
+      ],
+      "radius": [
+        "glm-5.3-flash"
+      ],
+      "volcengine-agent-plan": [
+        "glm-5.3-flash"
+      ]
+    }
+  },
+  {
+    "label": "GLM Flash 浮动别名",
+    "tasks": {
+      "code-generation": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "路由未绑定具体 Flash 版本。",
+    "entries": {
+      "openrouter": [
+        "~z-ai/glm-flash-latest",
+        "~z-ai/glm-flash-latest:tee"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5.2",
+    "tasks": {
+      "code-generation": "https://huggingface.co/zai-org/GLM-5.2"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该型号模型卡中的编程与长程任务说明。",
+    "entries": {
+      "qwen-token-plan-individual": [
+        "glm-5.2"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "glm-5.2"
+      ],
+      "zai": [
+        "glm-5.2"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5.3",
+    "tasks": {
+      "code-generation": "https://huggingface.co/zai-org/GLM-5.3"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该型号模型卡中的编程与长程任务说明。",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/zai-org/glm-5.3"
+      ],
+      "qwen-token-plan-individual": [
+        "glm-5.3"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "glm-5.3"
+      ],
+      "radius": [
+        "glm-5.3"
+      ],
+      "volcengine-agent-plan": [
+        "glm-5.3"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5.3 Fast（Baseten）",
+    "tasks": {
+      "code-generation": "https://www.baseten.co/articles/best-llms-for-coding/"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Baseten 明确列出长程智能体编程用途。",
+    "references": [
+      "https://www.baseten.co/library/glm-53-fast/"
+    ],
+    "entries": {
+      "baseten": [
+        "zai-org/glm-5.3-fast"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-235B-A22B-Instruct-2507",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该尺寸与版本的模型卡明确列出编程任务。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3-235b-a22b-instruct-2507"
+      ],
+      "openrouter": [
+        "qwen/qwen3-235b-a22b-2507"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-30B-A3B-Instruct-2507",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该尺寸与版本的模型卡明确列出编程任务。",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3-30b-a3b-instruct-2507"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-Next-80B-A3B-Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v6。",
+    "entries": {
+      "amazon-bedrock": [
+        "qwen.qwen3-next-80b-a3b"
+      ],
+      "huggingface": [
+        "qwen/qwen3-next-80b-a3b-instruct"
+      ],
+      "openrouter": [
+        "qwen/qwen3-next-80b-a3b-instruct"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3-next-80b-a3b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-14B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-14B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该尺寸与版本的模型卡明确列出编程任务。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3-14b"
+      ],
+      "openrouter": [
+        "qwen/qwen3-14b"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen-3-14b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-30B-A3B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-30B-A3B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该尺寸与版本的模型卡明确列出编程任务。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3-30b-a3b"
+      ],
+      "openrouter": [
+        "qwen/qwen3-30b-a3b"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen-3-30b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-32B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-32B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该尺寸与版本的模型卡明确列出编程任务。",
+    "entries": {
+      "vercel-ai-gateway": [
+        "alibaba/qwen-3-32b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-Coder-30B-A3B-Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "30B 版本的智能体编程说明。",
+    "entries": {
+      "amazon-bedrock": [
+        "qwen.qwen3-coder-30b-a3b-v1:0"
+      ],
+      "huggingface": [
+        "qwen/qwen3-coder-30b-a3b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-VL-235B-A22B-Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Visual Coding 明确列出生成 HTML、CSS 和 JS。",
+    "entries": {
+      "amazon-bedrock": [
+        "qwen.qwen3-vl-235b-a22b"
+      ],
+      "huggingface": [
+        "qwen/qwen3-vl-235b-a22b-instruct"
+      ],
+      "openrouter": [
+        "qwen/qwen3-vl-235b-a22b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-VL-30B-A3B-Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Visual Coding 明确列出生成 HTML、CSS 和 JS。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3-vl-30b-a3b-instruct"
+      ],
+      "openrouter": [
+        "qwen/qwen3-vl-30b-a3b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-VL-8B-Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Visual Coding 明确列出生成 HTML、CSS 和 JS。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3-vl-8b-instruct"
+      ],
+      "openrouter": [
+        "qwen/qwen3-vl-8b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5 Plus 2026-04-20",
+    "tasks": {
+      "code-generation": "https://help.aliyun.com/zh/model-studio/qwen3-5-plus"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "该快照有独立的智能体编程改进说明。",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.5-plus-20260420"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5-397B-A17B / Plus（首发）",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v6。模型卡注明对应的托管版本。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.5-397b-a17b"
+      ],
+      "opencode": [
+        "qwen3.5-plus"
+      ],
+      "openrouter": [
+        "qwen/qwen3.5-397b-a17b",
+        "qwen/qwen3.5-plus-02-15"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.5-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5-35B-A3B / Flash（首发）",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v6。模型卡注明对应的托管版本。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.5-35b-a3b"
+      ],
+      "openrouter": [
+        "qwen/qwen3.5-35b-a3b",
+        "qwen/qwen3.5-flash-02-23"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.5-flash"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5-27B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.5-27B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v6。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.5-27b"
+      ],
+      "openrouter": [
+        "qwen/qwen3.5-27b",
+        "qwen/qwen3.5-27b:tee"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5-9B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.5-9B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v6。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.5-9b"
+      ],
+      "together": [
+        "qwen/qwen3.5-9b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5-122B-A10B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v6。",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.5-122b-a10b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.6-35B-A3B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡列出具体型号的编程改进。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.6-35b-a3b"
+      ],
+      "openrouter": [
+        "qwen/qwen3.6-35b-a3b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.6-27B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.6-27B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡列出具体型号的编程改进。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.6-27b"
+      ],
+      "openrouter": [
+        "qwen/qwen3.6-27b",
+        "qwen/qwen3.6-27b:tee"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.6 Flash",
+    "tasks": {
+      "code-generation": "https://help.aliyun.com/zh/model-studio/qwen3-6-flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "智能体编程与代码推理。",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.6-flash"
+      ],
+      "qwen-token-plan": [
+        "qwen3.6-flash"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.6-flash"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.6-flash"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.6-flash"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.6 Plus",
+    "tasks": {
+      "code-generation": "https://help.aliyun.com/zh/model-studio/qwen3-6-plus"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "前端编程与智能体编程。",
+    "entries": {
+      "opencode": [
+        "qwen3.6-plus"
+      ],
+      "openrouter": [
+        "qwen/qwen3.6-plus"
+      ],
+      "qwen-token-plan": [
+        "qwen3.6-plus"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.6-plus"
+      ],
+      "together": [
+        "qwen/qwen3.6-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.7 Max",
+    "tasks": {
+      "code-generation": "https://help.aliyun.com/zh/model-studio/qwen3-7-max"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "产品页列出编程任务。",
+    "entries": {
+      "qwen-token-plan-individual": [
+        "qwen3.7-max"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.7-max"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.7 Plus",
+    "tasks": {
+      "code-generation": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "根据视觉参考生成代码。",
+    "entries": {
+      "opencode-go": [
+        "qwen3.7-plus"
+      ],
+      "openrouter": [
+        "qwen/qwen3.7-plus:batch"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.7-plus"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.7-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8 Omni Flash",
+    "tasks": {
+      "code-generation": "https://qwen.ai/blog?id=qwen3.8-omni-flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "官方公告明确提到编程能力。",
+    "entries": {
+      "opencode": [
+        "qwen3.8-omni-flash"
+      ],
+      "openrouter": [
+        "qwen/qwen3.8-omni-flash"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8-2.4T-A95B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "官方模型卡的编程评测。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.8-2.4t-a95b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8-27B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "官方模型卡的编程评测。",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/qwen/qwen3.8-27b"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/qwen/qwen3.8-27b"
+      ],
+      "huggingface": [
+        "qwen/qwen3.8-27b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8 Flash",
+    "tasks": {
+      "code-generation": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "产品页列出编程辅助和自动修复代码。",
+    "entries": {
+      "opencode": [
+        "qwen3.8-flash"
+      ],
+      "opencode-go": [
+        "qwen3.8-flash"
+      ],
+      "qwen-token-plan": [
+        "qwen3.8-flash"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.8-flash"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.8-flash"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.8-flash"
+      ],
+      "together": [
+        "qwen/qwen3.8-flash"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8 Max / 0902",
+    "tasks": {
+      "code-generation": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "产品页分别说明标准版和 0902 快照的编程能力。",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.8-max-0902",
+        "qwen/qwen3.8-max-0902:batch"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.8-max"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.8-max"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.8-max-0902"
+      ]
+    }
+  },
+  {
+    "label": "Qwen4-35B-A3B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡列出前端代码开发。",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen4-35b-a3b"
+      ]
+    }
+  },
+  {
+    "label": "Llama 3.1 8B Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "指令版 HumanEval 评测。",
+    "entries": {
+      "amazon-bedrock": [
+        "meta.llama3-1-8b-instruct-v1:0",
+        "us.meta.llama3-1-8b-instruct-v1:0"
+      ]
+    }
+  },
+  {
+    "label": "Llama 3.3 70B Instruct",
+    "tasks": {
+      "code-generation": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "指令版 HumanEval 评测。",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      ]
+    }
+  },
+  {
+    "label": "Llama 4 Scout / Maverick",
+    "tasks": {
+      "code-generation": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "同表列出两个指令版本的 LiveCodeBench 评测。",
+    "references": [
+      "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
+    ],
+    "entries": {
+      "amazon-bedrock": [
+        "meta.llama4-maverick-17b-instruct-v1:0",
+        "us.meta.llama4-maverick-17b-instruct-v1:0",
+        "meta.llama4-scout-17b-instruct-v1:0",
+        "us.meta.llama4-scout-17b-instruct-v1:0"
+      ],
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/meta/llama-4-scout-17b-16e-instruct"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/meta/llama-4-scout-17b-16e-instruct"
+      ],
+      "huggingface": [
+        "meta-llama/llama-4-maverick-17b-128e-instruct"
+      ],
+      "openrouter": [
+        "meta-llama/llama-4-maverick",
+        "meta-llama/llama-4-scout"
+      ],
+      "vercel-ai-gateway": [
+        "meta/llama-4-maverick",
+        "meta/llama-4-scout"
+      ]
+    }
+  },
+  {
+    "label": "Ministral 3 3B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench 列在 Reasoning 表，不能给 Instruct 或未标明分支的入口直接提供依据。",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.ministral-3-3b-instruct"
+      ],
+      "mistral": [
+        "ministral-3b-2512",
+        "ministral-3b-latest"
+      ],
+      "openrouter": [
+        "mistralai/ministral-3b-2512"
+      ],
+      "vercel-ai-gateway": [
+        "mistral/ministral-3b"
+      ]
+    }
+  },
+  {
+    "label": "Ministral 3 8B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench 列在 Reasoning 表，不能给 Instruct 或未标明分支的入口直接提供依据。",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.ministral-3-8b-instruct"
+      ],
+      "mistral": [
+        "ministral-8b-2512",
+        "ministral-8b-latest"
+      ],
+      "openrouter": [
+        "mistralai/ministral-8b-2512",
+        "mistralai/ministral-8b-2512:batch"
+      ],
+      "vercel-ai-gateway": [
+        "mistral/ministral-8b"
+      ]
+    }
+  },
+  {
+    "label": "Ministral 3 14B",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench 列在 Reasoning 表，不能给 Instruct 或未标明分支的入口直接提供依据。",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.ministral-3-14b-instruct"
+      ],
+      "mistral": [
+        "ministral-14b-2512",
+        "ministral-14b-latest"
+      ],
+      "openrouter": [
+        "mistralai/ministral-14b-2512"
+      ],
+      "vercel-ai-gateway": [
+        "mistral/ministral-14b"
+      ]
+    }
+  },
+  {
+    "label": "Magistral / Mistral 浮动别名",
+    "tasks": {
+      "code-generation": "https://docs.mistral.ai/models"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "未固定到具体的模型版本。",
+    "entries": {
+      "mistral": [
+        "magistral-medium-latest",
+        "mistral-medium-latest",
+        "mistral-small-latest"
+      ]
+    }
+  },
+  {
+    "label": "Magistral-Small-2509",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Magistral-Small-2509"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench v5。",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.magistral-small-2509"
+      ]
+    }
+  },
+  {
+    "label": "Mistral-Medium-3.5-128B-2604",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B-2604"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "2604 的编程能力说明。",
+    "entries": {
+      "mistral": [
+        "mistral-medium-2604"
+      ]
+    }
+  },
+  {
+    "label": "Mistral-Large-3-675B-Instruct-2512",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "明确列出通用编程助手用途。",
+    "entries": {
+      "openrouter": [
+        "mistralai/mistral-large-2512:batch"
+      ]
+    }
+  },
+  {
+    "label": "Mistral-Small-4-119B-2603",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "明确列出编程用途。",
+    "entries": {
+      "mistral": [
+        "mistral-small-2603"
+      ],
+      "openrouter": [
+        "mistralai/mistral-small-2603",
+        "mistralai/mistral-small-2603:batch"
+      ]
+    }
+  },
+  {
+    "label": "Mistral-Small-24B-Instruct-2501",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "HumanEval Instruct。",
+    "entries": {
+      "openrouter": [
+        "mistralai/mistral-small-24b-instruct-2501"
+      ]
+    }
+  },
+  {
+    "label": "Mistral-Small-3.1-24B-Instruct-2503",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "明确列出编程与数学推理。",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/mistralai/mistral-small-3.1-24b-instruct"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/mistralai/mistral-small-3.1-24b-instruct"
+      ],
+      "openrouter": [
+        "mistralai/mistral-small-3.1-24b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Mistral-Small-3.2-24B-Instruct-2506",
+    "tasks": {
+      "code-generation": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "HumanEval Plus 和 MBPP Plus。",
+    "entries": {
+      "openrouter": [
+        "mistralai/mistral-small-3.2-24b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "MiniMax M3.1 Flash",
+    "tasks": {
+      "code-generation": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡明确列出编程与 DeepSWE。",
+    "entries": {
+      "radius": [
+        "minimax-m3.1-flash"
+      ]
+    }
+  },
+  {
+    "label": "MiniMax M3",
+    "tasks": {
+      "code-generation": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡的 Coding & Cowork 章节。",
+    "entries": {
+      "radius": [
+        "minimax-m3"
+      ]
+    }
+  },
+  {
+    "label": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "tasks": {
+      "code-generation": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "LiveCodeBench。",
+    "entries": {
+      "amazon-bedrock": [
+        "nvidia.nemotron-super-3-120b"
+      ],
+      "huggingface": [
+        "nvidia/nvidia-nemotron-3-super-120b-a12b-fp8"
+      ],
+      "openrouter": [
+        "nvidia/nemotron-3-super-120b-a12b"
+      ],
+      "vercel-ai-gateway": [
+        "nvidia/nemotron-3-super-120b-a12b"
+      ]
+    }
+  },
+  {
+    "label": "NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+    "tasks": {
+      "code-generation": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "NVFP4 版本的 SWE-Bench Verified。",
+    "entries": {
+      "fireworks": [
+        "accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+        "accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot"
+      ]
+    }
+  },
+  {
+    "label": "NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "tasks": {
+      "code-generation": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "SWE-Bench Verified。",
+    "entries": {
+      "huggingface": [
+        "nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16"
+      ],
+      "nvidia": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "openrouter": [
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "vercel-ai-gateway": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ]
+    }
+  },
+  {
+    "label": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "tasks": {
+      "code-generation": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡明确列出编程。",
+    "entries": {
+      "huggingface": [
+        "nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16"
+      ]
+    }
+  },
+  {
+    "label": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+    "tasks": {
+      "code-generation": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡明确列出编程。",
+    "entries": {
+      "baseten": [
+        "nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "nvidia": [
+        "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "opencode": [
+        "nemotron-3.5-super-vl-free"
+      ],
+      "openrouter": [
+        "nvidia/nemotron-3.5-super-vl",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "together": [
+        "nvidia/nvidia-nemotron-3.5-super-vl"
+      ]
+    }
+  },
+  {
+    "label": "Doubao Seed 2.0 Code Preview、2.0 Lite 0428、2.1 Turbo / Lite",
+    "tasks": {
+      "code-generation": "https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "逐条核对发布公告中的代码开发、前端开发或 Coding 任务。",
+    "entries": {
+      "vercel-ai-gateway": [
+        "bytedance/seed-2.1-turbo"
+      ],
+      "volcengine": [
+        "doubao-seed-2-1-turbo-260628",
+        "doubao-seed-2-0-lite-260428",
+        "doubao-seed-2-0-code-preview-260215"
+      ],
+      "volcengine-agent-plan": [
+        "doubao-seed-2.1-lite"
+      ]
+    }
+  },
+  {
+    "label": "Seed 2.0 Lite / Pro",
+    "tasks": {
+      "code-generation": "https://seed.bytedance.com/en/seed2"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "CodingAgent 表列出 Lite 0215、0428 和 Pro 0215 的 SWE-Bench Pro 等评测。",
+    "entries": {
+      "openrouter": [
+        "bytedance-seed/seed-2.0-lite"
+      ],
+      "volcengine": [
+        "doubao-seed-2-0-pro-260215",
+        "doubao-seed-2-0-lite-260215"
+      ]
+    }
+  },
+  {
+    "label": "Seed 2.0 Mini",
+    "tasks": {
+      "code-generation": "https://seed.bytedance.com/en/seed2"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "CodingAgent 表未列出 Mini 的成绩，不能沿用 Lite 或 Pro 的分数。0428 版本支持续写，但文档没有列出对应型号的代码结果。",
+    "references": [
+      "https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/responses-api-text-generation"
+    ],
+    "entries": {
+      "openrouter": [
+        "bytedance-seed/seed-2.0-mini"
+      ],
+      "volcengine": [
+        "doubao-seed-2-0-mini-260428",
+        "doubao-seed-2-0-mini-260215"
+      ],
+      "volcengine-coding-plan": [
+        "doubao-seed-2.0-mini"
+      ],
+      "volcengine-agent-plan": [
+        "doubao-seed-2.0-mini"
+      ]
+    }
+  },
+  {
+    "label": "Grok 4.20",
+    "tasks": {
+      "code-generation": "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf#page=1"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "系统卡的预期用途包含编程。",
+    "entries": {
+      "vercel-ai-gateway": [
+        "spacexai/grok-4.20-multi-agent-batch",
+        "spacexai/grok-4.20-non-reasoning-batch",
+        "spacexai/grok-4.20-reasoning-batch"
+      ]
+    }
+  },
+  {
+    "label": "Nova 2 Lite",
+    "tasks": {
+      "code-generation": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/whats-new.html"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Extended thinking and reasoning 明确列出代码生成。",
+    "entries": {
+      "amazon-bedrock": [
+        "amazon.nova-2-lite-v1:0",
+        "eu.amazon.nova-2-lite-v1:0",
+        "global.amazon.nova-2-lite-v1:0",
+        "jp.amazon.nova-2-lite-v1:0",
+        "us.amazon.nova-2-lite-v1:0"
+      ],
+      "openrouter": [
+        "amazon/nova-2-lite-v1"
+      ],
+      "vercel-ai-gateway": [
+        "amazon/nova-2-lite"
+      ]
+    }
+  },
+  {
+    "label": "Nova Micro / Lite",
+    "tasks": {
+      "code-generation": "https://cdn.amazon.science/96/7d/0d3e59514abf8fdcfafcdc574300/nova-tech-report-20250317-0810.pdf#page=12"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "技术报告按型号给出 Python 代码生成的 HumanEval 结果。",
+    "entries": {
+      "amazon-bedrock": [
+        "amazon.nova-lite-v1:0",
+        "apac.amazon.nova-lite-v1:0",
+        "ca.amazon.nova-lite-v1:0",
+        "eu.amazon.nova-lite-v1:0",
+        "us.amazon.nova-lite-v1:0",
+        "amazon.nova-micro-v1:0",
+        "apac.amazon.nova-micro-v1:0",
+        "eu.amazon.nova-micro-v1:0",
+        "us.amazon.nova-micro-v1:0"
+      ],
+      "openrouter": [
+        "amazon/nova-lite-v1",
+        "amazon/nova-micro-v1"
+      ],
+      "vercel-ai-gateway": [
+        "amazon/nova-lite",
+        "amazon/nova-micro"
+      ]
+    }
+  },
+  {
+    "label": "Ling 3.0 Flash",
+    "tasks": {
+      "code-generation": "https://huggingface.co/inclusionAI/Ling-3.0-flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡明确列出 Coding Agent。",
+    "entries": {
+      "ant-ling": [
+        "ling-3.0-flash"
+      ],
+      "huggingface": [
+        "inclusionai/ling-3.0-flash"
+      ],
+      "openrouter": [
+        "inclusionai/ling-3.0-flash"
+      ],
+      "vercel-ai-gateway": [
+        "inclusionai/ling-3.0-flash"
+      ]
+    }
+  },
+  {
+    "label": "Ling 3.0 Flash VL",
+    "tasks": {
+      "code-generation": "https://huggingface.co/inclusionAI/Ling-3.0-flash"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "VL 卡提到继承语言、推理和长上下文能力，未单列编程结果。",
+    "references": [
+      "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL"
+    ],
+    "entries": {
+      "ant-ling": [
+        "ling-3.0-flash-vl"
+      ],
+      "huggingface": [
+        "inclusionai/ling-3.0-flash-vl"
+      ],
+      "openrouter": [
+        "inclusionai/ling-3.0-flash-vl"
+      ],
+      "vercel-ai-gateway": [
+        "inclusionai/ling-3.0-flash-vl"
+      ]
+    }
+  },
+  {
+    "label": "Ember-1",
+    "tasks": {
+      "code-generation": "https://fireworks.ai/blog/ember-1"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Fireworks 在发布公告中说明了内部日常编程和智能体实测。",
+    "entries": {
+      "fireworks": [
+        "accounts/fireworks/models/ember-1",
+        "accounts/fireworks/routers/ember-1-spot"
+      ],
+      "openrouter": [
+        "fireworks/ember-1"
+      ]
+    }
+  },
+  {
+    "label": "Hy4 Flash",
+    "tasks": {
+      "code-generation": "https://huggingface.co/tencent/Hy4-flash"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "模型卡给出包含 DeepSWE 和 ProgramBench 的智能体评测。",
+    "entries": {
+      "fireworks": [
+        "accounts/fireworks/models/hy4-flash",
+        "accounts/fireworks/routers/hy4-flash-spot"
+      ],
+      "huggingface": [
+        "tencent/hy4-flash"
+      ],
+      "opencode": [
+        "hy4-flash-free"
+      ],
+      "opencode-go": [
+        "hy4-flash"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.2 Pro",
+    "tasks": {
+      "code-generation": "https://openai.com/index/introducing-gpt-5-2/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "OpenRouter 将该型号描述为支持智能体编程，但原厂评测表未列出 Pro 的代码分数。这三个入口也不属于 OpenRouter。",
+    "references": [
+      "https://openrouter.ai/openai/gpt-5.2-pro"
+    ],
+    "entries": {
+      "azure": [
+        "gpt-5.2-pro"
+      ],
+      "openai": [
+        "gpt-5.2-pro"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.2-pro"
+      ]
+    }
+  },
+  {
+    "label": "GPT-5.4 Pro",
+    "tasks": {
+      "code-generation": "https://ai.azure.com/catalog/models/gpt-5.4-pro"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Microsoft Foundry 的 GPT-5.4 Pro 型号页在能力与用途两节明确列出编程。",
+    "references": [
+      "https://developers.openai.com/api/docs/models/gpt-5.4-pro"
+    ],
+    "entries": {
+      "azure": [
+        "gpt-5.4-pro"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-5.4-pro"
+      ],
+      "openai": [
+        "gpt-5.4-pro"
+      ],
+      "openrouter": [
+        "openai/gpt-5.4-pro",
+        "openai/gpt-5.4-pro:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.4-pro"
+      ]
+    }
+  },
+  {
+    "label": "GLM-4.5-X / AirX",
+    "tasks": {
+      "code-generation": "https://docs.z.ai/guides/llm/glm-4.5"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "X 和 AirX 有单独的速度说明，未确认与原版编程能力一致。",
+    "entries": {
+      "zai-api": [
+        "glm-4.5-x",
+        "glm-4.5-airx"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5.2 / 5.3 Highspeed",
+    "tasks": {
+      "code-generation": "https://zcode.z.ai/cn/docs/configuration"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "后缀匹配用于客户端配置，无法证明与基础模型权重相同。",
+    "references": [
+      "https://huggingface.co/zai-org/GLM-5.2",
+      "https://huggingface.co/zai-org/GLM-5.3"
+    ],
+    "entries": {
+      "zai": [
+        "glm-5.2-highspeed",
+        "glm-5.3-highspeed"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8 Max Prime",
+    "tasks": {
+      "code-generation": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "Vercel 对 Prime 的说明提及编程，尚未核实 OpenRouter 的这一入口与之等同。",
+    "references": [
+      "https://vercel.com/ai-gateway/models/qwen3.8-max-prime",
+      "https://openrouter.ai/qwen/qwen3.8-max-prime"
+    ],
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.8-max-prime"
+      ]
+    }
+  },
+  {
+    "label": "Grok 4.3",
+    "tasks": {
+      "code-generation": "https://spacexsi.com/news/grok-amazon-bedrock"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "evidence": "厂商提到代码库处理，但未单独说明代码生成。4.20 系统卡的编程用途仅作系列依据。",
+    "references": [
+      "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf#page=1"
+    ],
+    "entries": {
+      "openrouter": [
+        "x-ai/grok-4.3:batch"
+      ],
+      "vercel-ai-gateway": [
+        "spacexai/grok-4.3-batch"
+      ]
+    }
+  },
+  {
+    "label": "Claude",
+    "tasks": {
+      "code-generation": "https://platform.claude.com/docs/en/overview",
+      "translation": "https://platform.claude.com/docs/en/overview",
+      "ocr": "https://platform.claude.com/cookbook/multimodal-how-to-transcribe-text"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "au.anthropic.claude-opus-4-6-v1",
+        "au.anthropic.claude-sonnet-4-6",
+        "anthropic.claude-fable-5-2",
+        "global.anthropic.claude-fable-5-2",
+        "us.anthropic.claude-fable-5-2",
+        "anthropic.claude-opus-4-1-20250805-v1:0",
+        "us.anthropic.claude-opus-4-1-20250805-v1:0",
+        "anthropic.claude-opus-4-5-20251101-v1:0",
+        "eu.anthropic.claude-opus-4-5-20251101-v1:0",
+        "global.anthropic.claude-opus-4-5-20251101-v1:0",
+        "us.anthropic.claude-opus-4-5-20251101-v1:0",
+        "anthropic.claude-opus-4-6-v1",
+        "eu.anthropic.claude-opus-4-6-v1",
+        "global.anthropic.claude-opus-4-6-v1",
+        "us.anthropic.claude-opus-4-6-v1",
+        "anthropic.claude-opus-4-8",
+        "au.anthropic.claude-opus-4-8",
+        "eu.anthropic.claude-opus-4-8",
+        "global.anthropic.claude-opus-4-8",
+        "jp.anthropic.claude-opus-4-8",
+        "us.anthropic.claude-opus-4-8",
+        "au.anthropic.claude-opus-5",
+        "eu.anthropic.claude-opus-5",
+        "global.anthropic.claude-opus-5",
+        "in.anthropic.claude-opus-5",
+        "us.anthropic.claude-opus-5",
+        "anthropic.claude-opus-5-5",
+        "au.anthropic.claude-opus-5-5",
+        "eu.anthropic.claude-opus-5-5",
+        "global.anthropic.claude-opus-5-5",
+        "jp.anthropic.claude-opus-5-5",
+        "us.anthropic.claude-opus-5-5",
+        "anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "au.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "global.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "jp.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "anthropic.claude-sonnet-4-6",
+        "eu.anthropic.claude-sonnet-4-6",
+        "global.anthropic.claude-sonnet-4-6",
+        "jp.anthropic.claude-sonnet-4-6",
+        "us.anthropic.claude-sonnet-4-6",
+        "anthropic.claude-sonnet-5",
+        "au.anthropic.claude-sonnet-5",
+        "eu.anthropic.claude-sonnet-5",
+        "global.anthropic.claude-sonnet-5",
+        "in.anthropic.claude-sonnet-5",
+        "us.anthropic.claude-sonnet-5",
+        "anthropic.claude-sonnet-5-5",
+        "au.anthropic.claude-sonnet-5-5",
+        "ca.anthropic.claude-sonnet-5-5",
+        "eu.anthropic.claude-sonnet-5-5",
+        "global.anthropic.claude-sonnet-5-5",
+        "jp.anthropic.claude-sonnet-5-5",
+        "us.anthropic.claude-sonnet-5-5"
+      ],
+      "anthropic": [
+        "claude-fable-5-2",
+        "claude-opus-4-5-20251101",
+        "claude-opus-4-5",
+        "claude-opus-4-6",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-sonnet-5-5"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-fable-5-2",
+        "claude-opus-4-5",
+        "claude-opus-4-6",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-sonnet-4-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-sonnet-5-5"
+      ],
+      "github-copilot": [
+        "claude-fable-5.2",
+        "claude-opus-4.8",
+        "claude-opus-5.5",
+        "claude-sonnet-4.6",
+        "claude-sonnet-5",
+        "claude-sonnet-5.5"
+      ],
+      "opencode": [
+        "claude-fable-5-2",
+        "claude-opus-4-5",
+        "claude-opus-4-6",
+        "claude-opus-4-7",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-sonnet-5-5"
+      ],
+      "openrouter": [
+        "anthropic/claude-fable-5",
+        "anthropic/claude-fable-5:batch",
+        "anthropic/claude-fable-5.1",
+        "anthropic/claude-fable-5.1:batch",
+        "anthropic/claude-fable-5.2",
+        "anthropic/claude-fable-5.2:batch",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5:batch",
+        "anthropic/claude-opus-4.1",
+        "anthropic/claude-opus-4.1:batch",
+        "anthropic/claude-opus-4.5",
+        "anthropic/claude-opus-4.5:batch",
+        "anthropic/claude-opus-4.6",
+        "anthropic/claude-opus-4.6:batch",
+        "anthropic/claude-opus-4.7",
+        "anthropic/claude-opus-4.7:batch",
+        "anthropic/claude-opus-4.8",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-opus-5:batch",
+        "anthropic/claude-opus-5.5",
+        "anthropic/claude-opus-5.5:batch",
+        "~anthropic/claude-opus-latest",
+        "anthropic/claude-sonnet-4.5",
+        "anthropic/claude-sonnet-4.6",
+        "anthropic/claude-sonnet-4.6:batch",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-sonnet-5:batch",
+        "anthropic/claude-sonnet-5.5",
+        "~anthropic/claude-sonnet-latest"
+      ],
+      "radius": [
+        "claude-fable-5-2"
+      ],
+      "vercel-ai-gateway": [
+        "anthropic/claude-fable-5.1",
+        "anthropic/claude-fable-5.1-batch",
+        "anthropic/claude-fable-5.2",
+        "anthropic/claude-fable-5.2-batch",
+        "anthropic/claude-fable-5.2-fast",
+        "anthropic/claude-haiku-4.5",
+        "anthropic/claude-haiku-4.5-batch",
+        "anthropic/claude-opus-4.5",
+        "anthropic/claude-opus-4.5-batch",
+        "anthropic/claude-opus-4.6",
+        "anthropic/claude-opus-4.6-batch",
+        "anthropic/claude-opus-4.7",
+        "anthropic/claude-opus-4.7-batch",
+        "anthropic/claude-opus-4.8",
+        "anthropic/claude-opus-4.8-batch",
+        "anthropic/claude-opus-4.8-fast",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-opus-5-batch",
+        "anthropic/claude-opus-5-fast",
+        "anthropic/claude-opus-5.5",
+        "anthropic/claude-opus-5.5-batch",
+        "anthropic/claude-opus-5.5-fast",
+        "anthropic/claude-sonnet-4.5",
+        "anthropic/claude-sonnet-4.6",
+        "anthropic/claude-sonnet-4.6-batch",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-sonnet-5-batch",
+        "anthropic/claude-sonnet-5.5"
+      ]
+    }
+  },
+  {
+    "label": "Claude",
+    "tasks": {
+      "translation": "https://platform.claude.com/docs/en/overview",
+      "ocr": "https://platform.claude.com/cookbook/multimodal-how-to-transcribe-text"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "anthropic.claude-fable-5",
+        "global.anthropic.claude-fable-5",
+        "us.anthropic.claude-fable-5",
+        "anthropic.claude-fable-5-1",
+        "global.anthropic.claude-fable-5-1",
+        "us.anthropic.claude-fable-5-1",
+        "anthropic.claude-haiku-4-5-20251001-v1:0",
+        "au.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "anthropic.claude-haiku-5-5",
+        "au.anthropic.claude-haiku-5-5",
+        "ca.anthropic.claude-haiku-5-5",
+        "eu.anthropic.claude-haiku-5-5",
+        "global.anthropic.claude-haiku-5-5",
+        "jp.anthropic.claude-haiku-5-5",
+        "us.anthropic.claude-haiku-5-5",
+        "anthropic.claude-opus-4-7",
+        "au.anthropic.claude-opus-4-7",
+        "eu.anthropic.claude-opus-4-7",
+        "global.anthropic.claude-opus-4-7",
+        "jp.anthropic.claude-opus-4-7",
+        "us.anthropic.claude-opus-4-7"
+      ],
+      "anthropic": [
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5",
+        "claude-haiku-5-5",
+        "claude-opus-4-7"
+      ],
+      "cloudflare-ai-gateway": [
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-haiku-4-5",
+        "claude-haiku-5-5",
+        "claude-opus-4-7"
+      ],
+      "github-copilot": [
+        "claude-fable-5.1",
+        "claude-haiku-4.5",
+        "claude-haiku-5.5"
+      ],
+      "opencode": [
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-haiku-4-5",
+        "claude-haiku-5-5"
+      ],
+      "opencode-go": [
+        "claude-haiku-5-5"
+      ],
+      "openrouter": [
+        "~anthropic/claude-fable-latest",
+        "anthropic/claude-haiku-4.5",
+        "anthropic/claude-haiku-4.5:batch",
+        "~anthropic/claude-haiku-latest",
+        "anthropic/claude-mythos-5",
+        "anthropic/claude-mythos-5.1",
+        "anthropic/claude-mythos-5.2",
+        "anthropic/claude-opus-4.8:batch",
+        "anthropic/claude-sonnet-5.5:batch"
+      ],
+      "radius": [
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-haiku-4-5",
+        "claude-haiku-5-5",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5",
+        "claude-sonnet-5-5"
+      ],
+      "vercel-ai-gateway": [
+        "anthropic/claude-fable-5",
+        "anthropic/claude-fable-5-batch",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5-batch",
+        "anthropic/claude-sonnet-5.5-batch"
+      ]
+    }
+  },
+  {
+    "label": "GPT / o 系列",
+    "tasks": {
+      "code-generation": "https://developers.openai.com/api/docs/guides/code-generation",
+      "translation": "https://help.openai.com/en/articles/6742369-how-can-i-use-the-openai-api-with-text-in-different-languages",
+      "ocr": "https://developers.openai.com/api/docs/guides/images-vision"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "openai.gpt-5.4",
+        "us.openai.gpt-5.4",
+        "openai.gpt-5.5",
+        "us.openai.gpt-5.5",
+        "openai.gpt-5.6-sol",
+        "global.openai.gpt-5.6-sol",
+        "us.openai.gpt-5.6-sol",
+        "openai.gpt-6-astra",
+        "global.openai.gpt-6-astra",
+        "us.openai.gpt-6-astra",
+        "openai.gpt-6-sol",
+        "global.openai.gpt-6-sol",
+        "us.openai.gpt-6-sol",
+        "openai.gpt-6.1-sol",
+        "global.openai.gpt-6.1-sol",
+        "us.openai.gpt-6.1-sol",
+        "openai.gpt-6.2-astra",
+        "global.openai.gpt-6.2-astra",
+        "us.openai.gpt-6.2-astra",
+        "openai.gpt-6.2-sol",
+        "global.openai.gpt-6.2-sol",
+        "us.openai.gpt-6.2-sol",
+        "openai.gpt-6.3-astra",
+        "global.openai.gpt-6.3-astra",
+        "us.openai.gpt-6.3-astra"
+      ],
+      "azure": [
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-4o",
+        "gpt-5",
+        "gpt-5-pro",
+        "gpt-5.1",
+        "gpt-5.2",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.5",
+        "gpt-5.6-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-4o",
+        "gpt-5",
+        "gpt-5-mini",
+        "gpt-5.1",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.5",
+        "gpt-5.5-pro",
+        "gpt-5.6-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "o3",
+        "o3-mini",
+        "o4-mini",
+        "gpt-6.3-astra"
+      ],
+      "github-copilot": [
+        "gpt-5.6-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ],
+      "openai": [
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-4o",
+        "gpt-4o-2024-08-06",
+        "gpt-4o-2024-11-20",
+        "gpt-5.1",
+        "gpt-5.2",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.5",
+        "gpt-5.5-pro",
+        "gpt-5.6-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ],
+      "openai-codex": [
+        "gpt-6.3-astra"
+      ],
+      "opencode": [
+        "gpt-5",
+        "gpt-5.1",
+        "gpt-5.2",
+        "gpt-5.4",
+        "gpt-5.4-pro",
+        "gpt-5.5",
+        "gpt-5.5-pro",
+        "gpt-5.6-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ],
+      "openrouter": [
+        "openai/gpt-4.1",
+        "openai/gpt-4.1:batch",
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4o",
+        "openai/gpt-4o-2024-05-13",
+        "openai/gpt-4o-2024-08-06",
+        "openai/gpt-4o-2024-11-20",
+        "openai/gpt-5",
+        "openai/gpt-5-mini",
+        "openai/gpt-5.1",
+        "openai/gpt-5.2",
+        "openai/gpt-5.2-pro",
+        "openai/gpt-5.2-pro:batch",
+        "openai/gpt-5.4",
+        "openai/gpt-5.4-mini",
+        "openai/gpt-5.4-mini:batch",
+        "openai/gpt-5.5",
+        "openai/gpt-5.5-pro",
+        "openai/gpt-5.6-luna",
+        "openai/gpt-5.6-luna-pro",
+        "openai/gpt-5.6-sol",
+        "openai/gpt-5.6-sol:batch",
+        "openai/gpt-5.6-sol-pro",
+        "openai/gpt-5.6-terra",
+        "openai/gpt-5.6-terra:batch",
+        "openai/gpt-5.6-terra-pro",
+        "openai/gpt-6-astra",
+        "openai/gpt-6-astra:batch",
+        "openai/gpt-6-astra-pro",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna-pro",
+        "openai/gpt-6-sol",
+        "openai/gpt-6-sol-pro",
+        "openai/gpt-6.1-sol",
+        "openai/gpt-6.1-sol:batch",
+        "openai/gpt-6.1-sol-pro",
+        "openai/gpt-6.1-terra",
+        "openai/gpt-6.1-terra:batch",
+        "openai/gpt-6.1-terra-pro",
+        "openai/gpt-6.2-astra",
+        "openai/gpt-6.2-astra-pro",
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.2-sol-pro",
+        "openai/gpt-6.3-astra",
+        "openai/gpt-6.3-astra:batch"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.2",
+        "openai/gpt-5.2-fast",
+        "openai/gpt-5.4",
+        "openai/gpt-5.4-fast",
+        "openai/gpt-5.4-mini",
+        "openai/gpt-5.4-mini-fast",
+        "openai/gpt-5.5",
+        "openai/gpt-5.5-fast",
+        "openai/gpt-5.5-pro",
+        "openai/gpt-5.6-luna",
+        "openai/gpt-5.6-sol",
+        "openai/gpt-5.6-sol-batch",
+        "openai/gpt-5.6-sol-fast",
+        "openai/gpt-5.6-terra",
+        "openai/gpt-4.1",
+        "openai/gpt-4.1-fast",
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4.1-mini-fast",
+        "openai/gpt-4o",
+        "openai/gpt-4o-fast",
+        "openai/gpt-5",
+        "openai/gpt-5-mini",
+        "openai/gpt-6-astra",
+        "openai/gpt-6-astra-batch",
+        "openai/gpt-6-astra-fast",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna-batch",
+        "openai/gpt-6-luna-fast",
+        "openai/gpt-6-sol",
+        "openai/gpt-6-sol-batch",
+        "openai/gpt-6-sol-fast",
+        "openai/gpt-6.1-sol",
+        "openai/gpt-6.1-sol-batch",
+        "openai/gpt-6.1-sol-fast",
+        "openai/gpt-6.1-terra",
+        "openai/gpt-6.2-astra",
+        "openai/gpt-6.2-astra-fast",
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.2-sol-fast",
+        "openai/o1",
+        "openai/o3-mini",
+        "openai/o4-mini",
+        "openai/gpt-6.3-astra",
+        "openai/gpt-6.3-astra-fast"
+      ]
+    }
+  },
+  {
+    "label": "GPT / o 系列",
+    "tasks": {
+      "translation": "https://help.openai.com/en/articles/6742369-how-can-i-use-the-openai-api-with-text-in-different-languages",
+      "ocr": "https://developers.openai.com/api/docs/guides/images-vision"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "openai.gpt-5.6-luna",
+        "global.openai.gpt-5.6-luna",
+        "in.openai.gpt-5.6-luna",
+        "us.openai.gpt-5.6-luna",
+        "openai.gpt-5.6-terra",
+        "global.openai.gpt-5.6-terra",
+        "in.openai.gpt-5.6-terra",
+        "us.openai.gpt-5.6-terra",
+        "openai.gpt-6-luna",
+        "global.openai.gpt-6-luna",
+        "us.openai.gpt-6-luna",
+        "openai.gpt-6.1-terra",
+        "global.openai.gpt-6.1-terra",
+        "us.openai.gpt-6.1-terra"
+      ],
+      "azure": [
+        "chat-latest",
+        "gpt-4o-2024-08-06",
+        "gpt-4o-2024-11-20",
+        "gpt-4o-mini",
+        "gpt-5-mini",
+        "gpt-5-nano",
+        "gpt-5.2-pro",
+        "gpt-5.4-nano",
+        "gpt-5.4-pro",
+        "gpt-5.5-pro",
+        "gpt-5.6-luna",
+        "gpt-5.6-terra",
+        "gpt-6-luna",
+        "gpt-6.1-terra",
+        "o3",
+        "o3-pro"
+      ],
+      "cloudflare-ai-gateway": [
+        "gpt-4.1-nano",
+        "gpt-4o-mini",
+        "gpt-5-nano",
+        "gpt-5.4-nano",
+        "gpt-5.4-pro",
+        "gpt-5.6-luna",
+        "gpt-5.6-terra",
+        "gpt-6-luna",
+        "gpt-6.1-terra"
+      ],
+      "github-copilot": [
+        "gpt-5.4-nano",
+        "gpt-5.6-luna",
+        "gpt-6-luna",
+        "gpt-6.1-terra"
+      ],
+      "openai": [
+        "chat-latest",
+        "gpt-4o-mini",
+        "gpt-5",
+        "gpt-5-mini",
+        "gpt-5-nano",
+        "gpt-5-pro",
+        "gpt-5.2-pro",
+        "gpt-5.4-nano",
+        "gpt-5.4-pro",
+        "gpt-5.6-luna",
+        "gpt-5.6-terra",
+        "gpt-6-luna",
+        "gpt-6.1-terra",
+        "o3",
+        "o3-pro"
+      ],
+      "openai-codex": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "opencode": [
+        "gpt-5-nano",
+        "gpt-5.4-mini",
+        "gpt-5.4-nano",
+        "gpt-5.6-luna",
+        "gpt-5.6-terra",
+        "gpt-6-luna"
+      ],
+      "opencode-go": [
+        "gpt-5.6-luna",
+        "gpt-6-luna"
+      ],
+      "openrouter": [
+        "openai/gpt-chat-latest",
+        "~openai/gpt-mini-latest",
+        "openai/gpt-4.1-mini:batch",
+        "openai/gpt-4.1-nano",
+        "openai/gpt-4o:batch",
+        "openai/gpt-4o-mini",
+        "openai/gpt-4o-mini-2024-07-18",
+        "openai/gpt-4o-mini:batch",
+        "openai/gpt-5-nano",
+        "openai/gpt-5.1:batch",
+        "openai/gpt-5.2:batch",
+        "openai/gpt-5.2-chat",
+        "openai/gpt-5.4:batch",
+        "openai/gpt-5.4-nano",
+        "openai/gpt-5.4-nano:batch",
+        "openai/gpt-5.4-pro",
+        "openai/gpt-5.4-pro:batch",
+        "openai/gpt-5.5:batch",
+        "openai/gpt-5.5-pro:batch",
+        "openai/gpt-5.6-luna:batch",
+        "openai/gpt-5.6-luna-pro:batch",
+        "openai/gpt-5.6-sol-pro:batch",
+        "openai/gpt-5.6-terra-pro:batch",
+        "openai/gpt-6-astra-pro:batch",
+        "openai/gpt-6-luna:batch",
+        "openai/gpt-6-luna-pro:batch",
+        "openai/gpt-6-sol:batch",
+        "openai/gpt-6-sol-pro:batch",
+        "openai/gpt-6.1-sol-pro:batch",
+        "openai/gpt-6.1-terra-pro:batch",
+        "openai/gpt-6.2-astra:batch",
+        "openai/gpt-6.2-astra-pro:batch",
+        "openai/gpt-6.2-sol:batch",
+        "openai/gpt-6.2-sol-pro:batch"
+      ],
+      "radius": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.1-thinking",
+        "openai/gpt-5.1-thinking-fast",
+        "openai/gpt-5.2-pro",
+        "openai/gpt-5.2-batch",
+        "openai/gpt-5.4-batch",
+        "openai/gpt-5.4-mini-batch",
+        "openai/gpt-5.4-nano",
+        "openai/gpt-5.4-nano-batch",
+        "openai/gpt-5.4-pro",
+        "openai/gpt-5.5-batch",
+        "openai/gpt-5.5-pro-batch",
+        "openai/gpt-5.6-luna-batch",
+        "openai/gpt-5.6-luna-fast",
+        "openai/gpt-5.6-terra-batch",
+        "openai/gpt-5.6-terra-fast",
+        "openai/gpt-4.1-batch",
+        "openai/gpt-4.1-mini-batch",
+        "openai/gpt-4.1-nano",
+        "openai/gpt-4o-batch",
+        "openai/gpt-4o-mini",
+        "openai/gpt-4o-mini-batch",
+        "openai/gpt-4o-mini-fast",
+        "openai/gpt-5-batch",
+        "openai/gpt-5-fast",
+        "openai/gpt-5-mini-batch",
+        "openai/gpt-5-mini-fast",
+        "openai/gpt-5-nano",
+        "openai/gpt-5-nano-batch",
+        "openai/gpt-5-pro",
+        "openai/gpt-5-pro-batch",
+        "openai/gpt-6.1-terra-fast",
+        "openai/o3",
+        "openai/o3-fast",
+        "openai/o3-pro"
+      ]
+    }
+  },
+  {
+    "label": "Codex",
+    "tasks": {
+      "code-generation": "https://developers.openai.com/api/docs/guides/code-generation",
+      "ocr": "https://developers.openai.com/api/docs/guides/images-vision"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "azure": [
+        "gpt-5.3-codex"
+      ],
+      "github-copilot": [
+        "gpt-5.3-codex"
+      ],
+      "openai": [
+        "gpt-5.3-codex"
+      ],
+      "opencode": [
+        "gpt-5-codex",
+        "gpt-5.1-codex",
+        "gpt-5.1-codex-max",
+        "gpt-5.1-codex-mini",
+        "gpt-5.2-codex",
+        "gpt-5.3-codex"
+      ],
+      "openrouter": [
+        "openai/gpt-5.1-codex",
+        "openai/gpt-5.1-codex-max",
+        "openai/gpt-5.1-codex-mini",
+        "openai/gpt-5.2-codex",
+        "openai/gpt-5.3-codex"
+      ],
+      "vercel-ai-gateway": [
+        "openai/gpt-5.1-codex-max",
+        "openai/gpt-5.1-codex-mini",
+        "openai/gpt-5.2-codex",
+        "openai/gpt-5.3-codex",
+        "openai/gpt-5.3-codex-fast",
+        "openai/gpt-5-codex",
+        "openai/gpt-5.1-codex"
+      ]
+    }
+  },
+  {
+    "label": "Gemini",
+    "tasks": {
+      "code-generation": "https://deepmind.google/models/gemini/",
+      "translation": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/samples/googlegenaisdk-textgen-sys-instr-with-txt",
+      "ocr": "https://ai.google.dev/gemini-api/docs/document-processing",
+      "asr": "https://ai.google.dev/gemini-api/docs/audio"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "github-copilot": [
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon"
+      ],
+      "google": [
+        "gemini-2.5-pro",
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-flash-latest",
+        "gemini-pro-latest"
+      ],
+      "google-ai-ultra": [
+        "gemini-4-neon"
+      ],
+      "google-vertex": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon"
+      ],
+      "opencode": [
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon"
+      ],
+      "opencode-go": [
+        "gemini-4-argon"
+      ],
+      "openrouter": [
+        "google/gemini-2.5-pro-preview",
+        "google/gemini-3-flash-preview",
+        "google/gemini-3-flash-preview:batch",
+        "google/gemini-3.1-pro-preview",
+        "google/gemini-3.1-pro-preview:batch",
+        "google/gemini-3.1-pro-preview-customtools",
+        "google/gemini-3.5-flash",
+        "google/gemini-3.5-flash:batch",
+        "google/gemini-3.6-flash",
+        "google/gemini-3.6-flash:batch",
+        "google/gemini-3.7-flash",
+        "google/gemini-3.7-flash:batch",
+        "google/gemini-3.8-flash",
+        "google/gemini-3.8-flash:batch",
+        "google/gemini-4-argon",
+        "google/gemini-4-argon:batch",
+        "google/gemini-4-carbon",
+        "google/gemini-4-carbon:batch",
+        "google/gemini-4-hydrogen",
+        "google/gemini-4-hydrogen:batch",
+        "google/gemini-4-neon",
+        "google/gemini-4-neon:batch",
+        "~google/gemini-pro-latest"
+      ],
+      "radius": [
+        "gemini-4-neon"
+      ],
+      "vercel-ai-gateway": [
+        "google/gemini-2.5-pro",
+        "google/gemini-3.1-flash-lite",
+        "google/gemini-3.1-flash-lite-batch",
+        "google/gemini-3.1-pro-preview",
+        "google/gemini-3.5-flash",
+        "google/gemini-3.6-flash",
+        "google/gemini-3.6-flash-batch",
+        "google/gemini-3.7-flash",
+        "google/gemini-3.8-flash",
+        "google/gemini-4-carbon",
+        "google/gemini-4-hydrogen",
+        "google/gemini-4-neon",
+        "google/gemini-4-neon-fast"
+      ]
+    }
+  },
+  {
+    "label": "Gemini",
+    "tasks": {
+      "translation": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/samples/googlegenaisdk-textgen-sys-instr-with-txt",
+      "ocr": "https://ai.google.dev/gemini-api/docs/document-processing",
+      "asr": "https://ai.google.dev/gemini-api/docs/audio"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "google": [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-flash-lite-latest"
+      ],
+      "google-ai-ultra": [
+        "gemini-3.5-flash-lite",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen"
+      ],
+      "google-vertex": [
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash"
+      ],
+      "opencode": [
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash"
+      ],
+      "openrouter": [
+        "google/gemini-2.5-flash-lite",
+        "google/gemini-3.1-flash-lite",
+        "google/gemini-3.1-flash-lite:batch",
+        "google/gemini-3.1-flash-lite-preview",
+        "google/gemini-3.5-flash-lite",
+        "google/gemini-3.5-flash-lite:batch",
+        "~google/gemini-carbon-latest",
+        "~google/gemini-flash-latest",
+        "~google/gemini-hydrogen-latest",
+        "~google/gemini-neon-latest"
+      ],
+      "radius": [
+        "gemini-3.8-flash",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon-fast"
+      ],
+      "vercel-ai-gateway": [
+        "google/gemini-2.5-flash",
+        "google/gemini-2.5-flash-lite",
+        "google/gemini-2.5-flash-lite-batch",
+        "google/gemini-3-flash",
+        "google/gemini-3-flash-batch",
+        "google/gemini-3.1-pro-preview-batch",
+        "google/gemini-3.5-flash-lite",
+        "google/gemini-3.5-flash-lite-batch",
+        "google/gemini-4-argon"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3",
+    "tasks": {
+      "code-generation": "https://qwenlm.github.io/blog/qwen3/",
+      "translation": "https://qwenlm.github.io/blog/qwen3/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "qwen.qwen3-235b-a22b-2507-v1:0",
+        "qwen.qwen3-32b-v1:0"
+      ],
+      "huggingface": [
+        "qwen/qwen3-30b-a3b-instruct-2507",
+        "qwen/qwen3-32b"
+      ],
+      "openrouter": [
+        "qwen/qwen3-32b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3",
+    "tasks": {
+      "translation": "https://qwenlm.github.io/blog/qwen3/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "qwen.qwen3-next-80b-a3b"
+      ],
+      "huggingface": [
+        "qwen/qwen3-14b",
+        "qwen/qwen3-235b-a22b-instruct-2507",
+        "qwen/qwen3-30b-a3b",
+        "qwen/qwen3-next-80b-a3b-instruct"
+      ],
+      "openrouter": [
+        "qwen/qwen3-14b",
+        "qwen/qwen3-235b-a22b-2507",
+        "qwen/qwen3-30b-a3b",
+        "qwen/qwen3-30b-a3b-instruct-2507",
+        "qwen/qwen3-next-80b-a3b-instruct"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen-3-32b",
+        "alibaba/qwen3-next-80b-a3b-instruct",
+        "alibaba/qwen-3-14b",
+        "alibaba/qwen-3-30b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-VL",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "ocr": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "vercel-ai-gateway": [
+        "alibaba/qwen3-vl-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3-VL",
+    "tasks": {
+      "ocr": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "qwen.qwen3-vl-235b-a22b"
+      ],
+      "huggingface": [
+        "qwen/qwen3-vl-235b-a22b-instruct",
+        "qwen/qwen3-vl-30b-a3b-instruct",
+        "qwen/qwen3-vl-8b-instruct"
+      ],
+      "openrouter": [
+        "qwen/qwen3-vl-235b-a22b-instruct",
+        "qwen/qwen3-vl-30b-a3b-instruct",
+        "qwen/qwen3-vl-8b-instruct"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "translation": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "ocr": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.5-9b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.5",
+    "tasks": {
+      "translation": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "ocr": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.5-27b",
+        "qwen/qwen3.5-35b-a3b",
+        "qwen/qwen3.5-9b",
+        "qwen/qwen3.5-397b-a17b"
+      ],
+      "opencode": [
+        "qwen3.5-plus"
+      ],
+      "openrouter": [
+        "qwen/qwen3.5-397b-a17b",
+        "qwen/qwen3.5-plus-02-15",
+        "qwen/qwen3.5-plus-20260420",
+        "qwen/qwen3.5-122b-a10b",
+        "qwen/qwen3.5-27b",
+        "qwen/qwen3.5-27b:tee",
+        "qwen/qwen3.5-35b-a3b",
+        "qwen/qwen3.5-flash-02-23"
+      ],
+      "together": [
+        "qwen/qwen3.5-9b"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.5-flash",
+        "alibaba/qwen3.5-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.6",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "translation": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "ocr": "https://huggingface.co/Qwen/Qwen3.6-27B"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.6-27b",
+        "alibaba/qwen3.6-35b-a3b",
+        "alibaba/qwen3.6-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.6",
+    "tasks": {
+      "translation": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "ocr": "https://huggingface.co/Qwen/Qwen3.6-27B"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "huggingface": [
+        "qwen/qwen3.6-27b",
+        "qwen/qwen3.6-35b-a3b"
+      ],
+      "opencode": [
+        "qwen3.6-plus"
+      ],
+      "openrouter": [
+        "qwen/qwen3.6-27b",
+        "qwen/qwen3.6-27b:tee",
+        "qwen/qwen3.6-35b-a3b",
+        "qwen/qwen3.6-flash",
+        "qwen/qwen3.6-plus"
+      ],
+      "qwen-token-plan": [
+        "qwen3.6-flash",
+        "qwen3.6-plus"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.6-flash",
+        "qwen3.6-plus"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.6-flash"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.6-flash"
+      ],
+      "together": [
+        "qwen/qwen3.6-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.7",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "translation": "https://qwenlm.github.io/blog/qwen3/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "openrouter": [
+        "qwen/qwen3.7-flash",
+        "qwen/qwen3.7-max",
+        "qwen/qwen3.7-plus"
+      ],
+      "qwen-token-plan": [
+        "qwen3.7-max",
+        "qwen3.7-plus"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.7-max",
+        "qwen3.7-plus"
+      ],
+      "together": [
+        "qwen/qwen3.7-max",
+        "qwen/qwen3.7-plus"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.7-flash",
+        "alibaba/qwen3.7-max",
+        "alibaba/qwen3.7-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.7",
+    "tasks": {
+      "translation": "https://qwenlm.github.io/blog/qwen3/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "opencode-go": [
+        "qwen3.7-plus"
+      ],
+      "openrouter": [
+        "qwen/qwen3.7-plus:batch"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.7-max",
+        "qwen3.7-plus"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.7-max",
+        "qwen3.7-plus"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "translation": "https://qwenlm.github.io/blog/qwen3/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "fireworks": [
+        "accounts/fireworks/models/qwen3p8-2p4t-a95b",
+        "accounts/fireworks/models/qwen3p8-max"
+      ],
+      "groq": [
+        "qwen/qwen3.8-27b"
+      ],
+      "huggingface": [
+        "qwen/qwen3.8-flash-next"
+      ],
+      "opencode": [
+        "qwen3.8-max"
+      ],
+      "opencode-go": [
+        "qwen3.8-max"
+      ],
+      "openrouter": [
+        "qwen/qwen3.8-2.4t-a95b",
+        "qwen/qwen3.8-27b",
+        "qwen/qwen3.8-27b:batch",
+        "qwen/qwen3.8-27b:tee",
+        "qwen/qwen3.8-flash"
+      ],
+      "qwen-token-plan": [
+        "qwen3.8-max"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.8-max"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.8-flash",
+        "alibaba/qwen3.8-max",
+        "alibaba/qwen3.8-max-prime",
+        "alibaba/qwen3.8-omni-flash",
+        "alibaba/qwen3.8-2.4t-a95b",
+        "alibaba/qwen3.8-27b"
+      ]
+    }
+  },
+  {
+    "label": "Qwen3.8",
+    "tasks": {
+      "translation": "https://qwenlm.github.io/blog/qwen3/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/qwen/qwen3.8-27b"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/qwen/qwen3.8-27b"
+      ],
+      "huggingface": [
+        "qwen/qwen3.8-2.4t-a95b",
+        "qwen/qwen3.8-27b"
+      ],
+      "opencode": [
+        "qwen3.8-flash",
+        "qwen3.8-omni-flash"
+      ],
+      "opencode-go": [
+        "qwen3.8-flash"
+      ],
+      "openrouter": [
+        "qwen/qwen3.8-max-0902",
+        "qwen/qwen3.8-max-0902:batch",
+        "qwen/qwen3.8-max-prime",
+        "qwen/qwen3.8-omni-flash"
+      ],
+      "qwen-token-plan": [
+        "qwen3.8-flash"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen3.8-flash"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen3.8-flash",
+        "qwen3.8-max"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen3.8-flash",
+        "qwen3.8-max"
+      ],
+      "together": [
+        "qwen/qwen3.8-flash"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen3.8-max-0902"
+      ]
+    }
+  },
+  {
+    "label": "Qwen4",
+    "tasks": {
+      "code-generation": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "fireworks": [
+        "accounts/fireworks/models/qwen4-max",
+        "accounts/fireworks/routers/qwen4-max-spot"
+      ],
+      "opencode-go": [
+        "qwen4-max"
+      ],
+      "openrouter": [
+        "qwen/qwen4-35b-a3b",
+        "qwen/qwen4-35b-a3b:tee",
+        "qwen/qwen4-max"
+      ],
+      "qwen-token-plan": [
+        "qwen4-max"
+      ],
+      "qwen-token-plan-cn": [
+        "qwen4-max"
+      ],
+      "qwen-token-plan-individual": [
+        "qwen4-max"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "qwen4-max"
+      ],
+      "together": [
+        "qwen/qwen4-max"
+      ],
+      "vercel-ai-gateway": [
+        "alibaba/qwen4-35b-a3b",
+        "alibaba/qwen4-max"
+      ]
+    }
+  },
+  {
+    "label": "Voxtral",
+    "tasks": {
+      "asr": "https://mistral.ai/news/voxtral"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.voxtral-mini-3b-2507",
+        "mistral.voxtral-small-24b-2507"
+      ],
+      "mistral": [
+        "voxtral-small-2507",
+        "voxtral-small-latest"
+      ],
+      "openrouter": [
+        "mistralai/voxtral-small-24b-2507"
+      ]
+    }
+  },
+  {
+    "label": "Mistral",
+    "tasks": {
+      "code-generation": "https://docs.mistral.ai/models",
+      "translation": "https://docs.mistral.ai/resources/languages"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.mistral-large-3-675b-instruct"
+      ],
+      "huggingface": [
+        "mistralai/mistral-large-4-1t-a52b"
+      ],
+      "mistral": [
+        "mistral-large-latest",
+        "mistral-large-2512",
+        "mistral-large-4"
+      ],
+      "nvidia": [
+        "mistralai/mistral-large-4-1t-a52b"
+      ],
+      "opencode": [
+        "mistral-large-4"
+      ],
+      "openrouter": [
+        "mistralai/mistral-large-2512",
+        "mistralai/mistral-large-4-0",
+        "mistralai/mistral-medium-3-5",
+        "mistralai/mistral-medium-3-5:batch"
+      ],
+      "radius": [
+        "mistral-large-4"
+      ],
+      "vercel-ai-gateway": [
+        "mistral/mistral-large-3",
+        "mistral/mistral-large-4",
+        "mistral/mistral-medium-3.5",
+        "mistral/mistral-small"
+      ]
+    }
+  },
+  {
+    "label": "Mistral",
+    "tasks": {
+      "translation": "https://docs.mistral.ai/resources/languages"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "mistral.magistral-small-2509",
+        "mistral.ministral-3-14b-instruct",
+        "mistral.ministral-3-3b-instruct",
+        "mistral.ministral-3-8b-instruct"
+      ],
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/mistralai/mistral-small-3.1-24b-instruct"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/mistralai/mistral-small-3.1-24b-instruct"
+      ],
+      "mistral": [
+        "magistral-medium-latest",
+        "ministral-14b-2512",
+        "ministral-14b-latest",
+        "ministral-3b-2512",
+        "ministral-3b-latest",
+        "ministral-8b-2512",
+        "ministral-8b-latest",
+        "mistral-medium-latest",
+        "mistral-medium-2604",
+        "mistral-small-latest",
+        "mistral-small-2603"
+      ],
+      "openrouter": [
+        "mistralai/ministral-14b-2512",
+        "mistralai/ministral-3b-2512",
+        "mistralai/ministral-8b-2512",
+        "mistralai/ministral-8b-2512:batch",
+        "mistralai/mistral-large-2512:batch",
+        "mistralai/mistral-small-3.1-24b-instruct",
+        "mistralai/mistral-small-3.2-24b-instruct",
+        "mistralai/mistral-small-2603",
+        "mistralai/mistral-small-2603:batch",
+        "mistralai/mistral-small-24b-instruct-2501"
+      ],
+      "vercel-ai-gateway": [
+        "mistral/ministral-14b",
+        "mistral/ministral-3b",
+        "mistral/ministral-8b"
+      ]
+    }
+  },
+  {
+    "label": "Phi-4",
+    "tasks": {
+      "code-generation": "https://huggingface.co/microsoft/phi-4"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "openrouter": [
+        "microsoft/phi-4"
+      ]
+    }
+  },
+  {
+    "label": "Interfaze",
+    "tasks": {
+      "ocr": "https://ai-gateway.vercel.sh/v1/models"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "vercel-ai-gateway": [
+        "interfaze/interfaze-beta"
+      ]
+    }
+  },
+  {
+    "label": "GLM-5V-Turbo",
+    "tasks": {
+      "code-generation": "https://openrouter.ai/z-ai/glm-5v-turbo"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "zai-api-cn": [
+        "glm-5v-turbo"
+      ]
+    }
+  },
+  {
+    "label": "GLM-4.6V",
+    "tasks": {
+      "ocr": "https://huggingface.co/zai-org/GLM-4.6V-Flash"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "openrouter": [
+        "z-ai/glm-4.6v"
+      ],
+      "zai-api": [
+        "glm-4.6v",
+        "glm-4.6v-flashx",
+        "glm-4.6v-flash"
+      ],
+      "zai-api-cn": [
+        "glm-4.6v",
+        "glm-4.6v-flashx",
+        "glm-4.6v-flash"
+      ]
+    }
+  },
+  {
+    "label": "Kimi K2 Thinking",
+    "tasks": {
+      "code-generation": "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "moonshot.kimi-k2-thinking"
+      ]
+    }
+  },
+  {
+    "label": "DeepSeek",
+    "tasks": {
+      "translation": "https://api-docs.deepseek.com/quick_start/parameter_settings/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "deepseek.v3.2",
+        "deepseek.v3-v1:0"
+      ],
+      "azure": [
+        "deepseek-v4-pro"
+      ],
+      "baseten": [
+        "deepseek-ai/deepseek-v4-pro-0813",
+        "deepseek-ai/deepseek-v4.1-flash-1017",
+        "deepseek-ai/deepseek-v4.1-flash-1017-fast"
+      ],
+      "cloudflare-ai-gateway": [
+        "workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      ],
+      "cloudflare-workers-ai": [
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      ],
+      "deepseek": [
+        "deepseek-v4-pro",
+        "deepseek-flash"
+      ],
+      "fireworks": [
+        "accounts/fireworks/routers/deepseek-flash-latest",
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-us",
+        "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-spot",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-us-spot"
+      ],
+      "huggingface": [
+        "deepseek-ai/deepseek-v4-flash",
+        "deepseek-ai/deepseek-v4-flash-0731",
+        "deepseek-ai/deepseek-v4-flash-vision-exp",
+        "deepseek-ai/deepseek-v4-pro",
+        "deepseek-ai/deepseek-v4-pro-0813",
+        "deepseek-ai/deepseek-v4.1-flash",
+        "deepseek-ai/deepseek-v4.1-flash-1017",
+        "deepseek-ai/deepseek-v3",
+        "deepseek-ai/deepseek-v3.1",
+        "deepseek-ai/deepseek-v3.2"
+      ],
+      "mistral": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "opencode": [
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-free",
+        "deepseek-v4.1-flash-ultra-fast"
+      ],
+      "opencode-go": [
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash"
+      ],
+      "openrouter": [
+        "~deepseek/deepseek-flash-latest",
+        "~deepseek/deepseek-flash-latest:tee",
+        "deepseek/deepseek-chat",
+        "deepseek/deepseek-chat-v3-0324",
+        "deepseek/deepseek-chat-v3.1",
+        "deepseek/deepseek-v3.1-terminus",
+        "deepseek/deepseek-v3.2",
+        "deepseek/deepseek-v3.2-exp",
+        "deepseek/deepseek-v4-flash",
+        "deepseek/deepseek-v4-flash-0731",
+        "deepseek/deepseek-v4-flash-0731:batch",
+        "~deepseek/deepseek-v4-flash-latest",
+        "deepseek/deepseek-v4-flash-vision-exp",
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4-pro-0813",
+        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash:batch",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1017:batch",
+        "deepseek/deepseek-v4.1-flash-1017:tee"
+      ],
+      "qwen-token-plan": [
+        "deepseek-v4-flash-0731",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "qwen-token-plan-cn": [
+        "deepseek-v4-flash-0731",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "qwen-token-plan-individual": [
+        "deepseek-v4-flash-0731",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "qwen-token-plan-individual-cn": [
+        "deepseek-v4-flash-0731",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "radius": [
+        "deepseek-v4.1-flash"
+      ],
+      "together": [
+        "deepseek-ai/deepseek-v4.1-flash",
+        "deepseek-ai/deepseek-v4.1-flash-1017",
+        "deepseek-ai/deepseek-v4.1-flash-1017-fast",
+        "deepseek-ai/deepseek-v4.1-flash-1017-spot"
+      ],
+      "vercel-ai-gateway": [
+        "deepseek/deepseek-v3.1",
+        "deepseek/deepseek-v3.2",
+        "deepseek/deepseek-v3.2-thinking",
+        "deepseek/deepseek-v4-flash",
+        "deepseek/deepseek-v4-flash-0731",
+        "deepseek/deepseek-v4-flash-vision-exp",
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4-pro-0813",
+        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1017-fast",
+        "deepseek/deepseek-v4.1-flash-1017-ultrafast",
+        "deepseek/deepseek-v4.1-flash-fast"
+      ],
+      "volcengine": [
+        "deepseek-v4-1-flash-261017",
+        "deepseek-v4-1-flash-260910",
+        "deepseek-v4-1-flash-economy-261017",
+        "deepseek-v4-pro-ga-260813",
+        "deepseek-v4-flash-ga-260731",
+        "deepseek-v4-pro-260425"
+      ],
+      "volcengine-coding-plan": [
+        "deepseek-v4-flash",
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-economy"
+      ],
+      "volcengine-agent-plan": [
+        "deepseek-v4-flash",
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-economy"
+      ]
+    }
+  },
+  {
+    "label": "Nova",
+    "tasks": {
+      "code-generation": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+      "translation": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "amazon.nova-pro-v1:0",
+        "apac.amazon.nova-pro-v1:0",
+        "eu.amazon.nova-pro-v1:0",
+        "us.amazon.nova-pro-v1:0"
+      ],
+      "openrouter": [
+        "amazon/nova-pro-v1"
+      ],
+      "vercel-ai-gateway": [
+        "amazon/nova-pro"
+      ]
+    }
+  },
+  {
+    "label": "Nova",
+    "tasks": {
+      "translation": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/"
+    },
+    "basis": "family",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "amazon-bedrock": [
+        "amazon.nova-2-lite-v1:0",
+        "eu.amazon.nova-2-lite-v1:0",
+        "global.amazon.nova-2-lite-v1:0",
+        "jp.amazon.nova-2-lite-v1:0",
+        "us.amazon.nova-2-lite-v1:0",
+        "amazon.nova-lite-v1:0",
+        "apac.amazon.nova-lite-v1:0",
+        "ca.amazon.nova-lite-v1:0",
+        "eu.amazon.nova-lite-v1:0",
+        "us.amazon.nova-lite-v1:0",
+        "amazon.nova-micro-v1:0",
+        "apac.amazon.nova-micro-v1:0",
+        "eu.amazon.nova-micro-v1:0",
+        "us.amazon.nova-micro-v1:0"
+      ],
+      "openrouter": [
+        "amazon/nova-2-lite-v1",
+        "amazon/nova-lite-v1",
+        "amazon/nova-micro-v1"
+      ],
+      "vercel-ai-gateway": [
+        "amazon/nova-2-lite",
+        "amazon/nova-lite",
+        "amazon/nova-micro"
+      ]
+    }
+  },
+  {
+    "label": "GLM-4.7-Flash",
+    "tasks": {
+      "translation": "https://ai-gateway.vercel.sh/v1/models"
+    },
+    "basis": "model",
+    "verifiedAt": "2026-12-13",
+    "entries": {
+      "vercel-ai-gateway": [
+        "zai/glm-4.7-flash"
+      ]
+    }
+  }
+]

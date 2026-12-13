@@ -35,7 +35,7 @@
   },
   "Cohere": {
     "developer": "Cohere",
-    "brand": "model",
+    "brand": "cohere",
     "entries": [
       "openrouter cohere/command-a-plus",
       "huggingface coherelabs/command-a-plus-05-2026-bf16"
@@ -145,7 +145,7 @@
   },
   "Meituan": {
     "developer": "Meituan",
-    "brand": "model",
+    "brand": "longcat",
     "entries": [
       "vercel-ai-gateway meituan/longcat-2.5",
       "opencode-go longcat-2.5"
@@ -272,7 +272,7 @@
   },
   "StepFun": {
     "developer": "StepFun",
-    "brand": "model",
+    "brand": "stepfun",
     "entries": [
       "openrouter stepfun/step-5",
       "vercel-ai-gateway stepfun/step-5",
@@ -282,7 +282,7 @@
   },
   "Tencent": {
     "developer": "Tencent",
-    "brand": "model",
+    "brand": "tencent",
     "entries": [
       "openrouter tencent/hy4",
       "vercel-ai-gateway tencent/hy4",

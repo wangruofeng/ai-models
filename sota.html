@@ -1,12 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
 <head>
+  <script src="insights-mode.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOTA models · Model Catalog</title>
   <meta name="description" content="Flagship models by developer, newest first.">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="site.webmanifest?v=5">
+  <link rel="canonical" href="https://ai-models.wangruofeng007.com/sota.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="模型图鉴 · Model Catalog">
+  <meta property="og:title" content="SOTA models · Model Catalog">
+  <meta property="og:url" content="https://ai-models.wangruofeng007.com/sota.html">
+  <meta property="og:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="模型图鉴 · Model Catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dropdown.css">
+  <link rel="stylesheet" href="sota.css">
   <script>
     // 尽早应用主题与语言，避免闪烁
     (function () {
@@ -22,42 +40,45 @@
   </script>
 </head>
 <body>
-  <nav class="sticky-nav">
-    <div class="sticky-nav-inner">
-      <a class="nav-project-name" href="index.html"><img class="nav-project-icon" src="icon.svg" width="32" height="32" alt=""><span data-i18n="h1">Model Catalog</span></a>
-      <div class="sticky-nav-controls">
-        <button class="nav-toggle" id="lang-toggle" type="button" data-i18n-title="langTitle" title="Switch language">中文</button>
-        <span class="sticky-nav-controls-sep" aria-hidden="true">&middot;</span>
-        <button class="nav-toggle theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <mask id="theme-moon-mask">
-          <rect width="24" height="24" fill="#fff"></rect>
-          <circle class="theme-toggle-hole" cx="17" cy="7" r="7" fill="#000"></circle>
-        </mask>
-        <circle class="theme-toggle-core" cx="12" cy="12" mask="url(#theme-moon-mask)"></circle>
-        <g class="theme-toggle-rays">
-          <line x1="12" y1="1.6" x2="12" y2="3.8"></line><line x1="12" y1="20.2" x2="12" y2="22.4"></line>
-          <line x1="1.6" y1="12" x2="3.8" y2="12"></line><line x1="20.2" y1="12" x2="22.4" y2="12"></line>
-          <line x1="4.6" y1="4.6" x2="6.2" y2="6.2"></line><line x1="17.8" y1="17.8" x2="19.4" y2="19.4"></line>
-          <line x1="4.6" y1="19.4" x2="6.2" y2="17.8"></line><line x1="17.8" y1="6.2" x2="19.4" y2="4.6"></line>
-        </g>
-      </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+  <nav class="sticky-nav" data-page="sota" id="page-top"><script src="navigation.js"></script></nav>
 
-  <main class="content-shell sota-page">
-    <header class="sota-heading">
-      <button class="sota-view-toggle" id="sota-view-toggle" type="button" aria-label="List view" aria-pressed="false" title="Switch to list view">
-        <svg class="sota-list-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <svg class="sota-timeline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18M4 6h5v4H4zM15 14h5v4h-5zM9 8h3M12 16h3"/></svg>
-      </button>
-      <h1 data-i18n="sotaPage">SOTA models</h1>
-      <p data-i18n="sotaPageDescription">Flagship models by developer, newest first.</p>
+  <main class="lab">
+    <header class="lab-hero">
+      <div class="content-shell">
+        <h1 data-i18n="sotaPage">SOTA models</h1>
+        <div class="lab-summary">
+          <span><b id="lab-count">—</b> <span data-i18n="flagships"></span></span>
+          <span><b id="developer-count">—</b> <span data-i18n="developers"></span></span>
+          <span id="lab-order"></span>
+        </div>
+      </div>
     </header>
-    <div id="sota-models"><p role="status" data-i18n="sotaPageLoading">Loading models…</p></div>
+    <div class="content-shell sota-page">
+      <div class="sota-tools">
+        <div id="sota-filters" class="quick-filters"></div>
+        <div class="lab-sort">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 4v16m-4-4 4 4 4-4m3-12h7m-7 5h5m-5 5h3"/></svg>
+          <select id="sota-sort" data-i18n-aria="sortModels">
+            <option value="latest" data-i18n="latest"></option>
+            <option value="earliest" data-i18n="earliest"></option>
+            <option value="developer" data-i18n="byDev"></option>
+          </select>
+        </div>
+        <div class="view-switch">
+          <button id="sota-view-toggle" type="button" data-i18n-aria="sotaShowList" data-i18n-title="sotaShowList" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
+          </button>
+          <button id="sota-grid" type="button" data-i18n-aria="sotaGrid" data-i18n-title="sotaGrid" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="sota-models"><p role="status" data-i18n="sotaPageLoading">Loading models…</p></div>
+    </div>
   </main>
+  <footer class="site-footer"></footer>
+
+  <script src="dropdown.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

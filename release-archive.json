@@ -1,0 +1,122 @@
+[
+  {
+    "p": "baseten",
+    "id": "nvidia/nvidia-nemotron-3-ultra-550b-a55b",
+    "n": "Nemotron 3 Ultra",
+    "ctx": 202800,
+    "release": {
+      "date": "2026-06-04",
+      "source": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"
+    }
+  },
+  {
+    "p": "github-copilot",
+    "id": "gemini-4-argon",
+    "n": "Gemini 4 Argon",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-09-30",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+    }
+  },
+  {
+    "p": "github-copilot",
+    "id": "grok-4.6",
+    "n": "Grok 4.6",
+    "ctx": 500000,
+    "release": {
+      "date": "2026-08-12",
+      "source": "https://docs.x.ai/developers/release-notes"
+    }
+  },
+  {
+    "p": "opencode",
+    "id": "inkling-2-small-free",
+    "n": "Inkling 2 Small Free",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-11-05",
+      "source": "https://thinkingmachines.ai/news/inkling-2-small/"
+    }
+  },
+  {
+    "p": "opencode",
+    "id": "longcat-2.5-free",
+    "n": "LongCat 2.5 Free",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-11-01",
+      "source": "https://longcat.ai/blog/longcat-2.5"
+    }
+  },
+  {
+    "p": "opencode-go",
+    "id": "longcat-2.5-free",
+    "n": "LongCat 2.5 Free",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-11-01",
+      "source": "https://longcat.ai/blog/longcat-2.5"
+    }
+  },
+  {
+    "p": "opencode-go",
+    "id": "step-5-preview",
+    "n": "Step 5 Preview",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-09-20",
+      "source": "https://www.stepfun.com/news"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "stepfun/step-5-preview",
+    "n": "StepFun: Step 5 Preview",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-09-20",
+      "source": "https://www.stepfun.com/news"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "thinkingmachines/inkling-2-small:free",
+    "n": "Thinking Machines: Inkling 2 Small (free)",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-11-05",
+      "source": "https://thinkingmachines.ai/news/inkling-2-small/"
+    }
+  },
+  {
+    "p": "radius",
+    "id": "gemini-4-argon",
+    "n": "Gemini 4 Argon",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-09-30",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+    }
+  },
+  {
+    "p": "together",
+    "id": "minimaxai/minimax-m3",
+    "n": "MiniMax-M3",
+    "ctx": 524288,
+    "release": {
+      "date": "2026-06-01",
+      "source": "https://www.minimax.io/blog/minimax-m3"
+    }
+  },
+  {
+    "p": "together",
+    "id": "reflection/beam-1.0-501b-a23b",
+    "n": "Beam 1.0 501B A23B",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-10-16",
+      "source": "https://reflection.ai/blog/beam-is-available"
+    }
+  }
+]

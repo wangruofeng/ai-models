@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#245F91"/>
-  <path d="M17 46V19L32 34L47 19V46" stroke="#FFF" stroke-width="7" stroke-linecap="square" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>模型图鉴 · Model Catalog</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#4A6FA6"/>
+      <stop offset="1" stop-color="#2A3C5C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#blue)"/>
+  <path d="M16 46V20.5Q16 15 20 19.5L29 30.5Q32 34 35 30.5L44 19.5Q48 15 48 20.5V46" stroke="#fff" stroke-width="7.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

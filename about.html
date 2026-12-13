@@ -1,11 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
+  <script src="insights-mode.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>模型目录 — 找到适合你的 AI 模型</title>
-  <meta name="description" content="在一处查看 AI 模型的价格、上下文和旗舰标识，筛选开源与国产模型，以多种货币比较成本。">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>关于项目 — 模型图鉴</title>
+  <meta name="description" content="按任务筛选 AI 模型，查看 SOTA 榜单和发布历史，跨供应商比较上下文与价格，复制 API 地址和接入示例。">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="site.webmanifest?v=5">
+  <link rel="canonical" href="https://ai-models.wangruofeng007.com/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="模型图鉴 · Model Catalog">
+  <meta property="og:title" content="关于项目 — 模型图鉴">
+  <meta property="og:url" content="https://ai-models.wangruofeng007.com/about.html">
+  <meta property="og:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="模型图鉴 · Model Catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="about.css">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('pi-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
@@ -13,57 +30,70 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-copy="skip">跳到正文</a>
-  <header class="page-header wrap">
-    <nav class="pill-nav" aria-label="主导航">
-      <a class="brand" href="index.html"><img src="icon.svg" width="25" height="25" alt=""><span data-copy="brand">模型目录</span></a>
-      <div class="nav-links"><a href="#preview" data-copy="navPreview">看一看</a><a href="#features" data-copy="navFeatures">功能</a><a href="#questions" data-copy="navFaq">常见问题</a></div>
-      <div class="nav-actions"><button id="intro-lang" type="button" aria-label="Switch language">EN</button><button id="intro-theme" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
-    </nav>
-  </header>
-  <main id="main" class="wrap">
-    <section class="hero">
-      <p class="eyebrow">AI MODELS, AT A GLANCE</p>
-      <h1><span data-copy="brand">模型目录</span><span class="title-dot">.</span></h1>
-      <p class="hero-description" data-copy="hero">选模型之前，把价格与能力看清楚。</p>
-      <p class="hero-detail" data-copy="detail">从上下文大小到输入输出价格，从旗舰模型到开放权重。在一个目录里，找到适合下一次创作、编程与探索的模型。</p>
-      <div class="hero-facts"><span><strong id="intro-model-count">—</strong> <span data-copy="models">个模型</span></span><i>·</i><span><strong id="intro-provider-count">—</strong> <span data-copy="providers">个提供商入口</span></span><i>·</i><span data-copy="currencies">6 种计价货币</span><i>·</i><span data-copy="noSignup">无需登录</span></div>
-      <div class="hero-actions"><a class="button primary" href="index.html"><span data-copy="browse">浏览模型目录</span></a><a class="button secondary" href="#preview" data-copy="explore">先看看如何使用</a></div>
-    </section>
-    <section id="preview" class="section preview-section">
-      <p class="section-kicker" data-copy="previewKicker">00 · 看一看</p>
-      <h2 data-copy="previewTitle">模型很多，比较可以简单一点。</h2>
-      <p class="section-description" data-copy="previewDescription">把分散的信息放到一起，用熟悉的方式筛选、排序，再做选择。</p>
-      <div class="catalog-stage">
-        <div class="catalog-window">
-          <div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>MODEL CATALOG</span><span class="preview-live" data-copy="previewLive">目录数据预览</span></div>
-          <div class="preview-toolbar"><span data-copy="sample">精选模型</span><div class="preview-tabs" role="group" aria-label="预览内容"><button type="button" data-view="price" aria-pressed="true" data-copy="priceTab">看价格</button><button type="button" data-view="context" aria-pressed="false" data-copy="contextTab">看上下文</button></div></div>
-          <div class="preview-table-wrap"><table class="preview-table"><thead><tr><th data-copy="model">模型</th><th id="preview-col-two">输入 / 1M tokens</th><th id="preview-col-three">输出 / 1M tokens</th></tr></thead><tbody id="intro-preview"><tr><td colspan="3" data-copy="loading">正在读取目录…</td></tr></tbody></table></div>
-          <div class="preview-bottom"><span data-copy="previewNote">美元标准单价 · 价格以提供商为准</span><a href="index.html" data-copy="fullCatalog">打开完整目录 →</a></div>
+  <nav class="sticky-nav" data-page="about"><script src="navigation.js"></script></nav>
+  <main id="main">
+    <header class="page-intro">
+      <div class="content-shell">
+        <h1 data-copy="brand">模型图鉴</h1>
+        <p data-copy="hero">按任务找到合适的 AI 模型，查看版本发布记录，比较不同供应商的价格和上下文，再复制 API 地址和接入示例。</p>
+        <div class="hero-facts">
+          <span><strong id="intro-model-count">—</strong> <span data-copy="models">个模型入口</span></span>
+          <span><strong id="intro-provider-count">—</strong> <span data-copy="providers">个供应商</span></span>
+          <span data-copy="currencies">6 种计价货币</span>
+          <span data-copy="noSignup">无需登录</span>
         </div>
+        <nav class="chapters">
+          <a class="primary" href="index.html" data-copy="browse">浏览模型目录</a>
+          <a href="#preview" data-copy="navPreview">模型预览</a>
+          <a href="#features" data-copy="navFeatures">使用指南</a>
+          <a href="#questions" data-copy="navFaq">常见问题</a>
+        </nav>
       </div>
-      <div class="brand-strip" aria-label="模型品牌"><img src="assets/brands/openai.svg" alt="OpenAI"><img src="assets/brands/claude.svg" alt="Claude"><img src="assets/brands/gemini.svg" alt="Gemini"><img src="assets/brands/deepseek.svg" alt="DeepSeek"><img src="assets/brands/qwen.svg" alt="Qwen"><img src="assets/brands/kimi.svg" alt="Kimi"><span data-copy="andMore">以及更多你熟悉的模型</span></div>
-    </section>
-    <section id="features" class="section">
-      <p class="section-kicker" data-copy="featuresKicker">01 · 为选择减负</p>
-      <h2 data-copy="featuresTitle">先定需求，再找模型。</h2>
-      <div class="feature-list">
-        <article><span class="feature-number">01</span><div><h3 data-copy="f1Title">给长任务，留够上下文。</h3><p data-copy="f1Text">从 32K 以下到 1M 以上，用互不重叠的区间多选筛选。读文档、分析代码，先看看模型装得下多少。</p><div class="range-ruler" aria-hidden="true"><span>32K</span><span>128K</span><span>200K</span><span>1M+</span></div></div></article>
-        <article><span class="feature-number">02</span><div><h3 data-copy="f2Title">同一种货币，比较每一笔成本。</h3><p data-copy="f2Text">美元、人民币、港币、欧元、日元、韩元自由切换。查看输入、输出与缓存价格，按价格排序；汇率使用最新可用数据，注明日期并本地缓存。</p><p class="currency-line" aria-hidden="true">USD <span>↔</span> CNY · HKD · EUR · JPY · KRW</p></div></article>
-        <article><span class="feature-number">03</span><div><h3 data-copy="f3Title">从旗舰到开放权重，各有所长。</h3><p data-copy="f3Text">通过 SOTA、开源与国产标识缩小范围。旗舰按主要能力人工核实，开源包含开放权重；未确认的信息保留“未知”。</p><div class="example-tags"><span>SOTA</span><span data-copy="openTag">开源</span><span data-copy="chinaTag">国产</span></div></div></article>
-        <article><span class="feature-number">04</span><div><h3 data-copy="f4Title">下一次打开，接着上次的选择。</h3><p data-copy="f4Text">收藏常用厂商，让它们排在最前面。筛选条件、货币和排序自动留在本地；明暗主题与中英文切换，让目录适合你的习惯。</p><p class="favorite-example"><img src="assets/brands/kimi.svg" width="22" height="22" alt="">Kimi <span aria-hidden="true">★</span><img src="assets/brands/deepseek.svg" width="22" height="22" alt="">DeepSeek <span aria-hidden="true">★</span></p></div></article>
-      </div>
-    </section>
-    <section id="questions" class="section faq-section">
-      <p class="section-kicker" data-copy="faqKicker">02 · 还有几个问题</p>
-      <h2 data-copy="faqTitle">使用之前，你可能想知道。</h2>
-      <details><summary data-copy="q1">这些模型数据来自哪里？</summary><p data-copy="a1">主要参考 Pi 模型目录，并补充部分官方模型信息。目录展示的是各提供商的模型入口，同一个模型可能在多个平台出现，因此记录数量不等于独立模型数量。</p></details>
-      <details><summary data-copy="q2">这里的价格和汇率怎么理解？</summary><p data-copy="a2">价格通常按每百万 tokens 展示，换算使用最新可用汇率，并非盘中实时行情。图片模型单独区分文本和图片 token，实际账单与可用性请以提供商说明为准。</p></details>
-      <details><summary data-copy="q3">SOTA 和开源标识代表什么？</summary><p data-copy="a3">SOTA 表示按主要能力核实的供应商旗舰，不是跨厂商排名。开源采用包含开放权重的口径，可能带使用限制，使用前请查看模型许可证。</p></details>
-      <details><summary data-copy="q4">我的筛选和收藏会保存在哪里？</summary><p data-copy="a4">保存在当前浏览器的本地存储里，无需账号。重置会清除筛选条件，收藏仍保留；清除浏览器站点数据则会移除这些记录。</p></details>
-    </section>
-    <section class="closing section"><p class="section-kicker">READY WHEN YOU ARE</p><h2 data-copy="closing">下一个合适的模型，从这里找。</h2><a class="button primary" href="index.html"><span data-copy="browse">浏览模型目录</span></a></section>
+    </header>
+    <div class="wrap">
+      <section id="preview" class="section">
+        <div class="preview-toolbar">
+          <h2 data-copy="previewTitle">旗舰模型预览</h2>
+          <div class="preview-tabs" role="group" aria-label="预览内容">
+            <button type="button" data-view="price" aria-pressed="true" data-copy="priceTab">价格</button>
+            <button type="button" data-view="context" aria-pressed="false" data-copy="contextTab">上下文</button>
+          </div>
+        </div>
+        <div class="preview-table-wrap">
+          <table class="preview-table">
+            <thead><tr><th data-copy="model">模型</th><th id="preview-col-two">输入 / 1M tokens</th><th id="preview-col-three">输出 / 1M tokens</th></tr></thead>
+            <tbody id="intro-preview"><tr><td colspan="3" data-copy="loading">正在读取目录…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="preview-bottom">
+          <span data-copy="previewNote">美元标准单价，按每百万 tokens 计费</span>
+          <a href="index.html" data-copy="fullCatalog">打开完整目录</a>
+        </div>
+      </section>
+      <section id="features" class="section">
+        <h2 data-copy="featuresTitle">使用指南</h2>
+        <div class="feature-list">
+          <article><h3 data-copy="f1Title">按任务和输入输出筛选</h3><p data-copy="f1Text">想用语音和模型对话？在「筛选」中把输入和输出都选为音频。目录只显示能在同一任务中接收并返回音频的模型。</p><div class="example-tags"><span>SOTA</span><span data-copy="openTag">开源</span><span data-copy="chinaTag">国产</span></div></article>
+          <article><h3 data-copy="f2Title">比较上下文和价格</h3><p data-copy="f2Text">先选一个或多个上下文区间，再切换计价货币。点击输入、输出或缓存价格表头排序。列表视图可跨供应商排序，分组视图只在组内排序。</p><p class="currency-line" aria-hidden="true">USD · CNY · HKD · EUR · JPY · KRW</p></article>
+          <article><h3 data-copy="f3Title">组合关键词搜索</h3><p data-copy="f3Text">按 / 聚焦搜索框，用空格组合关键词。例如输入「DeepSeek 开源」查找开放权重的型号。点击模型 ID 即可复制。</p><div class="range-ruler" aria-hidden="true"><span>/</span><span>⌘ K</span><span>Ctrl K</span></div></article>
+          <article><h3 data-copy="f4Title">收藏常用供应商</h3><p data-copy="f4Text">在目录或 API 地址页点击供应商旁的星标，即可在侧栏快速访问。选择「收藏」，只看已收藏供应商的模型。</p><p class="favorite-example"><img class="brand-icon" src="assets/brands/kimi.svg" width="22" height="22" alt="">Kimi <span aria-hidden="true">★</span><img class="brand-icon" src="assets/brands/deepseek.svg" width="22" height="22" alt="">DeepSeek <span aria-hidden="true">★</span></p></article>
+          <article><h3 data-copy="f5Title">查看各厂商的旗舰模型</h3><p data-copy="f5Text">在 SOTA 榜单按通用、推理、编程或图像能力筛选。点击型号回到目录查看报价，点击发布日期查看官方依据。</p><a href="sota.html" data-copy="f5Link">查看 SOTA 榜单</a></article>
+          <article><h3 data-copy="f6Title">追踪型号更新</h3><p data-copy="f6Text">选择供应商，搜索型号或 ID，查看相邻发布日的间隔。点击日期可核对来源。归档型号保留历史记录，不参与现价比较。</p><a href="index.html#releases" data-copy="f6Link">查看发布历史</a></article>
+          <article><h3 data-copy="f7Title">跨供应商对比模型</h3><p data-copy="f7Text">在目录或发布历史中点击「＋」选取至少两个型号，再点「开始 PK」。可只看差异、输入预计用量估算费用，或复制链接分享所选型号。</p><a href="index.html#compare" data-copy="f7Link">打开模型 PK</a></article>
+          <article><h3 data-copy="f8Title">复制 API 地址和示例</h3><p data-copy="f8Text">按供应商和协议筛选，复制 Base URL 或 Python、JavaScript、cURL 示例。使用前请按供应商文档替换占位符。网页不会读取密钥或发送示例请求。</p><a href="index.html#api" data-copy="f8Link">查看 API 地址</a></article>
+        </div>
+      </section>
+      <section id="questions" class="section faq-section">
+        <h2 data-copy="faqTitle">常见问题</h2>
+        <details><summary data-copy="q1">这些模型数据来自哪里？</summary><p data-copy="a1">合并 Pi、厂商官方资料、OpenRouter 和 models.dev 的数据。目录展示的是各提供商的模型入口，同一个模型可能在多个平台出现，因此记录数量不等于独立模型数量。</p></details>
+        <details><summary data-copy="q2">这里的价格和汇率怎么理解？</summary><p data-copy="a2">表格按每百万 token 展示单价，图片模型区分文本和图片 token。换算使用最新可用的每日汇率。按张、按次、按字符或按首计费的报价保留原币种，不参与单价排序。</p></details>
+        <details><summary data-copy="q5">模型 PK 的费用估算包含哪些项目？</summary><p data-copy="a5">估算只计算输入和输出 token 的标准费用，不含缓存、图像、阶梯定价或按次等其他费用。缺少所需单价或图文分开计价时显示「—」。分享链接会恢复所选型号，价格以打开时的目录为准。</p></details>
+        <details><summary data-copy="q3">SOTA 和开源标识代表什么？</summary><p data-copy="a3">SOTA 表示按主要能力核实的供应商旗舰，不是跨厂商排名。开源采用包含开放权重的口径，可能带使用限制，使用前请查看模型许可证。</p></details>
+        <details><summary data-copy="q4">我的筛选和收藏会保存在哪里？</summary><p data-copy="a4">筛选、收藏、语言和主题保存在当前浏览器，PK 选择仅保存在当前标签页。重置筛选会恢复美元和默认排序，保留收藏和 PK 选择。</p></details>
+      </section>
+    </div>
   </main>
-  <footer class="wrap footer"><span>© 2026 <a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer">wangruofeng</a></span><div><a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer" data-copy="blog">博客</a><a href="https://x.com/oneruofeng" target="_blank" rel="noopener noreferrer">X</a><span data-copy="source">数据主要参考</span><a href="https://pi.dev/models" target="_blank" rel="noopener noreferrer">Pi ↗</a></div></footer>
+  <footer class="wrap footer"><span>© 2026 <a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer">wangruofeng</a></span><div><a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer" data-copy="blog">博客</a><a href="https://x.com/oneruofeng" target="_blank" rel="noopener noreferrer" aria-label="X @oneruofeng"><svg class="footer-x-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><span data-copy="source">基础数据来自</span><a href="https://pi.dev/models" target="_blank" rel="noopener noreferrer">Pi</a></div></footer>
   <script src="about.js"></script>
 </body>
 </html>

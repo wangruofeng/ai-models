@@ -2,7 +2,7 @@
 
 ## 数据来源与人工补充
 
-每次同步读取 [Pi](https://pi.dev/models)、[OpenAI 目录](https://developers.openai.com/api/docs/models/all)与[发布日志](https://developers.openai.com/api/docs/changelog)、[OpenRouter](https://openrouter.ai/api/v1/models) 和 [models.dev](https://models.dev/api.json)。按 (provider, id) 去重，同一型号在不同平台分别计价。目录统计按入口计算。12 月 13 日合并 1695 个 Pi 入口和 202 个补充入口。
+每次同步读取 [Pi](https://pi.dev/models)、[OpenAI 目录](https://developers.openai.com/api/docs/models/all)与[发布日志](https://developers.openai.com/api/docs/changelog)、[OpenRouter](https://openrouter.ai/api/v1/models) 和 [models.dev](https://models.dev/api.json)。按 (provider, id) 去重，同一型号在不同平台分别计价。目录统计按入口计算。12 月 13 日合并 1695 个 Pi 入口和 204 个补充入口。
 
 - Pi 提供基础分组和顺序。OpenAI 目录或发布日志确认 ID、models.dev 提供同平台上下文与报价时，可补入文本输出型号。发布日志覆盖部分未进入模型目录的配置。官方 ID 只证明身份，价格仍需核对模型卡。
 - OpenRouter 每 token 价格乘以一百万，与 models.dev 的同平台上下文、输入和输出价格一致才自动补入。缓存以平台为准，差异记入清单。若 models.dev 暂无该入口，允许 OpenAI 官方精确 ID 与 OpenRouter 交叉核实该分发入口，不把平台价格复制给原厂。
@@ -72,19 +72,31 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 模型目录的信息提示及 PK 的「价格说明」行读取 `priceNote`，目录同步保留该字段；优惠到期后需重新核对实际数字。
 
+## 发布历史
+
+[发布历史](../index.html#releases)按供应商和完整模型 ID 展示。日期采用模型原始发布依据 `release.source` 中的 `release.date`，平台上架时间、目录首次收录时间和 Git 提交时间都不参与推算。多个平台可提供同一款模型，供应商列表数字按入口计数。只有月份的记录保留到月，缺少依据的在库型号单独列出。第三方来源保留 `sourceType: secondary` 标识。
+
+2026-12-13 核对后，48 个供应商的 1,899 个在库入口中，1,691 个有发布日期（1,663 个精确到日、28 个精确到月），208 个待核实。另从历史目录恢复 12 个已移出且有日期依据的入口。详见[发布日期核对记录](release-review-2026-12-13.md)。
+
+目录同步在合并模型、核对旗舰分组后执行[发布日期核对](../scripts/release_dates.py)。先按完整的供应商和 ID 复用[已核实的证据](../scripts/release-evidence.json)，再按研发方和明确的型号交叉匹配新公告与独立目录。新发现的日期需要不同来源一致。证据不足的入口会在后续同步中继续核对。具体命令见[数据维护](maintenance.md#发布日期核对)。
+
+归档与当前目录按 `(p, id)` 去重，重新收录的入口以当前目录为准。页面只显示在库入口的当前价格，归档不计入目录、SOTA 和 PK。
+
 ## SOTA 标记
 
 最近核对：2026-12-13
 
 SOTA 表示各研发厂商在相应能力方向的当前旗舰。以官方说明为准，用 [AIHOT](https://aihot.news/leaderboard) 发现候选。未标记可能表示尚未核实、型号缺失或映射不明。目录同步按精确的 provider 和 ID 保留标记，不自动继承到新版本、动态别名或加速变体。
 
-目录共 1897 个入口、48 个 provider，其中 198 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
+目录共 1899 个入口、48 个 provider，其中 198 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
 
-MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 已接替 6.2 Astra，Healthcare 单独收录，不继承旗舰标记。独立页读取 data.json，按自研系列、地区和精确第三方映射去重，展示 32 个型号。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
+MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 已接替 6.2 Astra，Healthcare 单独收录，不继承旗舰标记。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
+
+SOTA 榜单按研发方和型号去重后，只展示有专属品牌图标的 19 家研发方、25 款模型。侧栏和榜单筛选按展示型号计数。目录的 SOTA 筛选、供应商旗舰计数和 PK 仍覆盖全部已标记入口。
 
 SOTA 与 PK 共用 `release.date` 和 `release.source`。198 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
 
-[跨平台映射](../scripts/sota-groups.json)按已核实的研发方、版本和能力分组。每次目录更新均执行 [一致性检查](../scripts/sota_audit.py)，按精确入口补齐已知漏标，同组日期或能力冲突时停止并核查来源。原厂优先，缺失时按核实顺序选取第三方。每组代表入口写入 `sota.display`，独立页只展示这些入口。不同快照可通过 listedWith 共用一个榜单位置，保留各自发布日期。未经确认的同名入口列入 review。
+[跨平台映射](../scripts/sota-groups.json)按已核实的研发方、版本和能力分组。每次目录更新均执行 [一致性检查](../scripts/sota_audit.py)，按精确入口补齐已知漏标，同组日期或能力冲突时停止并核查来源。原厂优先，缺失时按核实顺序选取第三方。只有分组的 `brand` 指向 `assets/brands/` 下已有的专属 SVG 时，才给代表入口写入 `sota.display`。使用占位图标 `model.svg` 或缺少图标的分组保留旗舰标记，暂不上榜。不同快照可通过 listedWith 共用一个榜单位置，保留各自发布日期。未经确认的同名入口列入 review。
 
 SOTA 页标题右侧的图标可一键切换时间线卡片与紧凑列表，默认使用时间线；视图偏好保存在浏览器本地，刷新和切换语言后保留。列表保留研发方、模型名称、发布日期、能力与官方来源。
 
@@ -121,3 +133,48 @@ OpenAI 分组收录 12 个 GPT 生图型号，包含通用别名及带日期的�
 目录同步按 `(provider, id)` 保留标识，新型号默认未知。更新时逐型号核实来源，不自动继承同厂商或同系列的开放状态，也不要刷新未经复核的日期。
 
 2026-12-01 按实际读取的官方模型卡补了 14 条入口：[DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B)（开源，国产未知）、[Step 5](https://platform.stepfun.com/docs/zh/guides/models/step-5)（国产，开源未知）、[Ling-3.2-air](https://huggingface.co/inclusionAI/Ling-3.2-air)（开源、国产）与 [Ling-3.2-flash](https://www.ant-ling.com/en/docs/models/ling/)（国产，开源未知）、[Hy4 Flash](https://huggingface.co/tencent/Hy4-flash)（开源、国产）、[MiMo-V2.6-Pro-RL](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL)（开源、国产）。同型号的各平台入口保持一致；其他新型号和既有未核实型号仍为未知。
+
+## 模型任务与模态
+
+2026-12-13 按当前 48 个渠道的 1,899 个入口重算。所有在库入口至少有一项标注，覆盖 7 组 26 个任务。下表按供应商入口计数，同一入口可执行多项任务。任务覆盖数不能用来衡量模型表现或 API 在线率。
+
+| 任务 | 全部入口 | 排除系列推断 |
+| --- | ---: | ---: |
+| 对话与写作 | 1,807 | 1,807 |
+| 代码生成 | 1,630 | 1,576 |
+| 翻译 | 970 | 5 |
+| 图像理解 | 1,385 | 1,385 |
+| 文字识别 | 743 | 3 |
+| 图片生成 / 编辑 | 30 / 24 | 30 / 24 |
+| 视频理解 / 生成 / 编辑 | 355 / 12 / 8 | 355 / 12 / 8 |
+| 音频理解 / 语音识别 | 146 / 83 | 146 / 8 |
+| 语音合成 / 语音对话 / 声音克隆 | 2 / 3 / 1 | 2 / 3 / 1 |
+| 3D 生成 / 音乐生成 | 3 / 2 | 3 / 2 |
+| 向量化 / 重排序 / 代码检索 | 5 / 1 / 1 | 5 / 1 / 1 |
+| 代码补丁合并 / 内容审核 / 专用信息抽取 | 3 / 8 / 3 | 3 / 8 / 3 |
+| 专用摘要 / 工具选择 / 模型路由 | 1 / 2 / 9 | 1 / 2 / 9 |
+
+### 任务依据
+
+- [分类脚本](../scripts/model_tasks.py)先识别专用接口。翻译专用模型、内容审核、补丁合并、工具选择和自动路由不会仅因输出文本就进入通用对话或代码生成。图片编辑按具体型号的资料核对，不根据价格字段判断。专用接口分组只收录专门提供这些服务的入口。
+- 模态取自同渠道的 [OpenRouter](https://openrouter.ai/api/v1/models)、[Vercel AI Gateway](https://ai-gateway.vercel.sh/v1/models) 或 [models.dev](https://models.dev/api.json)。按完整 ID 匹配。仅对 Pi 确实转成小写的渠道做无歧义大小写转换。订阅计划与按量 API 分开。其余已核对的输入记录见[任务依据表](../scripts/task-evidence.json)，包括 Pi AI 1.10.0 的渠道注册表。Vercel 当前清单已查不到的 10 个 GPT-5 和 o3 系列入口采用 Pi AI 1.9.0 的[历史渠道记录](https://unpkg.com/@earendil-works/pi-ai@1.9.0/dist/providers/data/vercel-ai-gateway.json)，实际可用性需向网关确认。
+- 每条任务路径保存任务 ID、输入、输出、来源和依据日期。常规文本模型根据已披露的输入输出标注通用理解能力（`modality`）。同一路径可包含参考素材，不保证单一素材可独立调用。声音克隆返回音色标识。保留 `imageGeneration` 兼容字段。推理、工具调用和结构化输出单独记入 `features`，未标注表示未确认。
+- 代码生成收录 174 个编程旗舰入口（`flagship`）、529 个有具体型号资料的入口（`model`）、873 个描述明确提及编程的入口（`description`）和 54 个系列推断（`family`）。同一入口只计一次。名称、文本输出和工具调用都不能单独证明编程能力。代码生成标签不会反向改变 SOTA。
+- 带星号的任务来自系列资料和渠道输入输出的交叉判断。例如 [Claude 使用说明](https://platform.claude.com/docs/en/overview)列出代码生成和翻译，[Gemini 音频说明](https://ai.google.dev/gemini-api/docs/audio)列出转写。只有明确列入依据表的渠道和型号才参与推断。转写还要求音频输入，文字识别要求图片输入。翻译包含基于多语言能力推断的文本翻译。排除系列推断后仍有依据模态、型号说明分类的记录。标注未逐一调用 API 实测。
+- [Seedance 2.0 系列](https://docs.volcengine.com/docs/ark/seedance-2-0?lang=zh)支持多模态参考及视频编辑。新增 OpenRouter [Lyria 3 Pro Preview](https://openrouter.ai/google/lyria-3-pro-preview) 和 [Clip Preview](https://openrouter.ai/google/lyria-3-clip-preview)，分别按首和 30 秒片段计费，token 价格留空。两项发布日期取 [Gemini API 更新日志](https://ai.google.dev/gemini-api/docs/changelog#03-25-2026) 的 2026-03-25。历史审计报告保留迁移前数字。
+### 代码生成复核（2026-12-13）
+
+本次逐条复核原来标为系列推断的 580 个渠道入口。同一型号的地区、套餐和批处理入口分别计数。526 条改为具体型号依据，54 条保留星号。开启「排除系列推断」后，代码生成从 1,050 条增至 1,576 条。未调用付费 API 逐条测试，也未对编程能力排名。
+
+[逐项记录](../scripts/task-evidence.json)中的 `evidence` 说明判断依据，`references` 补充版本映射或交叉核对链接。例如 [Gemini 3.1 Flash-Lite 模型卡](https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/)在 LiveCodeBench 表里分别给出 2.5 Flash、2.5 Flash-Lite 和 3.1 Flash-Lite 的结果。[Microsoft Foundry](https://ai.azure.com/catalog/models/gpt-4o) 的 HumanEval 表可核实 GPT-4o 的 2024-08-06 快照。[火山方舟](https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh)明确说明 DeepSeek V4.1 Flash 经济版与标准版的权重相同。
+
+| 仍保留星号的入口 | 数量 | 缺少的依据 |
+| --- | ---: | --- |
+| 名称含 `latest` 的动态入口 | 20 | 实际指向的型号可变，包含 3 条 Ministral 浮动别名 |
+| Ministral 3 各尺寸的其他入口 | 13 | [模型卡](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512)把 LiveCodeBench 列在 Reasoning 表，未确认这些入口使用该版本 |
+| Seed 2.0 Mini | 5 | [编程评测](https://seed.bytedance.com/en/seed2)列出 Lite 和 Pro，未单列 Mini |
+| Ling 3.0 Flash VL | 4 | [VL 模型卡](https://huggingface.co/inclusionAI/Ling-3.0-flash-VL)只说明继承语言、推理和长上下文能力 |
+| GPT-5.2 Chat / Pro | 4 | [原厂编程评测](https://openai.com/index/introducing-gpt-5-2/)中 Thinking 的结果不能直接用于这两个版本 |
+| GLM-4.5-X、AirX 和 GLM-5.2、5.3 Highspeed | 4 | 速度或客户端配置说明不足以确认版本等同 |
+| Grok 4.3 | 2 | [发布说明](https://spacexsi.com/news/grok-amazon-bedrock)提及处理代码库，未单独确认代码生成 |
+| Gemini 4 Neon Fast、Qwen3.8 Max Prime | 2 | 尚缺对应渠道和已核实版本之间的映射 |

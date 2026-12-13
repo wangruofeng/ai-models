@@ -1,0 +1,57 @@
+/* 所有下拉共用触发器、选项、键盘焦点和浮层。各页面只负责布局与尺寸。 */
+.dropdown { min-width: 0; }
+.dropdown > select { display: none; }
+.select-control {
+  display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 11px;
+  font-weight: 500; white-space: nowrap; color: var(--text-2); background: var(--bg-panel);
+  border: 1px solid var(--border-input); border-radius: 8px; box-shadow: 0 1px 3px #171b3010;
+}
+.select-control svg { width: 16px; height: 16px; }
+.select-control > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.select-control::after {
+  content: ""; width: 10px; height: 10px; flex: none; margin-left: auto; background: var(--text-3);
+  -webkit-mask: var(--select-chevron) center / contain no-repeat; mask: var(--select-chevron) center / contain no-repeat;
+}
+[data-dropdown=panel] > .select-control { padding-inline: 14px; }
+[data-dropdown=panel] > .select-control::after { display: none; }
+.dropdown[open] > .select-control::after { transform: rotate(180deg); background-color: currentColor; }
+.select-control:hover, .dropdown[open] > .select-control,
+[data-dropdown=multiple]:has(input:checked:not([value=all])) > .select-control {
+  color: var(--provider-text); background-color: var(--tint);
+}
+@keyframes dropdown-in { from { opacity: 0; } }
+.dropdown-panel {
+  position: fixed; inset: auto; z-index: 30; margin: 0; padding: 6px; width: max-content;
+  max-width: calc(100vw - 16px); max-height: min(460px, var(--dropdown-space, 65dvh));
+  border: 1px solid var(--border-input); border-radius: 12px; background: var(--bg-panel);
+  color: var(--text); font: 400 14px/1.5 var(--sans); text-align: left; white-space: normal;
+  box-shadow: var(--shadow); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  animation: dropdown-in .12s ease-out;
+}
+.dropdown-panel.provider-picker { display: flex; flex-direction: column; overflow: hidden; }
+.dropdown-panel[popover]:not(:popover-open) { display: none; }
+.dropdown-panel .search-field { flex: none; }
+.dropdown-option, .dropdown-panel label:has(input[type=checkbox]), .provider-option {
+  display: flex; align-items: center; min-height: 38px; border-radius: 7px;
+}
+.dropdown-option, .dropdown-panel label:has(input[type=checkbox]) {
+  flex: 1; min-width: 0; gap: 10px; padding: 7px 10px; text-align: left; cursor: pointer;
+}
+.dropdown-option { width: 100%; justify-content: space-between; overflow-wrap: anywhere; }
+.dropdown-option::after { content: ""; flex: 0 0 17px; }
+.dropdown-option:hover, .dropdown-panel label:has(input[type=checkbox]):hover, .provider-option:hover { background-color: var(--bg-hover); }
+.dropdown-option[aria-selected=true] { color: var(--provider-text); background: var(--tint); font-weight: 550; }
+.dropdown-option:focus-visible { outline: 2px solid var(--provider-text); outline-offset: -2px; }
+.dropdown-panel input[type=checkbox] {
+  appearance: none; background: var(--bg-panel); border: 1.5px solid var(--text-3); border-radius: 4px;
+}
+.dropdown-panel input[type=checkbox]:checked {
+  border-color: var(--action); background: var(--action) var(--check-mark) center / 14px 14px no-repeat;
+}
+@media (pointer: coarse) {
+  .dropdown-option, .dropdown-panel label:has(input[type=checkbox]) { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .dropdown-panel input[type=checkbox] { appearance: auto; }
+  .select-control::after, .dropdown-option[aria-selected=true]::after { forced-color-adjust: none; background-color: ButtonText; }
+}

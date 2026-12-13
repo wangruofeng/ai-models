@@ -15,6 +15,9 @@ URL = 'https://pi.dev/models'
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import catalog_sources
+import model_tasks
+import release_archive
+import release_dates
 import sota_audit
 
 FIELDS = ['context', 'input', 'output', 'cacheRead', 'cacheWrite']
@@ -106,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--html', type=Path, help='使用本地原始 HTML，跳过网络请求')
-    parser.add_argument('--sources-dir', type=Path, help='离线读取 dev、or、oa、log 四份来源快照')
+    parser.add_argument('--sources-dir', type=Path, help='离线读取目录和发布日期快照，文件名见 SKILL.md')
     args = parser.parse_args()
     if args.html:
         html = args.html.read_text()
@@ -142,7 +145,9 @@ def main():
     stale = MANUAL_OVERRIDES.keys() - source.keys()
     if stale:
         print(f'警告：人工覆盖的条目已不在源站，请清理 MANUAL_OVERRIDES：{sorted(stale)}', file=sys.stderr)
-    supplements, report = catalog_sources.merge(source, previous, *catalog_sources.fetch(args.sources_dir))
+    log = catalog_sources.read('log', args.sources_dir)
+    dev, router, official = catalog_sources.fetch(args.sources_dir, log=log)
+    supplements, report = catalog_sources.merge(source, previous, dev, router, official)
     report['new_pi'] = sorted(source.keys() - previous.keys())
     print(json.dumps({k: len(v) for k, v in report.items()}, ensure_ascii=False))
     print('新增入口（需核实旗舰定位）：', report['added'] + report['new_pi'])
@@ -156,8 +161,14 @@ def main():
         index = max((i + 1 for i, m in enumerate(models) if m['p'] == model['p']), default=len(models))
         models.insert(index, model)
     report['sota'] = sota_audit.reconcile(models)
+    vercel = catalog_sources.fetch_gateway(args.sources_dir)
+    report['tasks'] = model_tasks.update(models, previous, dev, router,
+                                         datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat(), vercel)
+    print('模型任务：', report['tasks'])
     print('旗舰覆盖：', report['sota']['by_provider'])
     print('待核查的同名入口：', report['sota']['review'])
+    dates = release_dates.update(models, args.sources_dir, dev, log)
+    report['releases'] = {key: dates[key] for key in ('summary', 'warnings')}
     current = keyed(models)
     counts = Counter(m['p'] for m in models)
     data = {'providers': [{'name': p, 'count': counts[p]} for p in providers], 'models': models}
@@ -173,6 +184,8 @@ def main():
                'added': len(current.keys() - previous.keys()), 'removed': len(previous.keys() - current.keys()),
                'updated': sum(current[k] != previous[k] for k in current.keys() & previous.keys()), 'written': args.write}
     if args.write:
+        release_archive.update(old['models'], models)
+        release_dates.save_report(dates)
         (ROOT / 'data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
         (ROOT / 'reference').mkdir(exist_ok=True)
         (ROOT / 'reference/pi-models-data.json').write_text(json.dumps(raw, ensure_ascii=False, indent=2) + '\n')

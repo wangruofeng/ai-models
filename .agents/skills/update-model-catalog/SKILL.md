@@ -5,7 +5,7 @@ description: 合并 Pi、OpenAI、OpenRouter 和 models.dev 目录更新本项�
 
 # 更新模型目录
 
-本项目是零构建依赖的静态站点，默认同时抓取 Pi HTML、OpenAI 模型目录与发布日志、OpenRouter API 和 models.dev。合并规则见 docs/catalog-data.md，脚本依赖 scripts/catalog_sources.py。
+本项目是零构建依赖的静态站点，默认同时抓取 Pi HTML、OpenAI 模型目录与发布日志、OpenRouter API 和 models.dev。每次同步自动交叉核实发布日期，包括新增入口、非旗舰和以往未补齐的入口。规则见 docs/catalog-data.md。
 
 在项目根目录执行：
 
@@ -16,11 +16,22 @@ node --check app.js
 git diff --check
 ```
 
-第一条只抓取、校验并预览新增／移除／变更统计。用户已经要求更新时，校验通过后直接执行 `--write`，无需重复确认。第二条会重新获取最新数据并写入文件。离线回归同时指定 `--html /tmp/pi-models.html --sources-dir /tmp/snapshots`，目录下 dev、or、oa、log 对应脚本 URLS 的原始响应。
+第一条只抓取、校验并预览新增／移除／变更统计。用户已经要求更新时，校验通过后直接执行 `--write`，无需重复确认。第二条会重新获取最新数据并写入文件。离线回归同时指定 `--html /tmp/pi-models.html --sources-dir /tmp/snapshots`，目录下 dev、or、vercel、oa、log 对应脚本 URLS 的原始响应。
+
+完整同步在旗舰归组后按渠道刷新任务，Vercel AI Gateway 仅用于任务和能力。只更新任务时运行 `python3 -B scripts/refresh_tasks.py` 预览，再加 `--write`。离线时用 `--sources-dir` 提供 dev、or、vercel。具体型号和系列推断分开记录，规则及验证见 docs/maintenance.md「单独更新任务标签」。复核 docs/catalog-data.md 的统计，并运行 `npm run insights:snapshot`。
 
 写入后检查 reference/catalog-review.json 的 added、new_pi、review、conflicts、retained，按近期发布和官方公告优先核对。Pi 无变化也必须检查其他来源，不能把待核对项当作已合并。官方确认但缺少第二来源的重点型号应主动查官网模型卡、价格表、发布公告或其他平台，核实后补入带 source 的条目并重跑。按 update-sota-models 核实旗舰、发布日期和页面，核对 docs/catalog-data.md 统计。
 
+## 发布日期核对
+
+1. 目录合并和 SOTA 分组完成后，`update_models.py` 自动调用 `scripts/release_dates.py`，Pi 没有变化也执行。共用 models.dev 和 OpenAI 发布日志，并读取 Anthropic、Google、智谱、DeepSeek、Kimi、阿里云及 Artificial Analysis、LLM Stats。离线时在同一快照目录提供 `ant google glm ds kb alirel llma llmstats`，对应地址见 `scripts/release_sources.py`。缺失或解析失败时查看 warnings，补抓后复查，离线模式不访问网络。
+2. 只补日期时先运行 `python3 -B scripts/release_dates.py`，核实后加 `--write`。写入后逐项检查 `reference/release-review.json` 的 pending、conflicts 和 warnings。优先查新增入口和整组缺失的型号，按研发方检索官网公告、更新日志、模型卡，再与独立评测目录比对。用多个平台重复引用的 models.dev 数据只算一个来源。
+3. 新型号按研发方和完整版本核对。自动发现要求不同来源明确给出同一天。官方首发公告优先，只有第三方依据时需要两个不同目录一致，并保留 `sourceType: secondary`。出现冲突，先区分首发、固定快照、API 开放和平台上架。人工核实时把决定、链接、交叉证据和精确的 `provider ID` 记录在 `scripts/release-evidence.json`，重跑脚本验证。只有月份就保留月份。不可从 ID 尾号、created、更新时间、首次收录时间推断发布日期，不把浮动别名、第三方衍生版或相似型号套用原版日期。
+4. 默认保留已有日期。纠错时同步复核映射及所有受影响的同版本入口，记录取舍。运行 `python3 -B -m unittest discover -s scripts`，核对发布历史、归档和 PK，更新 docs/catalog-data.md 的覆盖统计。用户仅要求日期时，比较更新前后数据，确保不改动其他字段。
+
 ## 数据约束
+
+- 写入时同步维护 `release-archive.json`。已移出目录且带发布依据的入口保留最后记录的型号、上下文和发布日期。重新收录同一 `(provider, id)` 时以当前目录为准。检查「发布历史」页的时间线、日期待核实列表和跨供应商 PK，避免把平台上架日期或同步日期当成发布日。
 
 - `priceNote` 为官方核对的中英文价格条件（`zh`／`en`／`source`／`verifiedAt`），同步按精确 `(provider, id)` 保留；到期优惠须重新查官方价格，不凭说明自动覆盖数字。
 

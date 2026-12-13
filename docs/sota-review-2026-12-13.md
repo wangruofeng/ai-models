@@ -87,3 +87,13 @@
 | zai-api | 1 |
 | zai-api-cn | 1 |
 | zai-coding-cn | 1 |
+
+## 发布历史补录
+
+新增发布历史页时，根据 [OpenAI 官方公告](https://openai.com/index/introducing-gpt-oss/)补齐 16 个 GPT-OSS 120B 和 20B 入口的原始发布日期 2025-08-05，包括原先没有日期记录的 Cerebras 和 Groq。未扩展到 Safeguard、区域快照或批处理变体。本次仅新增 `release`，198 个 SOTA 标记与 32 个榜单代表型号保持不变。
+
+随后对 1,453 个缺少日期的入口做了[单独的发布日期核对](release-review-2026-12-13.md)，补齐其中 1,245 个。此次复核区分了 GPT-OSS 与 [Safeguard 的独立发布](https://openai.com/index/introducing-gpt-oss-safeguard/)，同样保留全部旗舰标记及榜单代表型号。
+
+## 榜单展示范围调整
+
+按页面实际使用的图标核对，Inception、QuiverAI、RadixArk、Reflection、Thinking Machines Lab 和 Upstage 共 7 款模型使用通用占位图标，已移出独立榜单。Cohere、美团 LongCat、StepFun 和腾讯已有专属图标，补齐分组映射后继续展示。榜单从 25 家研发方、32 款模型调整为 19 家、25 款。仅修改 `sota.display`，保留目录中的 198 个旗舰标记和原核对日期。

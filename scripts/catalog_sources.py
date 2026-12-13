@@ -5,29 +5,58 @@ from decimal import Decimal
 from math import isfinite
 from urllib.request import Request, urlopen
 
+import model_tasks
+
 URLS = {
-    'dev': 'https://models.dev/api.json',
-    'or': 'https://openrouter.ai/api/v1/models',
+    'dev': model_tasks.DEV,
+    'or': model_tasks.ROUTER,
+    'vercel': model_tasks.VERCEL,
     'log': 'https://developers.openai.com/api/docs/changelog',
     'oa': 'https://developers.openai.com/api/docs/models/all',
 }
 FIELDS = ('ctx', 'in', 'out', 'cr', 'cw')
 
 
-def fetch(folder):
-    def read(key):
-        if folder:
-            return (folder / key).read_text()
-        with urlopen(Request(URLS[key], headers={'User-Agent': 'ai-models-catalog-sync/2'}), timeout=45) as r:
-            return r.read().decode()
-    dev = json.loads(read('dev'))
-    rows = json.loads(read('or'))['data']
-    router = {row['id']: row for row in rows}
-    official = set(re.findall(r'href="/api/docs/models/([\w.-]+)/*"', read('oa')))
-    if (not official or not router or len(router) != len(rows)
-            or not all(dev[k]['models'] for k in ('openai', 'openrouter'))):
-        raise ValueError('补充来源为空或存在重复 ID，停止写入')
-    announcements = set(re.findall(r'>(gpt-[a-z0-9.-]+)</div>', read('log')))
+def read(key, folder, urls=URLS):
+    if folder:
+        return (folder / key).read_text(encoding='utf-8')
+    with urlopen(Request(urls[key], headers={'User-Agent': 'ai-models-catalog-sync/2'}), timeout=45) as r:
+        return r.read().decode()
+
+
+def indexed_source(key, folder):
+    rows = json.loads(read(key, folder))['data']
+    indexed = {row['id']: row for row in rows}
+    if not indexed or len(indexed) != len(rows):
+        raise ValueError(f'{key} 来源为空或存在重复 ID，停止写入')
+    return indexed
+
+
+def fetch_gateway(folder):
+    rows = indexed_source('vercel', folder)
+    if not any(r.get('modalities', {}).get('output') for r in rows.values()):
+        raise ValueError('无法识别 Vercel 输出模态')
+    return rows
+
+
+def fetch_models(folder):
+    dev = json.loads(read('dev', folder))
+    router = indexed_source('or', folder)
+    if not all(dev[k]['models'] for k in ('openai', 'openrouter')):
+        raise ValueError('models.dev 来源为空')
+    if not any(r.get('architecture', {}).get('output_modalities') for r in router.values()):
+        raise ValueError('无法识别 OpenRouter 输出模态')
+    return dev, router
+
+
+def fetch(folder, *, log=None):
+    dev, router = fetch_models(folder)
+    official = set(re.findall(r'href="/api/docs/models/([\w.-]+)/*"', read('oa', folder)))
+    if not official:
+        raise ValueError('无法识别 OpenAI 目录')
+    if log is None:
+        log = read('log', folder)
+    announcements = set(re.findall(r'>(gpt-[a-z0-9.-]+)</div>', log))
     if not announcements:
         raise ValueError('无法识别 OpenAI 发布日志')
     return dev, router, {**dict.fromkeys(announcements, URLS['log']), **dict.fromkeys(official, URLS['oa'])}
@@ -57,7 +86,8 @@ def prices(record, router=False):
 
 def merge(pi, previous, dev, router, official):
     report = {'review': [], 'conflicts': [], 'added': [], 'retained': []}
-    extras = {k: v for k, v in previous.items() if 'source' in v}
+    # 后续补发布日期时不应污染更新前的基线，否则会漏计已补日期的入口。
+    extras = {k: dict(v) for k, v in previous.items() if 'source' in v}
     for key, prior in extras.items():
         if key in pi:
             diff = {f: [pi[key].get(f), prior.get(f)] for f in FIELDS if pi[key].get(f) != prior.get(f)}
@@ -133,4 +163,5 @@ def merge(pi, previous, dev, router, official):
         for i in sorted(dev[p]['models']):
             if (p, i) not in listed and (p, i) not in pi and (p, i) not in extras:
                 report['review'].append([p, i, 'models.dev only'])
-    return [v for k, v in extras.items() if k not in pi], report
+    supplements = [v for k, v in extras.items() if k not in pi]
+    return supplements, report

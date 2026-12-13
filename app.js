@@ -3,26 +3,48 @@
   'use strict';
 
   var sotaList = document.getElementById('sota-models');
-  var sotaViewToggle = document.getElementById('sota-view-toggle');
-  var sotaView = 'timeline';
+  const $ = id => document.getElementById(id);
+  const icon = catalogNav.icon;
+  var view = 'catalog';
+  var sotaView = 'grid';
   if (sotaList) {
-    try { if (localStorage.getItem('pi-sota-view') === 'list') sotaView = 'list'; } catch (e) { /* ignore */ }
+    try { if (localStorage.getItem('pi-sota-view') === 'list') sotaView = 'list'; } catch {}
+    $('sota-sort').onchange = renderSotaPage;
+    $('sota-grid').onclick = () => setSotaView('grid');
+    $('sota-view-toggle').onclick = () => setSotaView('list');
+  }
+  function setSotaView(next) {
+    sotaView = next;
+    try { localStorage.setItem('pi-sota-view', next); } catch {}
+    updateSotaView();
   }
   function updateSotaView() {
-    if (!sotaViewToggle) return;
+    if (!sotaList) return;
     document.querySelector('.sota-page').dataset.view = sotaView;
-    sotaViewToggle.setAttribute('aria-pressed', String(sotaView === 'list'));
-    sotaViewToggle.setAttribute('aria-label', t('sotaListView'));
-    sotaViewToggle.title = t(sotaView === 'list' ? 'sotaShowTimeline' : 'sotaShowList');
+    $('sota-grid').setAttribute('aria-pressed', String(sotaView === 'grid'));
+    $('sota-view-toggle').setAttribute('aria-pressed', String(sotaView === 'list'));
   }
-  if (sotaViewToggle) sotaViewToggle.addEventListener('click', function () {
-    sotaView = sotaView === 'list' ? 'timeline' : 'list';
-    try { localStorage.setItem('pi-sota-view', sotaView); } catch (e) { /* ignore */ }
-    updateSotaView();
-  });
-  var insightsLink = document.getElementById('insights-link');
-  if (insightsLink) insightsLink.hidden = !window.insightsTestEnabled();
   var isChangelog = document.body.classList.contains('changelog');
+  const siteFooter = document.querySelector('.site-footer');
+  if (siteFooter) {
+    siteFooter.innerHTML = `
+      <div class="footer-info">
+        <span>© 2026 wangruofeng</span>
+        <a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer" data-i18n="footerBlog">Blog</a>
+        <a href="https://x.com/oneruofeng" target="_blank" rel="noopener noreferrer" aria-label="X @oneruofeng"><svg class="footer-x-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a id="footer-github" href="https://github.com/wangruofeng/ai-models" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+        <span class="footer-source">
+          <span data-i18n="footerSource">Base catalog from</span>
+          <a class="sticky-nav-logo" href="https://pi.dev/models" aria-label="Pi model catalog" data-i18n-aria="navHome">
+            <svg class="pi-logo-mark" viewBox="0 0 44 44" width="44" height="44" role="img" aria-hidden="true">
+              <text x="22" y="31" font-family="Georgia, 'Times New Roman', serif" font-size="28" text-anchor="middle" fill="currentColor">&#960;</text>
+            </svg>
+          </a>
+        </span>
+      </div>`;
+    siteFooter.insertAdjacentHTML('afterend', `
+      <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-i18n-aria="backToTop" data-i18n-title="backToTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4.6M5.6 11.2 12 4.6l6.4 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
+  }
   var githubLink = document.getElementById('footer-github');
   if (githubLink) githubLink.hidden = !(
     window.location.protocol === 'file:' ||
@@ -50,7 +72,6 @@
   var FILTER_CACHE_KEY = 'pi-model-filters';
   var pkModels = [];
   var pkMode = false;
-  var pkMobile = window.matchMedia('(max-width: 768px)');
   var FAVORITES_CACHE_KEY = 'pi-favorite-providers';
   var favoriteProviders = [];
   var data = null;
@@ -69,13 +90,30 @@
 
   var I18N = {
     'en': {
-      title: 'Model Catalog · Pi',
+      releases: 'Releases', releaseIntro: 'Dates refer to model releases. Prices reflect the current provider catalog.',
+      findProvider: 'Search providers', releaseQuery: 'Search model or ID', dated: 'Releases', undated: 'Date unknown',
+      archived: 'Archived', archiveHint: 'No longer in this catalog. Showing the last recorded context window.',
+      archiveError: 'Archive unavailable. Showing the current catalog only.', releaseSource: 'Release source',
+      secondarySource: 'Secondary source', releaseEmpty: 'No matching models', releaseDays: n => n === 1 ? '1 day later' : n + ' days later',
+      developers: 'developers', latest: 'Newest first', earliest: 'Oldest first',
+      byDev: 'Developer', sortModels: 'Sort models', sotaGrid: 'Card view', all: 'All',
+      pageSize: 'Rows per page', previous: 'Previous page', next: 'Next page',
+      addModels: 'Add models', diffOnly: 'Differences only', estimate: 'Usage estimate',
+      totalIn: 'Input', totalOut: 'Output', estimateNote: 'Standard token rates only. Excludes cache, images and tiers.',
+      estimatedPrice: 'Estimated cost', capabilities: 'Capabilities', comparisonEmpty: 'Choose Add models, then select two or more entries in the catalog.',
+      example: 'Example request', copyCode: 'Copy code', browse: 'View models', exampleKey: 'Read the key from the environment. Check auth, model access and placeholders in the provider docs.',
+      title: 'AI Model Catalog',
+      catalog: 'Catalog', catalogTitle: 'AI model catalog', entries: 'models', providers: 'providers', flagships: 'flagships',
+      advanced: 'Filters', shortFilters: 'Filters', shortFavorites: 'Saved', favorites: 'Favorites', unit: 'Per 1M tokens', menu: 'Menu', sort: 'Price sort',
+      flat: 'All providers together', group: 'Group by provider', provider: 'Provider', copyId: 'Copy model ID',
+      noProviders: 'No matching providers.', noFavorites: 'Star a provider to see its models here.', more: 'Show more', manualCopy: 'Select to copy',
+      defaultSort: 'Default order',
       description: 'Catalog of AI models across providers: context window, input/output and cache pricing.',
       navHome: 'Pi model catalog',
       navAbout: 'About',
       changelog: 'Changelog',
       changelogDescription: 'Major updates to the model catalog, pricing, and API directory.',
-      apiTitle: 'API Base URLs',
+      apiTitle: 'API endpoints',
       apiSearch: 'Search provider name or ID',
       apiSearchPlaceholder: 'Name or ID',
       apiBilling: 'Pricing',
@@ -84,31 +122,31 @@
       apiError: 'Could not load API endpoints. Close and reopen to retry.', apiEmpty: 'No matching endpoints.',
       apiOfficial: 'Official docs', apiPi: 'Pi catalog', apiCommunity: 'Community report', apiCopy: 'Copy Base URL', apiCopied: 'Copied', apiCopyError: 'Select URL to copy',
       footerBlog: 'Blog',
-      footerSource: 'Data primarily sourced from',
+      footerSource: 'Base catalog from',
       h1: 'Model Catalog',
       h2: 'All models',
       caption: 'All models',
       filterName: 'Search models',
-      filterPlaceholder: 'Name, ID, or tag…',
-      pkTitle: 'Model PK',
-      pkSelect: 'Select for PK',
+      filterPlaceholder: 'Model name, ID or tag',
+      pkTitle: 'Model comparison',
+      pkSelect: 'Add to comparison',
       pkStart: 'View comparison',
       pkShare: 'Share comparison',
       pkShared: 'Comparison link copied',
       pkShareFallback: 'Copy this comparison link:',
-      pkEnter: 'Start PK',
-      pkExit: 'Exit PK',
+      pkEnter: 'Compare',
+      pkExit: 'Done',
       pkClear: 'Clear',
       pkClose: 'Close',
       pkRemove: 'Remove',
       pkRelease: 'Release date',
       pkPriceNote: 'Pricing notes',
-      pkSelected: function (n) { return n + ' selected'; },
+      pkSelected: function (n) { return n ? n + ' selected' : 'Select at least two models'; },
       filterProvider: 'Filter by provider',
       favoriteProvider: 'Favorite provider',
       unfavoriteProvider: 'Remove favorite',
       filterContext: 'Context size',
-      contextAny: 'Any',
+      contextAny: 'Context',
       filterSota: 'SOTA status',
       filterOpen: 'Open weights',
       filterChina: 'Chinese model',
@@ -117,7 +155,6 @@
       badgeOpen: 'Open',
       badgeChina: 'Chinese',
       badgeFree: 'Free',
-      badgeImageGeneration: 'Image generation',
       openHelp: 'Includes released model weights with usage restrictions; check the original license.',
       chinaHelp: 'Based on the model developer, regardless of API hosting provider.',
       sotaAll: 'All',
@@ -127,10 +164,8 @@
       sotaCategories: { general: 'General', reasoning: 'Reasoning', coding: 'Coding', image: 'Image' },
       sotaListView: 'List view',
       sotaShowList: 'Switch to list view',
-      sotaShowTimeline: 'Switch to timeline view',
-      insightsPage: 'Data insights',
       sotaPage: 'SOTA models',
-      sotaPageDescription: 'Flagship models by developer, newest first.',
+      sotaPageDescription: 'Flagships by developer, newest releases first.',
       sotaPageSource: 'Official source',
       sotaPageReleaseUnknown: 'Release date unknown',
       sotaPageLoading: 'Loading models…',
@@ -153,7 +188,7 @@
       rateStale: 'Refresh failed; using the last saved rate.',
       rateCacheFailed: 'Local cache unavailable; rate is valid for this visit only.',
       rateInfo: function (rate, date, code) { return '1 USD ≈ ' + rate + ' ' + code + ' · Rate date: ' + date + ' · Updated daily · Prices per 1M tokens'; },
-      reset: '[ Reset ]',
+      reset: 'Reset',
       imageText: 'Text',
       imageImage: 'Image',
       thModel: 'Model',
@@ -169,14 +204,31 @@
       themeLight: 'Switch to light theme',
       themeDark: 'Switch to dark theme',
       langTitle: 'Switch language',
-      langLabel: '中文',
+      langLabel: 'EN',
       backToTop: 'Back to top'
     },
     'zh-CN': {
-      title: '模型目录 · Pi',
+      releases: '发布历史', releaseIntro: '日期为模型原始发布日期，价格为供应商当前目录报价。',
+      findProvider: '搜索供应商', releaseQuery: '搜索型号或 ID', dated: '发布记录', undated: '日期待核实',
+      archived: '已归档', archiveHint: '已移出当前目录，仅展示最后收录的上下文。',
+      archiveError: '归档加载失败，当前仅展示在库型号。', releaseSource: '发布来源',
+      secondarySource: '第三方来源', releaseEmpty: '没有匹配的型号', releaseDays: n => '间隔 ' + n + ' 天',
+      developers: '研发方', latest: '最新发布', earliest: '最早发布', byDev: '按研发方',
+      sortModels: '模型排序', sotaGrid: '卡片视图', all: '全部',
+      pageSize: '每页条数', previous: '上一页', next: '下一页',
+      addModels: '添加模型', diffOnly: '只看差异', estimate: '用量估算',
+      totalIn: '累计输入', totalOut: '累计输出', estimateNote: '按标准单价，不含缓存、图像及阶梯价',
+      estimatedPrice: '预估费用', capabilities: '旗舰能力', comparisonEmpty: '点击「添加模型」，在目录里选择两款或更多模型进行对比。',
+      example: '接入示例', copyCode: '复制代码', browse: '浏览模型', exampleKey: '密钥从环境变量读取。请按供应商文档核对认证方式、可用模型和占位符。',
+      title: '模型图鉴',
+      catalog: '模型目录', catalogTitle: '模型图鉴', entries: '个模型入口', providers: '个供应商', flagships: '旗舰机型',
+      advanced: '筛选', shortFilters: '筛选', shortFavorites: '收藏', favorites: '我的收藏', unit: '每百万 tokens', menu: '导航菜单', sort: '价格排序',
+      flat: '跨供应商列表', group: '按供应商分组', provider: '供应商', copyId: '复制模型 ID',
+      noProviders: '没有匹配的供应商。', noFavorites: '点击供应商旁的星标，即可在这里查看它的全部模型。', more: '加载更多', manualCopy: '请手动复制',
+      defaultSort: '默认排序',
       description: '各大提供商的 AI 模型目录：上下文窗口、输入/输出与缓存价格。',
-      navHome: 'Pi 模型目录',
-      navAbout: '介绍',
+      navHome: '模型图鉴',
+      navAbout: '关于',
       changelog: '更新日志',
       changelogDescription: '记录模型目录、价格和 API 地址的主要更新。',
       apiTitle: 'API 地址',
@@ -188,32 +240,32 @@
       apiError: '无法读取 API 地址。关闭后重新打开即可重试。', apiEmpty: '没有匹配的 API 地址。',
       apiOfficial: '官方文档', apiPi: 'Pi 目录', apiCommunity: '社区反馈', apiCopy: '复制 Base URL', apiCopied: '已复制', apiCopyError: '请选中地址复制',
       footerBlog: '博客',
-      footerSource: '数据主要参考',
-      h1: '模型目录',
+      footerSource: '基础数据来自',
+      h1: '模型图鉴',
       h2: '全部模型',
       caption: '全部模型',
       filterName: '搜索模型',
-      filterPlaceholder: '名称、ID 或标签…',
+      filterPlaceholder: '搜索模型名称、ID 或标签',
       pkTitle: '模型 PK',
       pkSelect: '加入 PK',
-      pkStart: '查看对比',
+      pkStart: '开始 PK',
       pkShare: '分享对比',
       pkShared: '已复制对比链接',
       pkShareFallback: '请复制此对比链接：',
-      pkEnter: '开始 PK',
+      pkEnter: '模型 PK',
       pkExit: '退出 PK',
       pkClear: '清空',
       pkClose: '关闭',
       pkRemove: '移除',
       pkRelease: '发布时间',
       pkPriceNote: '价格说明',
-      pkSelected: function (n) { return '已选 ' + n + ' 个模型'; },
-      filterProvider: '按提供商筛选',
+      pkSelected: function (n) { return n ? '已选 ' + n + ' 个模型' : '请选择至少两个模型'; },
+      filterProvider: '选择供应商',
       favoriteProvider: '收藏厂商',
       unfavoriteProvider: '取消收藏',
       filterContext: '上下文大小',
-      contextAny: '不限',
-      filterSota: '是否是 SOTA',
+      contextAny: '上下文',
+      filterSota: 'SOTA',
       filterOpen: '是否开源',
       filterChina: '是否国产',
       traitYes: '是',
@@ -221,7 +273,6 @@
       badgeOpen: '开源',
       badgeChina: '国产',
       badgeFree: '免费',
-      badgeImageGeneration: '生图',
       openHelp: '包含已开放权重但带使用限制的模型，使用时请查阅原始许可证。',
       chinaHelp: '按模型研发方判断，与 API 托管平台无关。',
       sotaAll: '不限',
@@ -231,10 +282,8 @@
       sotaCategories: { general: '通用', reasoning: '推理', coding: '编程', image: '图像' },
       sotaListView: '列表模式',
       sotaShowList: '切换为列表模式',
-      sotaShowTimeline: '切换为时间线模式',
-      insightsPage: '数据洞察',
-      sotaPage: 'SOTA 模型',
-      sotaPageDescription: '按研发方汇总当前旗舰模型，按发布日期从新到旧排列。',
+      sotaPage: 'SOTA 榜单',
+      sotaPageDescription: '按发布日期浏览各研发方的旗舰模型。',
       sotaPageSource: '官方依据',
       sotaPageReleaseUnknown: '发布日期未知',
       sotaPageLoading: '正在读取模型…',
@@ -242,7 +291,7 @@
       sotaDetail: function (categories, date) { return '旗舰能力：' + categories + ' · 核对日期：' + date; },
       contextUnknown: '未知',
       contextSelected: function (n) { return '已选 ' + n + ' 项'; },
-      allProviders: '所有提供商',
+      allProviders: '全部供应商',
       priceCurrency: '价格货币',
       sortNext: { none: '按价格从低到高排序', ascending: '按价格从高到低排序', descending: '恢复默认顺序' },
       currencyUSD: 'USD — 美元',
@@ -257,10 +306,10 @@
       rateStale: '刷新失败，正在使用上次缓存的汇率。',
       rateCacheFailed: '本地缓存不可用，汇率仅在本次访问中生效。',
       rateInfo: function (rate, date, code) { return '1 美元 ≈ ' + rate + ' ' + t('currency' + code).split(' — ')[1] + ' · 汇率日期：' + date + ' · 按日更新 · 价格单位：每百万 tokens'; },
-      reset: '[ 重置 ]',
+      reset: '重置',
       imageText: '文本',
       imageImage: '图片',
-      thModel: '模型',
+      thModel: '模型名称',
       thContext: '上下文',
       thInput: '输入 $/M',
       thOutput: '输出 $/M',
@@ -273,7 +322,7 @@
       themeLight: '切换为浅色主题',
       themeDark: '切换为深色主题',
       langTitle: '切换语言',
-      langLabel: 'EN',
+      langLabel: '中文',
       backToTop: '回到顶部'
     }
   };
@@ -313,14 +362,16 @@
       var v = t(el.getAttribute('data-i18n-title'));
       if (v != null) el.title = v;
     });
+    catalogNav.sync();
     refreshToggleLabels();
+    if (isChangelog) return;
+    CatalogDropdown.sync();
     updateSotaView();
-    if (sotaList || isChangelog) return;
+    if (sotaList) return;
+    updatePKToggle();
     els.nameFilter.placeholder = t('filterPlaceholder');
+    document.getElementById('provider-search').placeholder = t('apiSearchPlaceholder');
     document.getElementById('api-search').placeholder = t('apiSearchPlaceholder');
-    // "All providers" 选项（其余 provider 名为专有名词，不翻译）
-    var allOpt = els.providerFilter && els.providerFilter.querySelector('option[value="all"]');
-    if (allOpt) allOpt.textContent = t('allProviders');
     updateCurrencyUI();
     updateSortUI();
     updateContextSummary();
@@ -336,7 +387,7 @@
         return;
       }
       buildProviderSelect();
-      render();
+      route();
     }
   }
 
@@ -347,7 +398,7 @@
       els.themeToggle.setAttribute('aria-label', label);
       els.themeToggle.title = label;
     }
-    if (els.langToggle) els.langToggle.textContent = t('langLabel');
+    if (els.langToggle) els.langToggle.querySelector('span').textContent = t('langLabel');
   }
 
   var els = {
@@ -382,13 +433,18 @@
     return String(v);
   }
 
-  function formatPrice(v, digits) {
-    if (digits == null) digits = 1;
-    if (v == null) return '—';
-    if (typeof v !== 'number') return escapeHtml(v);
-    if (currency === 'USD' || !exchange) return '$' + (digits === 4 ? Number(v.toFixed(digits)) : v.toFixed(digits));
-    var price = (v * exchange.rates[currency]).toFixed(digits);
-    return CURRENCY_SYMBOLS[currency] + (digits === 4 ? Number(price) : price);
+  function formatPrice(value) {
+    if (value == null) return '—';
+    if (typeof value !== 'number') return escapeHtml(value);
+    var code = exchange ? currency : 'USD';
+    var amount = code === 'USD' ? value : value * exchange.rates[code];
+    var digits = code === 'USD' ? 8 : Math.max(2, Math.min(8, 3 - Math.floor(Math.log10(amount || 1))));
+    var price = amount.toFixed(digits).replace(/(\.\d{2}\d*?)0+$/, '$1');
+    return CURRENCY_SYMBOLS[code] + price;
+  }
+
+  function priceLabel(key) {
+    return t(key).replace(' $/M', '').replace(' ', ' ');
   }
 
   /* ---------- 汇率：美元原价保持不变，仅在展示时换算 ---------- */
@@ -402,10 +458,9 @@
   }
 
   function updateCurrencyUI() {
-    var converted = currency !== 'USD' && exchange;
+    els.currencySelect.dropdown.sync();
     ['thInput', 'thOutput', 'thCacheRead', 'thCacheWrite'].forEach(function (key) {
-      document.querySelector('[data-i18n="' + key + '"]').textContent =
-        t(key).replace('$/M', converted ? CURRENCY_SYMBOLS[currency] + '/M' : '$/M');
+      document.querySelectorAll('[data-i18n="' + key + '"]').forEach(el => el.textContent = priceLabel(key));
     });
     els.rateRefresh.hidden = currency === 'USD';
     els.rateRefresh.disabled = exchangeLoading;
@@ -464,6 +519,12 @@
   }
 
   function updateSortUI() {
+    var mobile = document.getElementById('mobile-sort');
+    mobile.innerHTML = '<option value="">' + t('defaultSort') + '</option>' + Object.entries({ ctx: 'thContext', ...sortLabels }).map(function ([key, label]) {
+      return '<option value="' + key + ':ascending">' + priceLabel(label) + ' ↑</option><option value="' + key + ':descending">' + priceLabel(label) + ' ↓</option>';
+    }).join('');
+    mobile.value = priceSort.key && priceSort.direction !== 'none' ? priceSort.key + ':' + priceSort.direction : '';
+    mobile.dropdown.sync();
     document.querySelectorAll('[data-sort]').forEach(function (button) {
       var direction = button.dataset.sort === priceSort.key ? priceSort.direction : 'none';
       button.closest('th').setAttribute('aria-sort', direction);
@@ -483,22 +544,7 @@
   }
 
   /* 平台标识与模型品牌分开匹配，避免将聚合平台当成模型研发方。 */
-  var PROVIDER_BRANDS = {
-    'amazon-bedrock': 'amazon-web-services', 'ant-ling': 'antgroup',
-    anthropic: 'anthropic', azure: 'microsoft-azure', baseten: 'baseten', cerebras: 'cerebras',
-    'cloudflare-ai-gateway': 'cloudflare', 'cloudflare-workers-ai': 'cloudflare',
-    deepseek: 'deepseek', fireworks: 'fireworks', 'github-copilot': 'github-copilot',
-    google: 'google', 'google-vertex': 'google', groq: 'groq', huggingface: 'huggingface',
-    'kimi-coding': 'kimi', meta: 'meta', minimax: 'minimax', 'minimax-cn': 'minimax',
-    mistral: 'mistral', moonshotai: 'moonshot', 'moonshotai-cn': 'moonshot', nvidia: 'nvidia',
-    openai: 'openai', 'openai-codex': 'openai', opencode: 'opencode', 'opencode-go': 'opencode',
-    openrouter: 'openrouter', 'qwen-token-plan': 'qwen', 'qwen-token-plan-cn': 'qwen',
-    'qwen-token-plan-individual': 'qwen', 'qwen-token-plan-individual-cn': 'qwen', radius: 'radius', together: 'together-ai',
-    'vercel-ai-gateway': 'vercel', volcengine: 'volcengine', 'volcengine-coding-plan': 'volcengine',
-    'volcengine-agent-plan': 'volcengine', xai: 'xai', xiaomi: 'xiaomi',
-    'xiaomi-token-plan-ams': 'xiaomi', 'xiaomi-token-plan-cn': 'xiaomi', 'xiaomi-token-plan-sgp': 'xiaomi',
-    zai: 'zai', 'zai-api': 'zai', 'zai-coding-cn': 'zhipu', 'zai-api-cn': 'zhipu'
-  };
+  var PROVIDER_BRANDS = catalogNav.brands;
   var MODEL_BRANDS = [
     [/deepseek/i, 'deepseek'], [/claude/i, 'claude'], [/gemini/i, 'gemini'], [/gemma/i, 'gemma-google'],
     [/qwen|qwq|qvq/i, 'qwen'], [/glm|z-ai\//i, 'zhipu'], [/kimi|moonshot/i, 'kimi'],
@@ -561,7 +607,8 @@
 
   function providerName(id) {
     var provider = providerDetails.get(id);
-    return provider ? (lang === 'zh-CN' && provider.nameZh || provider.name) : id;
+    const fallback = { 'google-ai-ultra': 'Google AI Ultra', 'openai-codex': 'OpenAI Codex', radius: 'Radius' };
+    return provider ? (lang === 'zh-CN' && provider.nameZh || provider.name) : fallback[id] || id;
   }
 
   function providerIdentity(id) {
@@ -571,6 +618,7 @@
   }
 
   function modelBrand(model) {
+    if (model.sota?.display?.brand === 'zai') return 'zai';
     var name = model.id + ' ' + model.n;
     for (var i = 0; i < MODEL_BRANDS.length; i++) {
       if (MODEL_BRANDS[i][0].test(name)) return MODEL_BRANDS[i][1];
@@ -578,31 +626,57 @@
     return null;
   }
 
+  var capability = 'all';
+  var sotaFilters = document.getElementById('sota-filters');
+  if (sotaFilters) sotaFilters.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-capability]');
+    if (!button || !data) return;
+    capability = button.dataset.capability;
+    renderSotaPage();
+    sotaFilters.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  });
+
+  function modelTitle(model) {
+    // 只省略聚合平台为名称添加的研发方前缀，保留完整 ID 和来源。
+    return escapeHtml(model.sota?.display ? model.n.replace(/^[^:]+: /, '') : model.n);
+  }
+
+  function capabilities(model) {
+    return model.sota.categories.map(key => '<span>' + t('sotaCategories')[key] + '</span>').join('');
+  }
+
   function renderSotaPage() {
-    // 同步脚本按研发方与精确版本选择一个代表入口，第三方独有的旗舰也能上榜。
-    var entries = data.models.filter(function (m) { return m.sota && m.sota.display; })
-      .map(function (model) { return { provider: model.p, model: model }; });
-    entries.sort(function (a, b) {
-      return (b.model.release?.date || '').localeCompare(a.model.release?.date || '');
+    if (!data) return;
+    const order = $('sota-sort').value;
+    const all = data.models.filter(m => m.sota?.display)
+      .sort((a, b) => (b.release?.date || '').localeCompare(a.release?.date || ''));
+    // 按默认顺序分配山景，切换分类或排序时保留每个模型的图案。
+    const summits = new Map(all.map((m, i) => [m, `${i % 4 * 100 / 3}% ${Math.floor(i / 4) % 3 * 50}%`]));
+    $('lab-count').textContent = all.length;
+    $('developer-count').textContent = new Set(all.map(m => m.sota.display.developer)).size;
+    $('lab-order').textContent = order === 'latest' && lang === 'zh-CN' ? '按发布时间倒序' : $('sota-sort').selectedOptions[0].textContent;
+    const matches = (model, key) => key === 'all' || model.sota.categories.includes(key);
+    sotaFilters.innerHTML = Object.entries({ all: t('all'), ...t('sotaCategories') }).map(([key, label]) =>
+      `<button data-capability="${key}" aria-pressed="${capability === key}">${label}<small>${all.filter(m => matches(m, key)).length}</small></button>`
+    ).join('');
+    const entries = all.filter(m => matches(m, capability));
+    if (order === 'earliest') entries.sort((a, b) => (a.release?.date || '9999').localeCompare(b.release?.date || '9999'));
+    if (order === 'developer') entries.sort((a, b) => a.sota.display.developer.localeCompare(b.sota.display.developer, lang));
+    const cards = entries.map(m => {
+      const { release, sota, id } = m;
+      const date = release ? `<a href="${escapeHtml(release.source)}" target="_blank" rel="noopener noreferrer"><time datetime="${escapeHtml(release.date)}">${escapeHtml(release.date)}</time></a>` : t('sotaPageReleaseUnknown');
+      const info = t('sotaDetail')(sota.categories.map(key => t('sotaCategories')[key]).join(' / '), sota.verifiedAt);
+      return `<li class="sota-event"><article class="sota-card" data-provider="${escapeHtml(m.p)}">
+        <span class="form" aria-hidden="true" style="--summit:${summits.get(m)}"></span>
+        <header>${brandIcon(modelBrand(m) || sota.display.brand)} ${escapeHtml(sota.display.developer)}${date}</header>
+        <div class="sota-main"><h2><a href="index.html?model=${encodeURIComponent(id)}" title="${escapeHtml(id)}">${modelTitle(m)}</a></h2>
+          <code>${escapeHtml(id)}</code><div class="sota-capabilities">${capabilities(m)}</div>
+        </div>
+        <footer><span>${t('thContext')}<b>${formatContext(m.ctx)}</b></span>
+          <a href="${escapeHtml(sota.source)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(info)}">${t('sotaPageSource')}</a></footer>
+      </article></li>`;
     });
-    var timeline = entries.map(function ({ provider, model }) {
-      var release = model.release;
-      var representative = model.sota.display;
-      var categories = model.sota.categories.map(function (key) { return t('sotaCategories')[key]; });
-      return '<li class="sota-event"><p class="sota-release">' +
-        (release ? '<a href="' + escapeHtml(release.source) + '" target="_blank" rel="noopener noreferrer"><time datetime="' +
-          escapeHtml(release.date) + '">' + escapeHtml(release.date) + '</time></a>' : t('sotaPageReleaseUnknown')) +
-        '</p><article class="sota-card surface-panel" data-provider="' + escapeHtml(provider) + '">' +
-        '<div class="sota-model-header"><span class="sota-provider-icon">' + brandIcon(representative.brand) +
-        '</span><div><span class="sota-provider-name">' + escapeHtml(representative.developer) + '</span>' +
-        '<h2>' + escapeHtml(model.n) + '</h2><code>' + escapeHtml(model.id) + '</code></div></div>' +
-        '<div class="sota-model-meta"><span class="sota-capabilities">' + categories.map(function (category) {
-          return '<span>' + escapeHtml(category) + '</span>';
-        }).join('') + '</span><a href="' + escapeHtml(model.sota.source) +
-        '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(t('sotaDetail')(categories.join(' / '), model.sota.verifiedAt)) + '">' +
-        t('sotaPageSource') + '</a></div></article></li>';
-    }).join('');
-    sotaList.innerHTML = timeline ? '<ol class="sota-timeline">' + timeline + '</ol>' : '<p>' + t('sotaPageEmpty') + '</p>';
+    sotaList.innerHTML = cards.length ? '<ol class="sota-cards">' + cards.join('') + '</ol>' : '<p>' + t('sotaPageEmpty') + '</p>';
   }
 
   /* ---------- 渲染 ---------- */
@@ -612,28 +686,20 @@
   }
 
   function filteredModels() {
-    var terms = (state.query.toLowerCase().match(/image\s+generation(?=\s|$)|\S+/g) || []).map(function (term) {
+    var terms = (state.query.toLowerCase().match(taxonomy.tokens) || []).map(function (term) {
       return term.replace(/\s+/g, ' ');
     });
     var tagFilters = new Map([['sota', function (model) { return Boolean(model.sota); }]]);
     Object.entries({
       badgeOpen: function (model) { return model.traits?.openWeights === true; },
       badgeChina: function (model) { return model.traits?.china === true; },
-      badgeFree: isFreeModel,
-      badgeImageGeneration: function (model) { return model.imageGeneration === true; }
+      badgeFree: isFreeModel
     }).forEach(function ([key, matches]) {
       LANGS.forEach(function (locale) { tagFilters.set(I18N[locale][key].toLowerCase(), matches); });
     });
-    return data.models.filter(function (m) {
+    const matches = data.models.filter(function (m) {
+      if (state.favorites && !favoriteProviders.includes(m.p)) return false;
       if (state.providers.length && state.providers.indexOf(m.p) === -1) return false;
-      if (['openWeights', 'china'].some(function (key) {
-        var value = m.traits && m.traits[key];
-        if (state[key] === 'all') return false;
-        if (state[key] === 'unknown') return typeof value !== 'undefined' && value !== null;
-        return value !== (state[key] === 'yes');
-      })) return false;
-      if (state.sota === 'yes' && !m.sota) return false;
-      if (state.sota === 'no' && m.sota) return false;
       if (state.contextRanges.length && !state.contextRanges.some(function (range) {
         if (range === 'unknown') return typeof m.ctx !== 'number';
         var bounds = range.split(':').map(Number);
@@ -642,10 +708,32 @@
       if (!terms.length) return true;
       var fields = [m.n, m.id, m.p, providerName(m.p)].map(function (field) { return field.toLowerCase(); });
       return terms.every(function (term) {
+        const taskMatch = taxonomy.search(m, term, state.facets);
+        if (taskMatch !== null) return taskMatch;
         if (tagFilters.has(term)) return tagFilters.get(term)(m);
         return fields.some(function (field) { return field.includes(term); });
       });
     });
+    function attributes(m) {
+      if (state.free && !isFreeModel(m)) return false;
+      if (['openWeights', 'china'].some(function (key) {
+        var value = m.traits && m.traits[key];
+        if (state[key] === 'all') return false;
+        if (state[key] === 'unknown') return typeof value !== 'undefined' && value !== null;
+        return value !== (state[key] === 'yes');
+      })) return false;
+      if (state.sota === 'yes' && !m.sota) return false;
+      if (state.sota === 'no' && m.sota) return false;
+      return true;
+    }
+    taxonomy.render(matches.filter(attributes), state.facets);
+    const scoped = matches.filter(m => taxonomy.matches(m, state.facets));
+    quickCounts = {
+      all: matches.length, sota: scoped.filter(m => m.sota).length,
+      openWeights: scoped.filter(m => m.traits?.openWeights).length,
+      china: scoped.filter(m => m.traits?.china).length, free: scoped.filter(isFreeModel).length
+    };
+    return scoped.filter(attributes);
   }
 
   function isFreeModel(model) {
@@ -656,186 +744,437 @@
     });
   }
 
+  var pageSize = 9;
+  var page = 1;
+  var lastFilters;
+  var quickCounts;
+  var grouped = false;
+  var extraFilters = ['sota', 'openWeights', 'china'];
+  var toggles = ['free', 'favorites'];
+  var sortLabels = { in: 'thInput', out: 'thOutput', cr: 'thCacheRead', cw: 'thCacheWrite' };
+  var modelIndices = new Map();
+
+  function defaultOrder(a, b) {
+    return Number(favoriteProviders.includes(b.p)) - Number(favoriteProviders.includes(a.p)) ||
+      (grouped ? 0 : Number(!!b.sota?.display) - Number(!!a.sota?.display)) ||
+      Number(!!b.sota) - Number(!!a.sota) ||
+      (b.release?.date || '').localeCompare(a.release?.date || '');
+  }
+
+  function modelPrice(model, key) {
+    var value = formatPrice(model[key]);
+    if (!model.imagePricing) return value;
+    if (key === 'out') return t('imageImage') + ' ' + value;
+    if (key === 'cw') return value;
+    var image = key === 'in' ? model.imagePricing.input : model.imagePricing.cachedInput;
+    return t('imageText') + ' ' + value + '<br>' + t('imageImage') + ' ' + formatPrice(image);
+  }
+
+  function contextBar(ctx) {
+    if (!Number.isFinite(ctx)) return '';
+    const width = Math.min(100, Math.max(7, ctx / 10000));
+    return '<i style="--amount:' + width + '%" aria-hidden="true"></i>';
+  }
+
+  function alternateRate(d) {
+    if (!d.tasks || d.in != null || d.out != null) return '';
+    return (lang === 'zh-CN' && d.descriptionZh) || d.description || '';
+  }
+
+  function modelDetails(d, urlOverride) {
+    var description = lang === 'zh-CN' && d.descriptionZh ? d.descriptionZh : d.description;
+    if (d.priceNote) description = (description ? description + '\n' : '') + d.priceNote[lang === 'zh-CN' ? 'zh' : 'en'];
+    var url = urlOverride || d.source || ORIGIN + '/models/' + encodeURIComponent(d.p) + '/' + encodeURIComponent(d.id);
+    var source = d.sota && t('sotaDetail')(d.sota.categories.map(function (key) { return t('sotaCategories')[key]; }).join(' / '), d.sota.verifiedAt);
+    const tasks = taxonomy.orderedTasks(d, state.facets, state.query);
+    const badges = [...new Map(tasks.map(path => [path.id, path])).values()].slice(0,2).map(path =>
+      '<span class="trait-badge">'+taxonomy.taskLabel(path)+'</span>').join('');
+    const details = tasks.map(t => taxonomy.taskLabel(t)+(t.basis ? ' · '+taxonomy.label(t.basis) : '')+
+      ' · '+t.inputs.map(taxonomy.label).join('/')+' → '+t.outputs.map(taxonomy.label).join('/')+
+      ' · '+t.verifiedAt+' · '+new URL(t.source).hostname);
+    description = [description, ...details, d.features?.map(taxonomy.label).join(' · ')].filter(Boolean).join('\n');
+    var info = description ? '<button type="button" class="model-info" aria-label="' + escapeHtml(description) + '">i<span class="model-info-tooltip" aria-hidden="true">' + escapeHtml(description) + '</span></button>' : '';
+    return '<div class="model-details"><div class="model-name"><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + modelTitle(d) + '</a>' +
+      (d.sota ? '<a class="sota-badge" href="' + escapeHtml(d.sota.source) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(source) + '">SOTA</a>' : '') +
+      (d.traits?.openWeights ? '<span class="trait-badge" title="' + escapeHtml(t('openHelp')) + '">' + t('badgeOpen') + '</span>' : '') +
+      (d.traits?.china ? '<span class="trait-badge" title="' + escapeHtml(t('chinaHelp')) + '">' + t('badgeChina') + '</span>' : '') +
+      (isFreeModel(d) ? '<span class="trait-badge free-badge">' + t('badgeFree') + '</span>' : '') +
+      badges + info + '</div>' +
+      (alternateRate(d) ? '<div class="task-rate">' +
+        escapeHtml(alternateRate(d)) + '</div>' : '') +
+      '<button class="copy-id" type="button" title="' + escapeHtml(t('copyId') + ' · ' + d.id) + '"><code>' + escapeHtml(d.id) + '</code>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button></div>';
+  }
+
+  function pkControl(d) {
+    return '<label class="pk-select"><input type="checkbox" data-pk-index="' + modelIndices.get(d) + '"' + (pkModels.includes(d) ? ' checked' : '') + ' aria-label="' + escapeHtml(t('pkSelect') + ' · ' + d.p + ' / ' + d.n) + '"><span aria-hidden="true">' + icon('plus') + icon('check') + '</span></label>';
+  }
+
+  function modelRow(d) {
+    return '<tr class="model-row"><th scope="row" class="models-model-col"><div class="model-cell">' +
+      brandIcon(modelBrand(d) || d.sota?.display?.brand) +
+      modelDetails(d) + '</div></th>' +
+      (grouped ? '' : '<td class="provider-col"><div>' + favoriteButton(d.p) + '<a class="models-provider-link" title="' + escapeHtml(d.p) + '" href="?provider=' + encodeURIComponent(d.p) + '">' + escapeHtml(providerName(d.p)) + '</a></div></td>') +
+      '<td class="data-table-col-num context" data-label="' + t('thContext') + '"><span class="context-value">' + formatContext(d.ctx) + contextBar(d.ctx) + '</span></td>' +
+      Object.entries(sortLabels).map(function ([key, label]) {
+        return '<td class="data-table-col-num price-' + key + '" data-label="' + priceLabel(label) + '">' + modelPrice(d, key) + '</td>';
+      }).join('') + '<td class="pk-column">' + pkControl(d) + '</td></tr>';
+  }
+
+  function groupedRows(models, sort) {
+    var groups = new Map();
+    models.forEach(function (model) {
+      if (!groups.has(model.p)) groups.set(model.p, []);
+      groups.get(model.p).push(model);
+    });
+    return orderProviders(data.providers.map(function (provider) { return provider.name; }), true).map(function (provider) {
+      var items = groups.get(provider);
+      if (!items) return '';
+      return '<tr class="models-provider-row"><th scope="rowgroup" colspan="7"><div>' +
+        '<a class="models-provider-link" href="?provider=' + encodeURIComponent(provider) + '">' +
+        providerIdentity(provider) + '<span class="models-provider-count">' + t('modelsCount')(items.length) + '</span></a>' +
+        sotaCount(items.filter(function (m) { return m.sota; }).length) + favoriteButton(provider) + '</div></th></tr>' +
+        items.sort(sort).map(modelRow).join('');
+    }).join('');
+  }
+
+  function updateToolbar(count) {
+    var traits = extraFilters.filter(function (key) { return state[key] !== 'all'; });
+    var selected = taxonomy.active(state.facets) || traits.length || toggles.some(function (key) { return state[key]; });
+    document.querySelectorAll('[data-quick]').forEach(function (button) {
+      var key = button.dataset.quick;
+      var on = key === 'all' ? !selected : extraFilters.includes(key) ? state[key] === 'yes' : !!state[key];
+      button.setAttribute('aria-pressed', String(on));
+    });
+    var badge = document.getElementById('extra-count');
+    const advancedCount = traits.length + state.facets.inputs.length + state.facets.outputs.length + state.facets.features.length;
+    badge.hidden = !advancedCount;
+    badge.textContent = advancedCount;
+    els.reset.hidden = !(selected || state.query || state.contextRanges.length || state.providers.length || currency !== 'USD' || priceSort.direction !== 'none');
+    document.querySelectorAll('.quick-filters [data-quick]').forEach(button => {
+      const n = button.getAttribute('aria-pressed') === 'true' ? count : quickCounts[button.dataset.quick];
+      button.querySelector('small').textContent = n.toLocaleString(lang);
+    });
+    els.count.title = t('modelCountSummary')(count, data.models.length);
+    document.getElementById('flat-view').setAttribute('aria-pressed', String(!grouped));
+    document.getElementById('group-view').setAttribute('aria-pressed', String(grouped));
+    document.getElementById('provider-heading').hidden = grouped;
+    document.querySelector('.models-catalog-table').classList.toggle('grouped', grouped);
+    const total = Math.max(1, Math.ceil(count / pageSize));
+    const signature = JSON.stringify([state, priceSort, grouped, pageSize, favoriteProviders]);
+    if (signature !== lastFilters) page = 1;
+    lastFilters = signature;
+    page = Math.min(page, total);
+    $('page-size').dropdown.root.hidden = grouped || !count;
+    $('pages').hidden = grouped || total <= 1;
+    const range = (grouped ? 1 : (page - 1) * pageSize + 1) + ' – ' + (grouped ? count : Math.min(page * pageSize, count));
+    const n = count.toLocaleString(lang);
+    $('result-range').textContent = !count ? '' : lang === 'zh-CN' ? '第 ' + range + ' 条，共 ' + n + ' 条' : range + ' of ' + n;
+    const pages = [];
+    for (let i = 1; i <= total; i++) {
+      if (i === 1 || i === total || Math.abs(i - page) <= 1 || (page === 1 && i === 3) || (page === total && i === total - 2)) {
+        pages.push('<button data-page="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>');
+      } else if (pages.at(-1) !== '…') pages.push('…');
+    }
+    function arrow(step) {
+      const label = t(step === 1 ? 'next' : 'previous');
+      const next = page + step;
+      return '<button aria-label="' + label + '" data-page="' + next + '"' + (next < 1 || next > total ? ' disabled' : '') + '>' + icon('chevron') + '</button>';
+    }
+    $('pages').innerHTML = arrow(-1) + pages.join('') + arrow(1);
+  }
+
   function render() {
     updateProviderSummary();
+    state.facets ||= taxonomy.blank();
     saveFilters();
     var models = filteredModels();
-
-    // 按入口分组，再将同厂商的入口排在一起。
-    var groups = new Map();
-    for (var i = 0; i < models.length; i++) {
-      var m = models[i];
-      if (!groups.has(m.p)) groups.set(m.p, []);
-      groups.get(m.p).push(m);
-    }
-
-    var html = '';
-    orderProviders(data.providers.map(function (provider) { return provider.name; }), true).forEach(function (provider) {
-      var items = groups.get(provider);
-      if (!items) return;
-      if (priceSort.direction !== 'none') items.sort(comparePrices);
-      else items.sort(function (a, b) {
-        return Number(!!b.sota) - Number(!!a.sota) ||
-          (a.sota && b.sota ? (b.release?.date || '').localeCompare(a.release?.date || '') : 0);
-      });
-      html += '<tr class="models-provider-row"><th scope="rowgroup" colspan="6">' +
-        '<a class="models-provider-link" href="?provider=' + encodeURIComponent(provider) + '">' +
-        providerIdentity(provider) + ' ' +
-        '<span class="models-provider-count">' + t('modelsCount')(items.length) + '</span></a>' +
-        sotaCount(items.filter(function (m) { return m.sota; }).length) + favoriteButton(provider) + '</th></tr>';
-      for (var j = 0; j < items.length; j++) {
-        var d = items[j];
-        var description = lang === 'zh-CN' && d.descriptionZh ? d.descriptionZh : d.description;
-        if (d.priceNote) description = (description ? description + '\n' : '') + d.priceNote[lang === 'zh-CN' ? 'zh' : 'en'];
-        html += '<tr><th scope="row" class="models-model-col">' +
-          '<label class="pk-select"><input type="checkbox" data-pk-index="' + data.models.indexOf(d) + '"' + (pkModels.indexOf(d) !== -1 ? ' checked' : '') + ' aria-label="' + escapeHtml(t('pkSelect') + ' · ' + d.p + ' / ' + d.n) + '"><span>PK</span></label>' +
-          '<a href="' + escapeHtml(d.source || (ORIGIN + '/models/' + encodeURIComponent(d.p) + '/' + encodeURIComponent(d.id))) + '">' + escapeHtml(d.n) + '</a>' + brandIcon(modelBrand(d)) +
-          (d.sota ? ' <a class="sota-badge" href="' + escapeHtml(d.sota.source) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(t('sotaDetail')(d.sota.categories.map(function (key) { return t('sotaCategories')[key]; }).join(' / '), d.sota.verifiedAt)) + '">SOTA</a>' : '') +
-          (d.traits && d.traits.openWeights === true ? ' <span class="trait-badge" title="' + escapeHtml(t('openHelp')) + '">' + t('badgeOpen') + '</span>' : '') +
-          (d.traits && d.traits.china === true ? ' <span class="trait-badge" title="' + escapeHtml(t('chinaHelp')) + '">' + t('badgeChina') + '</span>' : '') +
-          (isFreeModel(d) ? ' <span class="trait-badge free-badge">' + t('badgeFree') + '</span>' : '') +
-          (d.imageGeneration === true ? ' <span class="trait-badge image-generation-badge">' + t('badgeImageGeneration') + '</span>' : '') +
-          (description ? '<span class="model-info" tabindex="0" role="img" aria-label="' + escapeHtml(description) + '"><span class="model-info-icon" aria-hidden="true">i</span><span class="model-info-tooltip" aria-hidden="true">' + escapeHtml(description) + '</span></span>' : '') +
-          '<code>' + escapeHtml(d.id) + '</code>' +
-          '</th>' +
-          '<td class="data-table-col-num">' + formatContext(d.ctx) + '</td>' +
-          '<td class="data-table-col-num">' + (d.imagePricing ? t('imageText') + ' ' + formatPrice(d.in) + '<br>' + t('imageImage') + ' ' + formatPrice(d.imagePricing.input) : formatPrice(d.in)) + '</td>' +
-          '<td class="data-table-col-num">' + (d.imagePricing ? t('imageImage') + ' ' : '') + formatPrice(d.out) + '</td>' +
-          '<td class="data-table-col-num">' + (d.imagePricing ? t('imageText') + ' ' + formatPrice(d.cr, 4) + '<br>' + t('imageImage') + ' ' + formatPrice(d.imagePricing.cachedInput, 4) : formatPrice(d.cr, 4)) + '</td>' +
-          '<td class="data-table-col-num">' + formatPrice(d.cw, 4) + '</td></tr>';
-      }
-    });
-
+    var sort = priceSort.direction === 'none' ? defaultOrder : comparePrices;
+    updateToolbar(models.length);
+    els.tbody.innerHTML = grouped ? groupedRows(models, sort) : models.sort(sort).slice((page - 1) * pageSize, page * pageSize).map(modelRow).join('');
     if (!models.length) {
-      html = '<tr><td colspan="6" class="table-empty">' + escapeHtml(t('empty')) + '</td></tr>';
+      var emptyFavorites = state.favorites && !favoriteProviders.length;
+      els.tbody.innerHTML = '<tr><td colspan="' + (grouped ? 7 : 8) + '" class="table-empty">' +
+        escapeHtml(t(emptyFavorites ? 'noFavorites' : 'empty')) + '<button type="button" data-clear>' + t('reset') + '</button></td></tr>';
     }
-
-    els.tbody.innerHTML = html;
-    scheduleCatalogHeader();
-    els.count.textContent = t('modelCountSummary')(models.length, data.models.length);
     renderPK();
+    if (view === 'api') renderApiDirectory();
+    if (view === 'releases') releases.render();
   }
 
-  /* 横向滚动容器会阻止 CSS sticky 跟随页面，按页面滚动同步表头位置。 */
-  var catalogTable = document.querySelector('.models-catalog-table');
-  var catalogHead = catalogTable?.tHead;
-  var headerFrame = null;
-  var pinnedProvider = null;
-  var pinnedProviderOffset = 0;
+  function filterProviders() {
+    var text = document.getElementById('provider-search').value.trim().toLowerCase();
+    els.providerFilter.querySelectorAll('.provider-option').forEach(function (row) {
+      var id = row.querySelector('input').value;
+      row.hidden = ![providerName(id), providerDetails.get(id)?.name, id].join(' ').toLowerCase().includes(text);
+    });
+    els.providerFilter.querySelector('.provider-empty').hidden = !!els.providerFilter.querySelector('.provider-option:not([hidden])');
+  }
 
-  function pinCatalogHeader() {
-    headerFrame = null;
-    var bounds = catalogTable.getBoundingClientRect();
-    var headerHeight = catalogHead.getBoundingClientRect().height;
-    var offset = Math.max(0, Math.min(-bounds.top, bounds.height - headerHeight));
-    catalogHead.style.transform = 'translateY(' + offset + 'px)';
-    var pinTop = bounds.top + offset + headerHeight;
-    var groups = els.tbody.querySelectorAll('.models-provider-row');
-    var current = null;
-    var shift = 0;
-    var nextTop = bounds.bottom;
-
-    if (offset > 0 && pinTop < bounds.bottom) {
-      for (var row of groups) {
-        var rowTop = row.getBoundingClientRect().top - (row === pinnedProvider ? pinnedProviderOffset : 0);
-        if (rowTop > pinTop) {
-          nextTop = rowTop;
-          break;
-        }
-        current = row;
-        shift = pinTop - rowTop;
+  function bindCatalogTools() {
+    var advanced = document.getElementById('advanced');
+    // 手机复用同一组输入控件，避免两套筛选状态不同步。
+    const mobile = matchMedia('(max-width: 840px)');
+    const tools = document.createElement('div');
+    tools.className = 'mobile-tools';
+    const toolbar = document.querySelector('.toolbar');
+    const switcher = document.querySelector('.catalog-tools .view-switch');
+    const saved = document.querySelector('[data-quick=favorites]');
+    const pricing = $('catalog-pricing');
+    const filters = advanced.querySelector('.filter-options');
+    function arrange() {
+      if (mobile.matches) {
+        toolbar.after(tools);
+        tools.append(els.providerFilter, saved, pricing);
+        filters.prepend(els.contextFilter);
+        filters.querySelector('.mobile-sort').append(switcher);
+      } else {
+        advanced.before(els.providerFilter, els.contextFilter);
+        advanced.after(saved, pricing);
+        document.querySelector('.catalog-tools .view-controls').append(switcher);
+        tools.remove();
       }
     }
-    if (pinnedProvider && pinnedProvider !== current) {
-      pinnedProvider.classList.remove('is-pinned');
-      pinnedProvider.style.transform = '';
+    arrange();
+    mobile.addEventListener('change', arrange);
+    var search = document.getElementById('provider-search');
+    search.addEventListener('input', filterProviders);
+    search.addEventListener('change', function (event) { event.stopPropagation(); });
+    els.providerFilter.addEventListener('toggle', function () {
+      if (!els.providerFilter.open) { search.value = ''; filterProviders(); }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.isComposing || event.defaultPrevented) return;
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey ||
+          event.target.closest('input, textarea, select, [contenteditable]')) return;
+      event.preventDefault();
+      CatalogDropdown.closeOutside(null);
+      const field = view === 'releases' ? $('release-search') : view === 'api' ? $('api-search') : els.nameFilter;
+      if (view === 'compare') { location.hash = 'search'; return; }
+      field.focus();
+      field.select();
+    });
+    document.querySelectorAll('[data-quick]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var key = button.dataset.quick;
+        if (key === 'all') {
+          state.facets = taxonomy.blank();
+          extraFilters.forEach(function (k) { state[k] = 'all'; });
+          toggles.forEach(function (k) { state[k] = false; });
+        } else if (extraFilters.includes(key)) state[key] = state[key] === 'yes' ? 'all' : 'yes';
+        else state[key] = !state[key];
+        updateFilterControls();
+        render();
+      });
+    });
+    document.querySelectorAll('.view-switch button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        grouped = button.id === 'group-view';
+        try { localStorage.setItem('pi-grouped', String(grouped)); } catch (e) { /* ignore */ }
+        render();
+      });
+    });
+    $('pages').onclick = event => {
+      const target = event.target.closest('button');
+      if (!target) return;
+      page = Number(target.dataset.page);
+      render();
+      window.scrollTo(0, 0);
+      $('pages').querySelector('[aria-current]')?.focus({ preventScroll: true });
+    };
+    $('page-size').onchange = () => {
+      pageSize = Number($('page-size').value);
+      try { localStorage.setItem('pi-page-size', String(pageSize)); } catch {}
+      render();
+      window.scrollTo(0, 0);
+    };
+    document.getElementById('mobile-sort').addEventListener('change', function (event) {
+      var [key, direction] = event.target.value.split(':');
+      priceSort = { key: key || null, direction: direction || 'none' };
+      updateSortUI();
+      render();
+    });
+    const copyTimers = new WeakMap();
+    function resetCopyFeedback(copy) {
+      clearTimeout(copyTimers.get(copy));
+      delete copy.dataset.copied;
+      delete copy.dataset.feedback;
+      delete copy.dataset.manualCopy;
     }
-    pinnedProvider = current;
-    pinnedProviderOffset = current ? Math.max(0, shift - Math.max(0, pinTop + current.getBoundingClientRect().height - nextTop)) : 0;
-    if (current) {
-      current.classList.toggle('is-pinned', pinnedProviderOffset > 0);
-      current.style.transform = pinnedProviderOffset > 0 ? 'translateY(' + pinnedProviderOffset + 'px)' : '';
-    }
-  }
-
-  function scheduleCatalogHeader() {
-    if (headerFrame == null) headerFrame = requestAnimationFrame(pinCatalogHeader);
-  }
-
-  if (catalogTable) {
-    window.addEventListener('scroll', scheduleCatalogHeader, { passive: true });
-    window.addEventListener('resize', scheduleCatalogHeader);
-    new ResizeObserver(scheduleCatalogHeader).observe(catalogTable);
+    document.addEventListener('click', async function (event) {
+      if (event.target.closest('[data-clear]')) els.reset.click();
+      const copy = event.target.closest('.copy-id');
+      if (!copy) return;
+      const code = copy.querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        resetCopyFeedback(copy);
+        if (copy.closest('#models-tbody')) copy.dataset.copied = '';
+        else copy.dataset.feedback = t('apiCopied');
+      } catch {
+        resetCopyFeedback(copy);
+        copy.dataset.manualCopy = '';
+        window.getSelection().selectAllChildren(code);
+        copy.dataset.feedback = t('manualCopy');
+      }
+      copyTimers.set(copy, setTimeout(() => resetCopyFeedback(copy), 1400));
+    });
   }
 
   /* ---------- 模型 PK ---------- */
 
-  function renderPK() {
-    document.getElementById('pk-bar').hidden = !pkMode;
-    document.body.classList.toggle('pk-mode', pkMode);
-    var toggle = document.getElementById('pk-toggle');
-    toggle.textContent = t(pkMode ? 'pkExit' : 'pkEnter');
+  function updatePKToggle() {
+    const toggle = $('pk-toggle');
+    const label = t(pkMode ? 'pkExit' : 'pkEnter');
+    toggle.innerHTML = icon(pkMode ? 'cross' : 'compare') + '<span>' + label + '</span>';
     toggle.setAttribute('aria-pressed', String(pkMode));
-    document.body.classList.toggle('has-pk', pkMode);
+  }
+
+  function renderPK() {
+    const showBar = view === 'releases' ? pkModels.length > 0 : pkMode && view === 'catalog';
+    $('pk-bar').hidden = !showBar;
+    document.body.classList.toggle('pk-mode', showBar);
+    $('compare-count').textContent = pkModels.length || '';
+    try {
+      sessionStorage.setItem('pi-comparison', JSON.stringify(pkModels.map(m => [m.p, m.id])));
+    } catch {}
+    if ($('pk-toggle').getAttribute('aria-pressed') !== String(pkMode)) updatePKToggle();
     document.getElementById('pk-share-feedback').hidden = true;
     document.getElementById('pk-count').textContent = t('pkSelected')(pkModels.length);
     document.getElementById('pk-start').disabled = pkModels.length < 2;
     document.getElementById('pk-selected').innerHTML = pkModels.map(function (model, index) {
       return '<button class="text-control pk-chip" type="button" data-pk-remove="' + index + '" aria-label="' + escapeHtml(t('pkRemove') + ' · ' + model.p + ' / ' + model.n) + '">' + escapeHtml(model.p + ' / ' + model.n) + ' ×</button>';
     }).join('');
-    if (document.getElementById('pk-dialog').open) renderPKTable();
+    if (view === 'compare') renderPKTable();
   }
 
   function renderPKTable() {
-    function priceLabel(key) {
-      return t(key).replace('$/M', currency !== 'USD' && exchange ? CURRENCY_SYMBOLS[currency] + '/M' : '$/M');
-    }
-    function price(model, key) {
-      var digits = key === 'cr' || key === 'cw' ? 4 : undefined;
-      if (model.imagePricing && (key === 'in' || key === 'cr')) {
-        return t('imageText') + ' ' + formatPrice(model[key], digits) + '<br>' +
-          t('imageImage') + ' ' + formatPrice(model.imagePricing[key === 'in' ? 'input' : 'cachedInput'], digits);
-      }
-      return (model.imagePricing && key === 'out' ? t('imageImage') + ' ' : '') + formatPrice(model[key], digits);
+    $('pk-total').textContent = pkModels.length;
+    $('pk-share').disabled = pkModels.length < 2;
+    $('diff-only').disabled = pkModels.length < 2;
+    $('compare-empty').hidden = !!pkModels.length;
+    $('estimator').hidden = !pkModels.length;
+    document.querySelector('.pk-table-wrap').hidden = !pkModels.length;
+    $('pk-table').style.setProperty('--columns', pkModels.length);
+    $('estimate-table').style.setProperty('--columns', pkModels.length);
+    // 逐行比较相同计价方式。图像和文本多单价不混画，缺失值不按零价处理。
+    function priceCell(key) {
+      var prices = pkModels.map(function (m) { return m[key]; }).filter(Number.isFinite);
+      var highest = Math.max(...prices);
+      var lowest = Math.min(...prices);
+      var comparable = !pkModels.some(function (m) { return m.imagePricing; }) && highest > lowest;
+      return function (model) {
+        var label = modelPrice(model, key);
+        if (!comparable || !Number.isFinite(model[key])) return label;
+        var width = (model[key] / highest * 100).toFixed(2);
+        return '<div class="comparison-price' + (model[key] === lowest ? ' minimum' : '') + '">' + label +
+          '<div aria-hidden="true"><i style="width:' + width + '%"></i></div></div>';
+      };
     }
     function trait(model, key) {
       var value = model.traits && model.traits[key];
       return t(value === true ? 'traitYes' : value === false ? 'traitNo' : 'contextUnknown');
     }
     var rows = [
-      [t('filterProvider'), function (m) { return escapeHtml(m.p); }],
-      ['Model ID', function (m) { return '<code>' + escapeHtml(m.id) + '</code>'; }],
+      [lang === 'zh-CN' ? '模型 ID' : 'Model ID', m => '<button class="copy-id" title="' + t('copyId') + '"><code>' + escapeHtml(m.id) + '</code>' + icon('copy') + '</button>'],
+      [taxonomy.label('tasks'), m => m.tasks?.map(t => '<a target="_blank" rel="noopener noreferrer" href="' +
+        escapeHtml(t.source) + '" title="' + taxonomy.label(t.basis || 'model') + '">' + taxonomy.taskLabel(t) + '</a>').join(' · ') || '—'],
       [t('pkRelease'), function (m) {
         return m.release ? '<a href="' + escapeHtml(m.release.source) + '" target="_blank" rel="noopener noreferrer"><time datetime="' + escapeHtml(m.release.date) + '">' + escapeHtml(m.release.date) + '</time></a>' : '—';
       }],
-      [t('thContext'), function (m) { return formatContext(m.ctx); }],
-      [priceLabel('thInput'), function (m) { return price(m, 'in'); }],
-      [priceLabel('thOutput'), function (m) { return price(m, 'out'); }],
-      [priceLabel('thCacheRead'), function (m) { return price(m, 'cr'); }],
-      [priceLabel('thCacheWrite'), function (m) { return price(m, 'cw'); }],
-      ['SOTA', function (m) { return m.sota ? escapeHtml(m.sota.categories.map(function (key) { return t('sotaCategories')[key]; }).join(' / ')) : t('sotaNo'); }],
-      [t('filterOpen'), function (m) { return trait(m, 'openWeights'); }],
-      [t('filterChina'), function (m) { return trait(m, 'china'); }]
+      [t('capabilities'), m => m.sota ? '<div class="sota-capabilities">' + capabilities(m) + '</div>' : t('sotaNo')],
+      [t('thContext'), m => formatContext(m.ctx) + (Number.isFinite(m.ctx) ? ' tokens' : '')],
+      [priceLabel('thInput'), priceCell('in')],
+      [priceLabel('thOutput'), priceCell('out')],
+      [priceLabel('thCacheRead'), priceCell('cr')],
+      [priceLabel('thCacheWrite'), priceCell('cw')],
     ];
-    if (pkModels.some(function (m) { return m.priceNote; })) {
-      rows.splice(8, 0, [t('pkPriceNote'), function (m) {
-        if (!m.priceNote) return '—';
-        return '<span class="pk-price-note">' + escapeHtml(m.priceNote[lang === 'zh-CN' ? 'zh' : 'en']) + ' <a href="' + escapeHtml(m.priceNote.source) + '" target="_blank" rel="noopener noreferrer">' + t('apiOfficial') + '</a></span>';
-      }]);
+    for (const [key, label] of [['openWeights', 'filterOpen'], ['china', 'filterChina']]) {
+      if (pkModels.some(m => typeof m.traits?.[key] === 'boolean')) rows.push([t(label), m => trait(m, key)]);
     }
-    document.getElementById('pk-table').innerHTML = '<caption class="visually-hidden">' + t('pkTitle') + '</caption><thead><tr><th scope="col">' + t('thModel') + '</th>' + pkModels.map(function (m, index) {
+    if (pkModels.some(alternateRate)) rows.push([t('pkPriceNote'), m => escapeHtml(alternateRate(m)) || '—']);
+    const notes = pkModels.filter(m => m.priceNote);
+    $('pk-notes').innerHTML = notes.length ? '<h3>' + t('pkPriceNote') + '</h3>' + notes.map(m =>
+      `<p><strong>${modelTitle(m)} · ${escapeHtml(providerName(m.p))}</strong>
+       ${escapeHtml(m.priceNote[lang === 'zh-CN' ? 'zh' : 'en'])}
+       <a href="${escapeHtml(m.priceNote.source)}" target="_blank" rel="noopener noreferrer">${t('apiOfficial')}</a></p>`
+    ).join('') : '';
+    document.getElementById('pk-table').innerHTML = '<caption class="visually-hidden">' + t('pkTitle') + '</caption><thead><tr><th scope="col">' + icon('compare') + t('pkSelected')(pkModels.length) + '</th>' + pkModels.map(function (m, index) {
       var badge = m.sota ? '<span class="pk-sota-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.8 9.2 21.5 12 14.8 14.8 12 21.5 9.2 14.8 2.5 12 9.2 9.2Z"/><path d="M12 7.5v9M7.5 12h9"/></svg>SOTA</span>' : '';
-      return '<th scope="col"' + (m.sota ? ' class="pk-sota-column"' : '') + '><div class="pk-model-heading"><span class="pk-model-name">' + escapeHtml(m.n) + '</span>' + badge + '<button class="pk-remove" type="button" data-pk-remove="' + index + '" title="' + escapeHtml(t('pkRemove') + ' · ' + m.n) + '" aria-label="' + escapeHtml(t('pkRemove') + ' · ' + m.p + ' / ' + m.n) + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div></th>';
+      return '<th scope="col"' + (m.sota ? ' class="pk-sota-column"' : '') + '><div class="pk-model-heading">' + brandIcon(modelBrand(m) || m.sota?.display?.brand) + '<span class="pk-model-name">' + modelTitle(m) + '</span><span class="pk-provider">' + escapeHtml(providerName(m.p)) + '</span>' + badge + '<button class="pk-remove" type="button" data-pk-remove="' + index + '" title="' + escapeHtml(t('pkRemove') + ' · ' + m.n) + '" aria-label="' + escapeHtml(t('pkRemove') + ' · ' + m.p + ' / ' + m.n) + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div></th>';
     }).join('') + '</tr></thead><tbody>' + rows.map(function (row) {
-      return '<tr><th scope="row">' + escapeHtml(row[0]) + '</th>' + pkModels.map(function (m) { return '<td>' + row[1](m) + '</td>'; }).join('') + '</tr>';
+      const cells = pkModels.map(row[1]);
+      if (pkModels.length > 1 && $('diff-only').checked && new Set(cells.map(cell => cell.replace(/<[^>]*>/g, ''))).size === 1) return '';
+      return '<tr><th scope="row">' + escapeHtml(row[0]) + '</th><td>' + cells.join('</td><td>') + '</td></tr>';
     }).join('') + '</tbody>';
+    estimateUsage();
+  }
+
+  function tokens(field) {
+    const raw = field.value.trim();
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw)) return null;
+    const n = Number(raw.replaceAll(',', ''));
+    return Number.isSafeInteger(n) ? n : null;
+  }
+
+  function estimateUsage() {
+    const input = tokens($('usage-in'));
+    const output = tokens($('usage-out'));
+    const totals = pkModels.map(m => {
+      if (m.imagePricing || input === null || output === null ||
+          (input && !Number.isFinite(m.in)) || (output && !Number.isFinite(m.out))) return null;
+      return ((input ? input * m.in : 0) + (output ? output * m.out : 0)) / 1e6;
+    });
+    const prices = totals.filter(Number.isFinite);
+    const low = Math.min(...prices);
+    const cells = totals.map(cost => {
+      const min = cost === low && low < Math.max(...prices);
+      return '<td class="' + (min ? 'minimum' : '') + '">' + formatPrice(cost) + '</td>';
+    });
+    $('estimate-table').innerHTML = '<tbody><tr><th scope="row">' + t('estimatedPrice') + '</th>' + cells.join('') + '</tr></tbody>';
+  }
+
+  let releases;
+  let addModelsFrom = 'pick';
+  // 各视图共用目录快照、货币、收藏及 PK 选择。
+  function route() {
+    const hash = location.hash;
+    const views = {catalog: 'catalog', compare: 'pkTitle', api: 'apiTitle', releases: 'releases'};
+    const target = hash.slice(1).split('/')[0];
+    if (target === 'compare' && view !== 'compare') addModelsFrom = view === 'releases' ? 'releases' : 'pick';
+    view = Object.hasOwn(views, target) ? target : 'catalog';
+    for (const key of Object.keys(views)) $(key + '-view').hidden = view !== key;
+    document.querySelector('.site-footer').hidden = view !== 'catalog';
+    catalogNav.sync(view);
+    document.title = view === 'catalog' ? t('title') : t(views[view]) + ' · ' + t('h1');
+    const pricing = view === 'compare' ? 'pk-options' : view === 'releases' ? 'release-pricing' : 'catalog-pricing';
+    $(pricing).append($('price-controls'));
+    $(view === 'compare' ? 'compare-rate' : view === 'releases' ? 'release-rate' : 'catalog-rate').append(document.querySelector('.exchange-info'));
+    CatalogDropdown.closeOutside(null);
+    if (hash === '#pick') pkMode = true;
+    if (view === 'releases') {
+      releases ??= createReleaseHistory({data, $, t, escapeHtml, brandIcon, providerName, favoriteButton,
+        orderProviders, modelDetails, modelPrice, priceLabel, formatContext, pkControl});
+      releases.open(hash.split('/')[1]);
+    }
+    if (view === 'api' && !providerDetails.size) {
+      $('api-status').textContent = t('apiLoading');
+      loadProviderDirectory().catch(() => $('api-status').textContent = t('apiError'));
+    }
+    render();
+    window.scrollTo(0, 0);
+    if (['#search', '#providers', '#pick'].includes(hash)) {
+      history.replaceState(null, '', location.pathname + location.search + '#catalog');
+      if (hash === '#providers') els.providerFilter.open = true;
+      else els.nameFilter.focus();
+    }
   }
 
   /* ---------- 本地筛选记录 ---------- */
 
   function saveFilters() {
     try {
-      var defaults = !state.query && !state.providers.length && !state.contextRanges.length &&
+      var defaults = !taxonomy.active(state.facets) && !toggles.some(function (key) { return state[key]; }) && !state.query && !state.providers.length && !state.contextRanges.length &&
         state.sota === 'all' && state.openWeights === 'all' && state.china === 'all' &&
         currency === 'USD' && priceSort.direction === 'none';
       if (defaults) localStorage.removeItem(FILTER_CACHE_KEY);
@@ -845,9 +1184,18 @@
 
   function restoreFilters() {
     try {
+      const size = localStorage.getItem('pi-page-size');
+      if (Array.from($('page-size').options).some(item => item.value === size)) {
+        pageSize = Number(size);
+        $('page-size').value = size;
+        $('page-size').dropdown.sync();
+      }
+      grouped = localStorage.getItem('pi-grouped') === 'true';
       var saved = JSON.parse(localStorage.getItem(FILTER_CACHE_KEY));
       if (!saved || !saved.state) return;
       var prior = saved.state;
+      state.facets = prior.facets || { image: prior.image };
+      toggles.forEach(function (key) { state[key] = prior[key] === true; });
       if (typeof prior.query === 'string') state.query = prior.query;
       var providers = Array.isArray(prior.providers) ? prior.providers : [prior.provider];
       state.providers = data.providers.map(function (provider) { return provider.name; }).filter(function (name) { return providers.indexOf(name) !== -1; });
@@ -861,7 +1209,7 @@
       }
       if (Object.prototype.hasOwnProperty.call(CURRENCY_SYMBOLS, saved.currency)) currency = saved.currency;
       var sort = saved.priceSort;
-      if (sort && ['in', 'out', 'cr', 'cw'].indexOf(sort.key) !== -1 &&
+      if (sort && ['ctx', 'in', 'out', 'cr', 'cw'].indexOf(sort.key) !== -1 &&
           ['ascending', 'descending'].indexOf(sort.direction) !== -1) priceSort = { key: sort.key, direction: sort.direction };
     } catch (err) { /* 忽略损坏或不可用的本地记录 */ }
   }
@@ -870,7 +1218,8 @@
     els.nameFilter.value = state.query;
     ['sota', 'openWeights', 'china'].forEach(function (key) { els[key + 'Filter'].value = state[key]; });
     updateProviderSummary();
-    els.contextFilter.querySelectorAll('input').forEach(function (input) { input.checked = state.contextRanges.indexOf(input.value) !== -1; });
+    els.contextFilter.dropdown.values = state.contextRanges;
+    CatalogDropdown.sync($('advanced'));
     els.currencySelect.value = currency;
     updateContextSummary();
     updateCurrencyUI();
@@ -889,29 +1238,39 @@
   /* ---------- 事件 ---------- */
 
   function bindEvents() {
-    var pkDialog = document.getElementById('pk-dialog');
+    bindCatalogTools();
+    bindApiDirectory();
+    window.addEventListener('hashchange', route);
     function exitPK() {
       pkMode = false;
       pkModels = [];
-      if (pkDialog.open) pkDialog.close();
       render();
     }
-    document.getElementById('pk-toggle').addEventListener('click', function () {
-      if (pkMobile.matches) return;
+    $('pk-toggle').onclick = () => {
       if (pkMode) exitPK();
       else { pkMode = true; renderPK(); }
-    });
-    pkMobile.addEventListener('change', function (event) {
-      if (event.matches) exitPK();
-    });
-    document.getElementById('pk-start').addEventListener('click', function () {
-      if (!pkMode || pkMobile.matches || pkModels.length < 2) return;
-      renderPKTable();
-      pkDialog.showModal();
-    });
+    };
+    $('pk-start').onclick = () => { if (pkModels.length >= 2) location.hash = 'compare'; };
+    $('pk-close').onclick = () => location.hash = addModelsFrom;
+    $('diff-only').onchange = renderPKTable;
+    for (const field of [$('usage-in'), $('usage-out')]) {
+      field.onfocus = () => {
+        const value = tokens(field);
+        if (value !== null) field.value = String(value);
+        field.select();
+      };
+      field.oninput = () => {
+        field.setAttribute('aria-invalid', String(tokens(field) === null));
+        estimateUsage();
+      };
+      field.onblur = () => { if (tokens(field) !== null) field.value = tokens(field).toLocaleString('en-US'); };
+    }
+    const table = document.querySelector('.pk-table-wrap');
+    const costs = $('estimate-scroll');
+    table.onscroll = () => costs.scrollLeft = table.scrollLeft;
+    costs.onscroll = () => table.scrollLeft = costs.scrollLeft;
     document.getElementById('pk-share').addEventListener('click', async function () {
-      var url = new URL(window.location.href);
-      url.searchParams.delete('pk');
+      var url = new URL('index.html#compare', location.href);
       pkModels.forEach(function (model) {
         url.searchParams.append('pk', JSON.stringify([model.p, model.id]));
       });
@@ -932,32 +1291,34 @@
         input.select();
       }
     });
-    document.getElementById('pk-close').addEventListener('click', function () { pkDialog.close(); });
     document.getElementById('pk-clear').addEventListener('click', function () {
+      if (view === 'releases') return exitPK();
       pkModels = [];
       render();
     });
     els.tbody.addEventListener('click', function (event) {
-      if (!pkMode || pkMobile.matches) return;
+      if (!pkMode) return;
       if (event.target.closest('a, button, input, label, [tabindex]')) return;
       var row = event.target.closest('tr');
       var input = row && row.querySelector('[data-pk-index]');
       if (input) input.click();
     });
-    els.tbody.addEventListener('change', function (event) {
+    for (const tbody of [els.tbody, $('release-rows')]) tbody.addEventListener('change', function (event) {
       var input = event.target.closest('[data-pk-index]');
-      if (!input || !pkMode || pkMobile.matches) return;
+      if (!input) return;
+      pkMode = true;
       var model = data.models[Number(input.dataset.pkIndex)];
       if (input.checked) pkModels.push(model);
       else pkModels.splice(pkModels.indexOf(model), 1);
+      if (view === 'releases' && !pkModels.length) pkMode = false;
       renderPK();
     });
-    [document.getElementById('pk-selected'), pkDialog].forEach(function (container) {
+    [document.getElementById('pk-selected'), $('compare-view')].forEach(function (container) {
       container.addEventListener('click', function (event) {
         var button = event.target.closest('[data-pk-remove]');
         if (!button) return;
         pkModels.splice(Number(button.dataset.pkRemove), 1);
-        if (pkDialog.open && pkModels.length < 2) pkDialog.close();
+        if (view === 'releases' && !pkModels.length) pkMode = false;
         render();
       });
     });
@@ -979,11 +1340,32 @@
     });
     els.rateRefresh.addEventListener('click', function () { loadExchange(true); });
 
+    // 长列表中重新筛选，确保第一条结果回到工具栏下方。
+    function revealResults() {
+      if (document.querySelector('.models-dashboard').getBoundingClientRect().top < 0) {
+        document.querySelector('.toolbar').parentElement.scrollIntoView({ block: 'start' });
+      }
+    }
+    [els.providerFilter, els.contextFilter, document.getElementById('advanced')].forEach(function (filter) {
+      filter.addEventListener('change', revealResults);
+    });
     els.nameFilter.addEventListener('input', function () {
+      revealResults();
       state.query = els.nameFilter.value;
       render();
     });
 
+    $('api-view').addEventListener('click', toggleFavorite);
+    $('release-star').addEventListener('click', toggleFavorite);
+    $('nav-links').addEventListener('click', event => {
+      const link = event.target.closest('[data-saved]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      state.providers = [link.dataset.saved];
+      syncUrl();
+      if (view !== 'catalog') location.hash = 'catalog';
+      else { render(); window.scrollTo(0, 0); }
+    });
     els.providerFilter.addEventListener('click', toggleFavorite);
     els.tbody.addEventListener('click', toggleFavorite);
     function toggleFavorite(event) {
@@ -997,15 +1379,14 @@
       try { localStorage.setItem(FAVORITES_CACHE_KEY, JSON.stringify(favoriteProviders)); } catch (err) { /* ignore */ }
       buildProviderSelect();
       render();
-      var replacement = Array.from(event.currentTarget.querySelectorAll('[data-favorite-provider]')).find(function (item) {
-        return item.dataset.favoriteProvider === provider;
-      });
-      if (replacement) replacement.focus();
+      const container = button.closest('.api-title') ? $('api-results') : event.currentTarget;
+      var replacement = container.querySelector('[data-favorite-provider="' + CSS.escape(provider) + '"]');
+      if (replacement) replacement.focus({ preventScroll: event.currentTarget !== els.providerFilter });
     }
 
     els.providerFilter.addEventListener('change', function (event) {
-      state.providers = event.target.value === 'all' ? [] :
-        Array.from(els.providerFilter.querySelectorAll('input:checked'), function (input) { return input.value; }).filter(function (value) { return value !== 'all'; });
+      if (event.target.type !== 'checkbox') return;
+      state.providers = els.providerFilter.dropdown.values;
       syncUrl();
       render();
     });
@@ -1014,24 +1395,15 @@
       state = { query: '', providers: [], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
       priceSort = { key: null, direction: 'none' };
       currency = 'USD';
-      els.currencySelect.value = currency;
-      updateCurrencyUI();
-      updateSortUI();
-      els.nameFilter.value = '';
-      els.providerFilter.open = false;
-      els.sotaFilter.value = 'all';
-      els.openWeightsFilter.value = 'all';
-      els.chinaFilter.value = 'all';
-      els.contextFilter.querySelectorAll('input').forEach(function (input) { input.checked = false; });
-      els.contextFilter.open = false;
-      updateContextSummary();
+      CatalogDropdown.closeOutside(null);
+      updateFilterControls();
       syncUrl();
       render();
       els.nameFilter.focus();
     });
 
     els.contextFilter.addEventListener('change', function () {
-      state.contextRanges = Array.from(els.contextFilter.querySelectorAll('input:checked'), function (input) { return input.value; });
+      state.contextRanges = els.contextFilter.dropdown.values;
       updateContextSummary();
       render();
     });
@@ -1048,39 +1420,44 @@
       render();
     });
 
-    document.addEventListener('click', function (event) {
-      if (!els.contextFilter.contains(event.target)) els.contextFilter.open = false;
-      if (!els.providerFilter.contains(event.target)) els.providerFilter.open = false;
-    });
-
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && pkMode && (!document.querySelector('dialog[open]') || pkDialog.open)) {
+      if (event.defaultPrevented) return;
+      if (event.key === 'Escape' && event.target === els.nameFilter && state.query) return;
+      if (event.key === 'Escape' && view === 'releases' && pkModels.length &&
+          !(event.target.type === 'search' && event.target.value)) {
+        event.preventDefault();
+        exitPK();
+        return;
+      }
+      if (event.key === 'Escape' && view !== 'catalog') {
+        if (event.target.type === 'search' && event.target.value) return;
+        location.hash = 'catalog';
+        return;
+      }
+      if (event.key === 'Escape' && pkMode) {
         event.preventDefault();
         exitPK();
         document.getElementById('pk-toggle').focus();
         return;
       }
       if (event.code === 'KeyP' && event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
-        if (event.repeat || event.isComposing || pkMobile.matches) return;
-        if (event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
-        if (document.querySelector('dialog[open]') && !pkDialog.open) return;
+        if (event.repeat || event.isComposing) return;
+        if (event.target.closest('input:not([type=checkbox]), textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+        if (view !== 'catalog') { location.hash = 'pick'; return; }
         event.preventDefault();
         document.getElementById('pk-toggle').click();
         if (!pkMode) document.getElementById('pk-toggle').focus();
-      }
-      if (event.key === 'Escape' && els.providerFilter.open) {
-        els.providerFilter.open = false;
-        els.providerFilter.querySelector('summary').focus();
       }
     });
 
     // 点击 provider 分组行链接 → 本地筛选
     els.tbody.addEventListener('click', function (e) {
       var link = e.target.closest('.models-provider-link');
-      if (!link) return;
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       var provider = new URL(link.href, window.location.href).searchParams.get('provider');
-      state.providers = [provider];
+      state.providers = state.providers.length === 1 && state.providers[0] === provider ? [] : [provider];
+      document.querySelector('.models-dashboard').scrollIntoView({ block: 'start' });
       syncUrl();
       render();
     });
@@ -1103,132 +1480,166 @@
     });
   }
 
-  function bindApiDirectory() {
-    var dialog = document.getElementById('api-dialog');
-    var providerSelect = document.getElementById('api-provider');
-    var search = document.getElementById('api-search');
-    var protocol = document.getElementById('api-protocol');
-    var status = document.getElementById('api-status');
-    var results = document.getElementById('api-results');
-    var sourceLabels = { official: 'apiOfficial', pi: 'apiPi', community: 'apiCommunity' };
-    var protocolLabels = Object.fromEntries(Array.from(protocol.options, function (option) {
-      return [option.value, option.textContent];
-    }));
-    var providers;
-    var selectedProviders = [];
-    var loading = false;
+  let renderApiDirectory;
+  function apiProviders() {
+    const pinned = ['openai', 'anthropic', 'google', 'deepseek', 'openrouter'];
+    return orderProviders([...new Set([...pinned, ...providerDetails.keys()])], true)
+      .map(id => providerDetails.get(id)).filter(Boolean);
+  }
 
-    function isSubsequence(query, value) {
-      var matched = 0;
-      for (var i = 0; i < value.length; i++) {
-        if (value[i] === query[matched] && ++matched === query.length) return true;
+  function bindApiDirectory() {
+    const picker = $('api-provider');
+    const search = $('api-search');
+    const protocol = $('api-protocol');
+    const status = $('api-status');
+    const results = $('api-results');
+    const sourceLabels = { official: 'apiOfficial', pi: 'apiPi', community: 'apiCommunity' };
+    const names = {
+      'openai-responses': 'Responses', 'openai-completions': 'Chat Completions',
+      'anthropic-messages': 'Messages', 'google-generative-ai': 'Google Generative AI'
+    };
+    let selected = [];
+    let current = 'openai';
+    let language = 'Python';
+    let endpointIndex = 0;
+    let sample = '';
+
+    function matches(query, text) {
+      let i = 0;
+      for (const c of text.toLowerCase()) {
+        if (c === query[i] && ++i === query.length) return true;
       }
       return false;
     }
 
-    function renderApiDirectory() {
-      if (!providers) return;
-      var terms = search.value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
-      var sections = [];
-      providers.forEach(function (provider) {
-        if (selectedProviders.length && !selectedProviders.includes(provider.id)) return;
-        var aliases = [provider.name, provider.nameZh || '', provider.id];
-        if (!terms.every(function (term) {
-          return aliases.some(function (alias) { return isSubsequence(term, alias.toLowerCase()); });
-        })) return;
-        var endpoints = provider.endpoints.filter(function (endpoint) {
-          return !protocol.value || protocol.value === endpoint.protocol;
-        });
-        if (!endpoints.length) return;
-        var billing = provider.billing;
-        var accessNote = provider.accessNote;
-        sections.push('<section class="api-provider"><h3>' + providerIdentity(provider.id) + '</h3>' +
-          (accessNote ? '<p class="api-note">' + escapeHtml(lang === 'zh-CN' ? accessNote.zh : accessNote.en) + '</p>' : '') +
-          (billing ? '<p class="api-note">' + escapeHtml(lang === 'zh-CN' ? billing.zh : billing.en) + ' <a href="' + escapeHtml(billing.source) + '" target="_blank" rel="noopener noreferrer">' + t('apiBilling') + '</a></p>' : '') +
-          endpoints.map(function (endpoint) {
-            return '<div class="api-endpoint"><span>' + escapeHtml(protocolLabels[endpoint.protocol]) + '</span>' +
-              '<div class="api-address"><code>' + escapeHtml(endpoint.baseUrl) + '</code>' +
-              '<button class="api-copy" type="button" data-base-url="' + escapeHtml(endpoint.baseUrl) + '" title="' + t('apiCopy') + '" aria-label="' + t('apiCopy') + '">' +
-              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v12H8zM16 4H4v12"/></svg></button></div>' +
-              '<a href="' + escapeHtml(endpoint.source) + '" target="_blank" rel="noopener noreferrer">' + t(sourceLabels[endpoint.sourceType]) + '</a></div>';
-          }).join('') + '</section>');
-      });
-      results.innerHTML = sections.join('');
-      status.textContent = sections.length ? '' : t('apiEmpty');
+    function endpoints(provider) {
+      return provider.endpoints.filter(e => !protocol.value || e.protocol === protocol.value)
+        .sort((a, b) => Number(b.protocol === 'openai-responses') - Number(a.protocol === 'openai-responses'));
     }
 
-    document.getElementById('api-open').addEventListener('click', async function () {
-      dialog.showModal();
-      if (loading) return;
-      loading = true;
-      status.textContent = t('apiLoading');
-      try {
-        var directory = await loadProviderDirectory();
-        var ids = new Set(data ? data.providers.map(function (provider) { return provider.name; }) : []);
-        directory.forEach(function (provider) { ids.add(provider.id); });
-        providers = orderProviders(Array.from(ids)).filter(function (id) {
-          return providerDetails.has(id);
-        }).map(function (id) { return providerDetails.get(id); });
-        providerSelect.querySelector('.provider-options').innerHTML =
-          '<label><input type="checkbox" value="all"><span>' + escapeHtml(t('allProviders')) + '</span></label>' +
-          providers.map(function (provider) {
-            var id = escapeHtml(provider.id);
-            return '<label title="' + id + '"><input type="checkbox" value="' + id + '">' +
-              brandIcon(PROVIDER_BRANDS[provider.id]) + '<span>' + escapeHtml(providerName(provider.id)) + '</span></label>';
-          }).join('');
-        updateProviderSummary(providerSelect, 'api-provider-summary', selectedProviders);
+    function renderExample(apis, models) {
+      if (!apis[endpointIndex]) endpointIndex = 0;
+      const endpoint = apis[endpointIndex];
+      // 聚合网关的模型与协议未一一对应，保留占位符，避免推断可用型号。
+      const firstParty = ['openai', 'anthropic', 'google'].includes(current);
+      const flagship = firstParty && models.find(m => m.sota?.display && m.sota.categories.includes('general'));
+      sample = apiExample(endpoint, flagship?.id || '{model_id}', language);
+      const lines = sample.split('\n').map(line => {
+        const content = line.split(/("[^"]*"|'[^']*'|\b(?:import|from|const|await|print|OpenAI|fetch|create)\b)/g)
+          .map((part, index) => index % 2 ? `<span class="${/^["']/.test(part) ? 'literal' : 'keyword'}">${escapeHtml(part)}</span>` : escapeHtml(part)).join('');
+        return `<div>${content || ' '}</div>`;
+      });
+      return `<div class="sample-title"><h3>${t('example')}</h3>
+        <select id="sample-endpoint" aria-label="${t('apiProtocol')}">${apis.map((e, i) =>
+          `<option value="${i}" ${endpointIndex === i ? 'selected' : ''}>${names[e.protocol]}${apis.filter(a => a.protocol === e.protocol).length > 1 ? ' · ' + (i + 1) : ''}</option>`).join('')}</select></div>
+        <div class="sample"><div class="sample-tools">
+          ${['Python','JavaScript','cURL'].map(l => `<button data-language="${l}" aria-pressed="${l === language}">${l}</button>`).join('')}
+          <button id="copy-code">${icon('copy')}<span>${t('copyCode')}</span></button></div>
+          <div class="sample-code" tabindex="0">${lines.join('')}</div>
+        </div><p class="api-note">${icon('about')} ${t('exampleKey')}</p>`;
+    }
+
+    renderApiDirectory = function () {
+      if (!providerDetails.size) return;
+      const providers = apiProviders();
+      const all = providers.flatMap(p => p.endpoints);
+      const types = new Set(all.map(e => e.protocol)).size;
+      $('api-counts').textContent = lang === 'zh-CN'
+        ? `${providers.length} 个供应商，${all.length} 个接入地址，支持 ${types} 种协议。`
+        : `${providers.length} providers · ${all.length} endpoints · ${types} protocols`;
+      updateProviderSummary(picker, 'api-provider-summary', selected);
+      const terms = search.value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+      const filtered = providers.filter(p => (!selected.length || selected.includes(p.id)) && endpoints(p).length &&
+        terms.every(term => [p.id, p.name, p.nameZh || ''].some(alias => matches(term, alias))));
+      if (filtered.length && !filtered.some(p => p.id === current)) {
+        current = filtered[0].id;
+        endpointIndex = 0;
+      }
+      $('api-list').innerHTML = filtered.map(p => `<div class="api-row">
+        <button data-api-id="${escapeHtml(p.id)}" title="${escapeHtml(p.id)}" aria-pressed="${p.id === current}">
+          ${brandIcon(PROVIDER_BRANDS[p.id])}<span>${escapeHtml(providerName(p.id))}</span>
+        </button>${favoriteButton(p.id)}</div>`).join('');
+      const list = $('api-list');
+      const active = list.querySelector('[data-api-id][aria-pressed=true]');
+      if (active) {
+        const row = active.getBoundingClientRect();
+        const box = list.getBoundingClientRect();
+        if (row.top < box.top || row.bottom > box.bottom) list.scrollTop += row.top - box.top;
+        if (row.left < box.left || row.right > box.right) list.scrollLeft += row.left - box.left;
+      }
+      status.textContent = filtered.length ? '' : t('apiEmpty');
+      if (!filtered.length) { results.replaceChildren(); return; }
+      const p = providerDetails.get(current);
+      const apis = endpoints(p);
+      const models = data.models.filter(m => m.p === current).sort(defaultOrder);
+      const note = info => escapeHtml(info[lang === 'zh-CN' ? 'zh' : 'en']);
+      const browse = lang === 'zh-CN' ? '浏览 ' + models.length + ' 个模型' : 'View ' + models.length + ' models';
+      results.innerHTML = `<header class="api-title">${brandIcon(PROVIDER_BRANDS[current])}<h2>${escapeHtml(providerName(current))}</h2>${favoriteButton(current)}
+        <button id="browse-models">${browse}</button></header>
+        ${p.accessNote ? `<p class="api-note">${note(p.accessNote)}</p>` : ''}
+        ${p.billing ? `<p class="api-note">${note(p.billing)} <a href="${escapeHtml(p.billing.source)}" target="_blank" rel="noopener noreferrer">${t('apiBilling')}</a></p>` : ''}
+        ${apis.map(e => `<div class="api-endpoint"><strong>${names[e.protocol]}</strong>
+          <div class="api-address"><code>${escapeHtml(e.baseUrl)}</code>
+          <button class="api-copy" title="${t('apiCopy')}" aria-label="${t('apiCopy')}">${icon('copy')}</button></div>
+          <a href="${escapeHtml(e.source)}" target="_blank" rel="noopener noreferrer">${t(sourceLabels[e.sourceType])}</a></div>`).join('')}
+        ${renderExample(apis, models)}`;
+      CatalogDropdown.mount(results);
+      $('sample-endpoint').onchange = e => {
+        endpointIndex = Number(e.target.value);
         renderApiDirectory();
-      } catch (error) {
-        providers = null;
-        status.textContent = t('apiError');
-      } finally {
-        loading = false;
-      }
-    });
-    search.addEventListener('input', renderApiDirectory);
-    providerSelect.addEventListener('change', function (event) {
-      selectedProviders = event.target.value === 'all' ? [] :
-        Array.from(providerSelect.querySelectorAll('input:checked'), function (input) { return input.value; }).filter(function (value) { return value !== 'all'; });
-      updateProviderSummary(providerSelect, 'api-provider-summary', selectedProviders);
+        $('sample-endpoint').dropdown.trigger.focus({ preventScroll: true });
+      };
+      $('browse-models').onclick = () => {
+        state = { query: '', providers: [current], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
+        syncUrl();
+        updateFilterControls();
+        location.hash = 'catalog';
+      };
+    };
+    search.oninput = renderApiDirectory;
+    protocol.onchange = () => { endpointIndex = 0; renderApiDirectory(); };
+    picker.onchange = () => {
+      selected = picker.dropdown.values;
       renderApiDirectory();
-    });
-    dialog.addEventListener('click', function (event) {
-      if (!providerSelect.contains(event.target)) providerSelect.open = false;
-    });
-    dialog.addEventListener('cancel', function (event) {
-      if (!providerSelect.open) return;
-      event.preventDefault();
-      providerSelect.open = false;
-      providerSelect.querySelector('summary').focus();
-    });
-    dialog.addEventListener('close', function () { providerSelect.open = false; });
-    protocol.addEventListener('change', renderApiDirectory);
-    results.addEventListener('click', async function (event) {
-      var button = event.target.closest('[data-base-url]');
+    };
+    $('api-list').onclick = event => {
+      const button = event.target.closest('[data-api-id]');
       if (!button) return;
-      var feedback;
-      try {
-        await navigator.clipboard.writeText(button.dataset.baseUrl);
-        button.querySelector('path').setAttribute('d', 'm5 12 4 4L19 6');
-        feedback = t('apiCopied');
-      } catch (error) {
-        button.querySelector('path').setAttribute('d', 'M12 5v9m0 4h.01');
-        feedback = t('apiCopyError');
+      current = button.dataset.apiId;
+      endpointIndex = 0;
+      renderApiDirectory();
+      $('api-list').querySelector('[aria-pressed=true][data-api-id]').focus({preventScroll: true});
+    };
+    results.onclick = async event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.language) {
+        language = button.dataset.language;
+        renderApiDirectory();
+        results.querySelector('[data-language][aria-pressed=true]').focus({preventScroll:true});
+      } else if (button.matches('.api-copy, #copy-code')) {
+        const code = button.id === 'copy-code';
+        const text = code ? sample : button.previousElementSibling.textContent;
+        const original = button.innerHTML;
+        try {
+          await navigator.clipboard.writeText(text);
+          button.innerHTML = '<span class="check-icon" aria-hidden="true"></span>' + (code ? t('apiCopied') : '');
+        } catch {
+          window.getSelection().selectAllChildren(code ? results.querySelector('.sample-code') : button.previousElementSibling);
+          button.title = t('manualCopy');
+        }
+        setTimeout(() => { button.innerHTML = original; }, 1400);
       }
-      button.title = feedback;
-      button.setAttribute('aria-label', feedback);
-    });
+    };
   }
 
   function updateProviderSummary(filter = els.providerFilter, summaryId = 'provider-summary', selected = state.providers) {
     var summary = document.getElementById(summaryId);
-    summary.innerHTML = !selected.length ? escapeHtml(t('allProviders')) :
+    summary.innerHTML = !selected.length ? escapeHtml(t('provider')) :
       (selected.length === 1 ? brandIcon(PROVIDER_BRANDS[selected[0]]) : '') +
       '<span>' + escapeHtml(selected.map(providerName).join(', ')) + '</span>';
     summary.title = selected.map(providerName).join(', ');
-    filter.querySelectorAll('input').forEach(function (input) {
-      input.checked = input.value === 'all' ? !selected.length : selected.includes(input.value);
-    });
+    filter.dropdown.values = selected;
   }
 
   function favoriteButton(id) {
@@ -1242,18 +1653,26 @@
     return count ? '<small class="provider-sota">SOTA ' + count + '</small>' : '';
   }
 
+  function providerOptions(ids, counts) {
+    const all = `<label><input type="checkbox" value="all"><span>${escapeHtml(t('allProviders'))}</span></label>`;
+    return all + ids.map(id => {
+      const value = escapeHtml(id);
+      const label = `<label title="${value}"><input type="checkbox" value="${value}">${brandIcon(PROVIDER_BRANDS[id])}<span>${escapeHtml(providerName(id))}</span>${sotaCount(counts?.get(id))}</label>`;
+      return counts ? `<div class="provider-option">${label}${favoriteButton(id)}</div>` : label;
+    }).join('');
+  }
+
+  // 仅在目录、语言或收藏变化时重建选项，连续勾选时保留焦点和滚动位置。
   function buildProviderSelect() {
+    catalogNav.renderSaved(data, favoriteProviders, providerName, id => PROVIDER_BRANDS[id] || 'model');
     var counts = new Map();
     data.models.forEach(function (model) {
       if (model.sota) counts.set(model.p, (counts.get(model.p) || 0) + 1);
     });
-    var options = '<label><input type="checkbox" name="provider" value="all" checked><span data-i18n="allProviders">' + escapeHtml(t('allProviders')) + '</span></label>';
-    orderProviders(data.providers.map(function (provider) { return provider.name; }), true).forEach(function (id) {
-      options += '<div class="provider-option"><label title="' + escapeHtml(id) + '"><input type="checkbox" name="provider" value="' + escapeHtml(id) + '">' +
-        brandIcon(PROVIDER_BRANDS[id]) + '<span>' + escapeHtml(providerName(id)) + '</span>' + sotaCount(counts.get(id)) + '</label>' +
-        favoriteButton(id) + '</div>';
-    });
-    els.providerFilter.querySelector('.provider-options').innerHTML = options;
+    const ids = orderProviders(data.providers.map(provider => provider.name), true);
+    els.providerFilter.querySelector('.provider-options').innerHTML = providerOptions(ids, counts);
+    $('api-provider').querySelector('.provider-options').innerHTML = providerOptions(apiProviders().map(p => p.id));
+    filterProviders();
   }
 
   function restoreFavoriteProviders() {
@@ -1265,15 +1684,16 @@
 
   function readUrlState() {
     var params = new URL(window.location.href).searchParams;
-    params.getAll('pk').forEach(function (value) {
-      try {
-        var key = JSON.parse(value);
-        if (!Array.isArray(key) || key.length !== 2) return;
-        var model = data.models.find(function (item) { return item.p === key[0] && item.id === key[1]; });
-        if (model && pkModels.indexOf(model) === -1) pkModels.push(model);
-      } catch (err) { /* 忽略无效的分享参数 */ }
-    });
-    if (pkModels.length >= 2 && !pkMobile.matches) pkMode = true;
+    pkModels = catalogNav.comparisonModels(data, params.getAll('pk'));
+    pkMode = !!pkModels.length;
+    const url = new URL(location.href);
+    if (params.has('pk') && pkModels.length >= 2) url.hash = 'compare';
+    url.searchParams.delete('pk');
+    if (params.has('model') && data.models.some(m => m.id === params.get('model'))) {
+      state = { query: params.get('model'), providers: [], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
+      url.searchParams.delete('model');
+    }
+    history.replaceState(null, '', url);
     if (params.has('provider')) {
       var providers = params.getAll('provider');
       state.providers = data.providers.map(function (provider) { return provider.name; }).filter(function (name) { return providers.indexOf(name) !== -1; });
@@ -1284,7 +1704,10 @@
 
   bindPreferences();
   applyI18n();
-  if (isChangelog) return;
+  if (isChangelog) {
+    fetch('data.json').then(r => r.json()).then(catalogNav.secondary).catch(() => {});
+    return;
+  }
 
   fetch('data.json', { cache: 'no-cache' })
     .then(function (res) {
@@ -1294,21 +1717,25 @@
     .then(function (json) {
       data = json;
       if (sotaList) {
+        catalogNav.secondary(data);
         renderSotaPage();
         return;
       }
+      data.models.forEach(function (model, index) { modelIndices.set(model, index); });
       restoreFavoriteProviders();
       buildProviderSelect();
       restoreFilters();
       readUrlState();
+      state.facets = taxonomy.init(data.models, state.facets || {}, (key, ids) => {
+        const values = state.facets[key];
+        state.facets[key] = ids.every(id => values.includes(id))
+          ? values.filter(v => !ids.includes(v)) : [...new Set([...values, ...ids])];
+        render();
+      });
       updateFilterControls();
       syncUrl();
       bindEvents();
-      render();
-      if (pkMode && pkModels.length >= 2) {
-        renderPKTable();
-        document.getElementById('pk-dialog').showModal();
-      }
+      route();
       if (currency !== 'USD') loadExchange(false);
     })
     .catch(function (err) {
@@ -1316,10 +1743,9 @@
         sotaList.textContent = t('loadError') + err.message;
         return;
       }
-      els.tbody.innerHTML = '<tr><td colspan="6" class="table-empty">' +
+      els.tbody.innerHTML = '<tr><td colspan="7" class="table-empty">' +
         escapeHtml(t('loadError') + err.message) + '</td></tr>';
       els.count.textContent = '—';
     });
-  if (!sotaList) bindApiDirectory();
-  loadProviderDirectory().catch(function () { /* API directory can retry when opened. */ });
+  if (!sotaList) loadProviderDirectory().catch(function () { /* Retry on opening the API directory. */ });
 })();

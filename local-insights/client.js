@@ -1,12 +1,11 @@
 (function () {
   'use strict';
-  if (!window.insightsTestEnabled()) { location.replace('/'); return; }
+  if (!window.insightsTestEnabled()) return;
   const $ = id => document.getElementById(id);
-  let data, lang = 'zh-CN';
-  try { if (localStorage.getItem('pi-lang') === 'en') lang = 'en'; } catch (_) {}
+  let data, lang = document.documentElement.lang === 'en' ? 'en' : 'zh-CN';
   const copy = {
-    'zh-CN': { brand:'模型目录',profile:'当前目录构成',local:'测试模式',title:'数据洞察',intro:'目录收录变化与 SOTA 模型发布间隔。',loading:'正在读取目录快照…',models:'当前模型',providers:'供应商入口',samples:'历史观测日',last:'最新快照',growth:'目录数量趋势',from:'开始日期',to:'结束日期',reset:'全部',countNote:'供应商按 provider ID 统计，地区与套餐分别计数；模型按 (provider, id) 计数。曲线连接真实观测点，未记录日期不补零。',modelTrend:'模型数量',providerTrend:'供应商入口数量',rawData:'查看观测数据',date:'日期',snapshot:'快照',cadence:'SOTA 发版节奏',developer:'研发方',cadenceNote:'使用曾被标为 SOTA 的型号的发布日期，不是核对日期。同厂商各能力方向合并统计，同日发布合并一次，跨平台入口去重；月份或未知日期不参与天数计算。记录不完整，不代表厂商全部发版历史。',events:'有记录的发布',latestGap:'最近两次间隔',medianGap:'间隔中位数',releaseModels:'发布型号与依据',gap:'距上次发布',privacyNote:'统计来自目录历史快照。',reload:'重新读取历史',days:'天',insufficient:'暂无足够记录：至少需要两次有精确日期的发布，才能计算间隔。',noData:'所选范围内没有观测记录。',invalidRange:'开始日期不能晚于结束日期。',secondary:'次级来源',first:'首次记录',current:'当前工作区',error:'快照读取失败，请重试。',coverage:c=>`读取 ${c.commits} 个历史提交。历史旗舰入口中，${c.partialDate} 条只有月份、${c.missingDate} 条没有精确日期、${c.unknownDeveloper} 条研发方未确认，均不参与精确间隔计算。`,theme:'切换明暗主题',change:'区间变化'},
-    en: {brand:'Model Catalog',profile:'Catalog composition',local:'Test mode',title:'Data insights',intro:'Catalog history and SOTA release intervals.',loading:'Loading catalog snapshots…',models:'Current models',providers:'Provider entries',samples:'Observation days',last:'Latest snapshot',growth:'Catalog trends',from:'From',to:'To',reset:'All',countNote:'Providers are counted by provider ID, including regional and plan variants. Models use unique (provider, id) pairs. Lines connect observed snapshots; missing dates are not filled with zero.',modelTrend:'Model count',providerTrend:'Provider entry count',rawData:'View observations',date:'Date',snapshot:'Snapshot',cadence:'SOTA release cadence',developer:'Developer',cadenceNote:'Release dates of models ever labeled SOTA, not verification dates. All capability tracks are combined. Same-day releases are one event per developer; platform duplicates are merged. Month-only or unknown dates are excluded from day calculations. This is not a complete release history.',events:'Recorded releases',latestGap:'Latest interval',medianGap:'Median interval',releaseModels:'Models and sources',gap:'Since previous release',privacyNote:'Statistics are based on catalog snapshots.',reload:'Read history again',days:'days',insufficient:'Not enough records: at least two releases with exact dates are needed to calculate an interval.',noData:'No observations within this range.',invalidRange:'The start date must not be later than the end date.',secondary:'Secondary source',first:'First recorded',current:'Working tree',error:'Unable to load the snapshot. Try again.',coverage:c=>`Read ${c.commits} historical commits. Historical flagship entries excluded from exact intervals: ${c.partialDate} month-only dates, ${c.missingDate} missing exact dates, ${c.unknownDeveloper} unconfirmed developers.`,theme:'Toggle theme',change:'Range change'}
+    'zh-CN': { brand:'模型图鉴',profile:'当前目录构成',hide:'隐藏入口',top:'回到顶部',health:'数据健康度',tasks:'任务与覆盖率',scope:'供应商',title:'数据洞察',intro:'目录收录变化与 SOTA 模型发布间隔。',loading:'正在读取目录快照…',models:'当前模型',providers:'供应商入口',samples:'历史观测日',last:'最新快照',growth:'目录数量趋势',from:'开始日期',to:'结束日期',reset:'全部',countNote:'供应商按 provider ID 统计，地区与套餐分别计数；模型按 (provider, id) 计数。曲线连接真实观测点，未记录日期不补零。',modelTrend:'模型数量',providerTrend:'供应商入口数量',rawData:'查看观测数据',date:'日期',snapshot:'快照',cadence:'SOTA 发版节奏',developer:'研发方',cadenceNote:'使用曾被标为 SOTA 的型号的发布日期，不是核对日期。同厂商各能力方向合并统计，同日发布合并一次，跨平台入口去重；月份或未知日期不参与天数计算。记录不完整，不代表厂商全部发版历史。',events:'有记录的发布',latestGap:'最近两次间隔',medianGap:'间隔中位数',releaseModels:'发布型号与依据',gap:'距上次发布',privacyNote:'统计来自目录历史快照。',reload:'重新读取历史',days:'天',insufficient:'暂无足够记录：至少需要两次有精确日期的发布，才能计算间隔。',noData:'所选范围内没有观测记录。',invalidRange:'开始日期不能晚于结束日期。',secondary:'次级来源',first:'首次记录',current:'当前工作区',error:'快照读取失败，请重试。',coverage:c=>`读取 ${c.commits} 个历史提交。历史旗舰入口中，${c.partialDate} 条只有月份、${c.missingDate} 条没有精确日期、${c.unknownDeveloper} 条研发方未确认，均不参与精确间隔计算。`,theme:'切换明暗主题',change:'区间变化'},
+    en: {brand:'Model Catalog',profile:'Catalog composition',hide:'Hide insights',top:'Back to top',health:'Data health',tasks:'Tasks & coverage',scope:'Provider',title:'Data insights',intro:'Catalog history and SOTA release intervals.',loading:'Loading catalog snapshots…',models:'Current models',providers:'Provider entries',samples:'Observation days',last:'Latest snapshot',growth:'Catalog trends',from:'From',to:'To',reset:'All',countNote:'Providers are counted by provider ID, including regional and plan variants. Models use unique (provider, id) pairs. Lines connect observed snapshots; missing dates are not filled with zero.',modelTrend:'Model count',providerTrend:'Provider entry count',rawData:'View observations',date:'Date',snapshot:'Snapshot',cadence:'SOTA release cadence',developer:'Developer',cadenceNote:'Release dates of models ever labeled SOTA, not verification dates. All capability tracks are combined. Same-day releases are one event per developer; platform duplicates are merged. Month-only or unknown dates are excluded from day calculations. This is not a complete release history.',events:'Recorded releases',latestGap:'Latest interval',medianGap:'Median interval',releaseModels:'Models and sources',gap:'Since previous release',privacyNote:'Statistics are based on catalog snapshots.',reload:'Read history again',days:'days',insufficient:'Not enough records: at least two releases with exact dates are needed to calculate an interval.',noData:'No observations within this range.',invalidRange:'The start date must not be later than the end date.',secondary:'Secondary source',first:'First recorded',current:'Working tree',error:'Unable to load the snapshot. Try again.',coverage:c=>`Read ${c.commits} historical commits. Historical flagship entries excluded from exact intervals: ${c.partialDate} month-only dates, ${c.missingDate} missing exact dates, ${c.unknownDeveloper} unconfirmed developers.`,theme:'Toggle theme',change:'Range change'}
   };
   const t = key => copy[lang][key];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,10 +15,12 @@
     document.documentElement.lang = lang;
     document.title = `${t('title')} · ${t('brand')}`;
     document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = t(el.dataset.copy); });
-    $('insight-lang').textContent = lang === 'en' ? '中文' : 'EN';
-    $('insight-lang').setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
-    $('insight-theme').setAttribute('aria-label', t('theme'));
+    catalogNav.sync();
+    $('lang-toggle').querySelector('span').textContent = lang === 'en' ? 'EN' : '中文';
+    $('lang-toggle').setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
+    $('theme-toggle').setAttribute('aria-label', t('theme'));
     if (data) render();
+    CatalogDropdown.sync();
   }
   function chart(rows, key, title) {
     if (!rows.length) return `<p class="insight-note">${esc(t('noData'))}</p>`;
@@ -72,6 +73,107 @@
       return `<div class="release-ref">${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(displayName)}</a>`:esc(displayName)}${release.secondary?`<small>${esc(t('secondary'))}</small>`:''}<details><summary>${lang==='en'?'Model names and IDs':'型号名称与 ID'}</summary><ul>${release.names.map(name => '<li>' + esc(name) + '</li>').join('')}</ul><small>ID<br>${release.ids.map(esc).join('<br>')}</small></details></div>`;
     }).join('')}</td><td>${event.gapDays===null?esc(t('first')):esc(days(event.gapDays))}</td></tr>`).join('');
   }
+  let health;
+  function renderHealth() {
+    const en = lang === 'en';
+    const root = $('health-body');
+    if (!health || health.score == null) {
+      root.textContent = en ? 'No catalog data available for scoring.' : '暂无可评分的目录数据。';
+      return;
+    }
+    const names = en ? {
+      identity:'Entry identity', tasks:'Task annotations', price:'Billing details',
+      release:'Release evidence', context:'Text context', traits:'Model attributes'
+    } : {
+      identity:'入口标识', tasks:'任务标注', price:'计费信息',
+      release:'发布依据', context:'文本上下文', traits:'模型属性'
+    };
+    const rules = en ? {
+      identity:'Known provider, nonempty name and ID, unique provider–ID pair.',
+      tasks:'At least one task with an ID, inputs, outputs and source URL.',
+      price:'Nonnegative input and output rates, variable rates or a sourced monetary quote. Excludes Z.AI and Volcengine subscription channels.',
+      release:'A valid month or day with a source URL.',
+      context:'Positive integer context size for text or code generation entries.',
+      traits:'Both origin and open-weight flags have explicit yes or no values.'
+    } : {
+      identity:'供应商已登记，名称与 ID 非空，供应商与模型 ID 组合唯一。',
+      tasks:'至少一项任务有标识、输入、输出和来源网址。',
+      price:'有非负输入输出价、明确的浮动价或附来源的金额说明。排除智谱和火山方舟的指定套餐渠道。',
+      release:'发布日期精确到月或日，日期有效且附有来源网址。',
+      context:'仅检查标注为文本或代码生成的入口，要求上下文为正整数。',
+      traits:'国产和开放权重两项均明确标注是或否。'
+    };
+    const {score, parts} = health;
+    const grade = (en ? ['Excellent','Good','Fair','Needs work'] : ['优秀','良好','一般','待改善'])
+      [score >= 90 ? 0 : score >= 80 ? 1 : score >= 70 ? 2 : 3];
+    const priority = [...parts].sort((a,b) => b.loss - a.loss).find(p => p.loss > 0);
+    const summary = priority ? (en
+      ? `Largest deduction: ${names[priority.id]} (−${priority.loss.toFixed(2)}). Review ${number(priority.issues.length)} entries.`
+      : `优先检查「${names[priority.id]}」。${number(priority.issues.length)} 个入口未通过，扣 ${priority.loss.toFixed(2)} 分。`)
+      : (en ? 'All applicable checks passed.' : '所有适用检查均已通过。');
+    root.innerHTML = `<div class="health-grid">
+      <div class="health-overview">
+        <div class="health-ring">
+          <svg viewBox="0 0 164 164" fill="none" stroke-width="10" aria-hidden="true">
+            <circle cx="82" cy="82" r="77" stroke="var(--bg-hover)" />
+            ${score > 0 ? `<circle cx="82" cy="82" r="77" stroke="var(--provider-text)" stroke-linecap="round"
+              transform="rotate(-90 82 82)" pathLength="100" stroke-dasharray="${score} 100" />` : ''}
+          </svg>
+          <div><strong>${score.toFixed(1)}</strong><span>/ 100 · ${grade}</span></div>
+        </div>
+        <p>${summary}</p>
+      </div>
+      <div class="health-parts">${parts.map(p => {
+        const pct = p.total ? 100*p.passed/p.total : 0;
+        const failed = number(p.issues.length);
+        return `<details><summary>
+          <span>${names[p.id]} <small>${p.weight}%</small></span>
+          <span class="health-meter"><i style="width:${pct}%"></i></span>
+          <span>${p.total ? pct.toFixed(1)+'%' : '—'}</span>
+          <b>${p.loss ? '−'+p.loss.toFixed(2) : '—'}</b>
+        </summary><p>${rules[p.id]} <strong>${en ? 'Passed' : '通过'} ${number(p.passed)} / ${number(p.total)} · ${en ? 'Review' : '待检查'} ${failed}</strong></p>
+        ${p.issues.length ? `<ul tabindex="0">${p.issues.map(m => `<li>${esc(m.p)} / ${esc(m.id)}</li>`).join('')}</ul>` : ''}
+        </details>`;
+      }).join('')}</div></div>
+      <p class="insight-note">${en
+        ? 'Current catalog, all providers. Expand a row for its rules and flagged entries. Score = weighted mean of pass rates, excluding inapplicable checks. Excellent ≥90, good ≥80, fair ≥70. Measures completeness and consistency, not factual accuracy.'
+        : '基于当前全站目录，展开分项可查看规则与待检查清单。总分为各项通过率的加权平均，不适用项不计入。90 分起优秀，80 分起良好，70 分起一般。评分衡量记录完整性和一致性，未逐条核验事实准确性。'}</p>`;
+  }
+
+  function renderScope() {
+    const en = lang === 'en';
+    const rows = data.profile.breakdown;
+    const selected = $('scope').value;
+    const subset = selected ? rows.filter(row => row.id === selected) : rows;
+    const sum = key => subset.reduce((n, row) => n + row[key], 0);
+    const total = sum('total');
+    const counts = new Map();
+    for (const row of subset) {
+      for (const [task, count] of Object.entries(row.tasks)) counts.set(task, (counts.get(task) || 0) + count);
+    }
+    const pending = number(total - sum('classified'));
+    $('scope-summary').textContent = en
+      ? `${number(total)} entries · ${counts.size} tasks · ${number(sum('sota'))} SOTA · ${pending} unclassified. An entry can support several tasks.`
+      : `${number(total)} 个入口，覆盖 ${counts.size} 项任务，含 ${number(sum('sota'))} 个旗舰入口，${pending} 个入口待分类。同一入口可支持多项任务。`;
+    function bars(title, values) {
+      return '<h3>' + title + '</h3>' + values.map(([name, count]) => {
+        const share = total ? 100 * count / total : 0;
+        return `<div class="scope-bar"><span>${esc(name)}</span><i style="--share:${share}%"></i><b>${number(count)}</b><small>${share.toFixed(1)}%</small></div>`;
+      }).join('');
+    }
+    const tasks = [...counts].sort((a,b) => b[1] - a[1]).map(([id, n]) => [taxonomy.label(id), n]);
+    $('task-bars').innerHTML = bars(en ? 'Entries by task' : '各任务入口数', tasks) +
+      (tasks.length ? '' : '<p class="insight-note">' + (en ? 'No classified entries.' : '暂无已分类入口。') + '</p>');
+    $('coverage-bars').innerHTML = bars(en ? 'Data coverage' : '数据完整度', [
+      [en ? 'Task labels' : '任务标注', sum('classified')],
+      [en ? 'Release date' : '发布日期', sum('dated')],
+      [en ? 'Context size' : '上下文长度', sum('context')],
+      [en ? 'Token rates' : '输入输出单价', sum('priced')]
+    ]) + '<p class="insight-note">' + (en
+      ? 'Percentages use all entries in the selected scope. Token rates require both input and output prices. Per-song and per-image prices are excluded.'
+      : '占比按所选范围的全部入口计算。单价完整度只统计同时具备输入和输出 token 单价的入口，按首、按张等计费方式不计入。') + '</p>';
+  }
+
   function renderCatalogProfile() {
     let section = $('catalog-profile');
     if (!section) {
@@ -116,22 +218,36 @@
     $('stat-models').textContent=number(last.models);$('stat-providers').textContent=number(last.providers);
     $('stat-samples').textContent=number(data.history.length);$('stat-last').textContent=last.date;
     $('coverage-note').textContent=t('coverage')(data.coverage);
+    renderHealth();
+    const previousScope = $('scope').value;
+    const rows = data.profile.breakdown || [];
+    $('task-insights').hidden = !rows.length;
+    if (rows.length) {
+      $('scope').innerHTML = '<option value="">' + (lang === 'en' ? 'All providers' : '全部供应商') + '</option>' +
+        rows.map(row => `<option value="${esc(row.id)}">${esc(row.id)} · ${number(row.total)}</option>`).join('');
+      if (rows.some(row => row.id === previousScope)) $('scope').value = previousScope;
+      $('scope').dropdown.sync();
+      renderScope();
+    }
     renderGrowth();renderCadence();renderCatalogProfile();
   }
-  const refreshNote = document.createElement('span');
-  refreshNote.setAttribute('role', 'status');
-  refreshNote.style.marginInlineStart = '12px';
-  $('reload-insights').after(refreshNote);
+  const refreshNote = $('refresh-note');
   async function load() {
     const prior = data;
     if (prior) refreshNote.textContent = lang === 'en' ? 'Checking…' : '正在检查…';
     $('insight-status').hidden=Boolean(prior);$('insight-status').textContent=t('loading');$('reload-insights').disabled=true;
     try {
-      const response = await fetch('local-insights/snapshot.json', {cache:'no-store'});
+      const [response, catalog] = await Promise.all([
+        fetch('local-insights/snapshot.json', {cache:'no-store'}),
+        fetch('data.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
       if(!response.ok)throw new Error('HTTP '+response.status);
       const next = await response.json();
       if (!next.history?.length) throw new Error('No snapshots');
       const from = $('date-from').value, to = $('date-to').value;
+      const previousHealth = health;
+      health = catalog ? catalogHealth(catalog) : null;
+      if (catalog) catalogNav.secondary(catalog).catch(() => {});
       data = next;
       for(const id of ['date-from','date-to']) {$(id).min=data.history[0].date;$(id).max=data.history.at(-1).date;}
       $('date-from').value = prior && from !== prior.history[0].date ? from : data.history[0].date;
@@ -140,9 +256,10 @@
       $('developer').innerHTML=data.releases.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${v.events.length}</option>`).join('');
       if(data.releases.some(v=>v.name===previous))$('developer').value=previous;
       else if(data.releases.some(v=>v.name==='OpenAI'))$('developer').value='OpenAI';
+      $('developer').dropdown.sync();
       $('insight-content').hidden=false;$('insight-status').hidden=true;render();
       if (prior) {
-        const unchanged = ['history', 'profile', 'releases', 'coverage'].every(key =>
+        const unchanged = JSON.stringify(previousHealth) === JSON.stringify(health) && ['history', 'profile', 'releases', 'coverage'].every(key =>
           JSON.stringify(prior[key]) === JSON.stringify(next[key]));
         const time = new Date().toLocaleTimeString(lang);
         const result = unchanged ? (lang === 'en' ? 'No changes' : '数据无变化') :
@@ -159,10 +276,12 @@
       const retry=document.createElement('button');retry.type='button';retry.textContent=t('reload');retry.addEventListener('click',load);$('insight-status').append(' ',retry);
     } finally {$('reload-insights').disabled=false;}
   }
-  $('insight-lang').addEventListener('click',()=>{lang=lang==='en'?'zh-CN':'en';try{localStorage.setItem('pi-lang',lang)}catch(_){}applyLanguage()});
-  $('insight-theme').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('pi-theme',theme)}catch(_){}});
+  $('scope').addEventListener('change', renderScope);
+  $('lang-toggle').addEventListener('click',()=>{lang=lang==='en'?'zh-CN':'en';try{localStorage.setItem('pi-lang',lang)}catch(_){}applyLanguage()});
+  $('theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('pi-theme',theme)}catch(_){}});
   for(const id of ['date-from','date-to'])$(id).addEventListener('change',renderGrowth);
   $('range-reset').addEventListener('click',()=>{$('date-from').value=data.history[0].date;$('date-to').value=data.history.at(-1).date;renderGrowth()});
   $('developer').addEventListener('change',renderCadence);$('reload-insights').addEventListener('click',load);
+  $('hide-insights').onclick = () => setInsightsTest(false);
   applyLanguage();load();
 })();

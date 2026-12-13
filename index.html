@@ -4,10 +4,48 @@
   <script src="insights-mode.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Model Catalog · Pi</title>
+  <title>AI Model Catalog</title>
   <meta name="description" content="Catalog of AI models across providers: context window, input/output and cache pricing.">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="site.webmanifest?v=5">
+  <link rel="canonical" href="https://ai-models.wangruofeng007.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="模型图鉴 · Model Catalog">
+  <meta property="og:title" content="模型图鉴 · AI Model Catalog">
+  <meta property="og:url" content="https://ai-models.wangruofeng007.com/">
+  <meta property="og:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="模型图鉴 · Model Catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "模型图鉴",
+          "alternateName": "Model Catalog",
+          "url": "https://ai-models.wangruofeng007.com/",
+          "image": "https://ai-models.wangruofeng007.com/assets/brand/og-image.png"
+        },
+        {
+          "@type": "Brand",
+          "name": "模型图鉴",
+          "alternateName": "Model Catalog",
+          "url": "https://ai-models.wangruofeng007.com/",
+          "logo": "https://ai-models.wangruofeng007.com/assets/brand/icon-512.png?v=5"
+        }
+      ]
+    }
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dropdown.css">
+  <link rel="stylesheet" href="releases.css">
   <script>
     // 尽早应用主题与语言，避免闪烁
     (function () {
@@ -23,203 +61,267 @@
   </script>
 </head>
 <body>
-  <nav class="sticky-nav">
-    <div class="sticky-nav-inner">
-      <a class="nav-project-name" href="index.html"><img class="nav-project-icon" src="icon.svg" width="32" height="32" alt=""><span data-i18n="h1">Model Catalog</span></a>
-      <div class="sticky-nav-controls home-nav-controls">
-        <a class="nav-toggle" id="insights-link" href="/insights.html" data-i18n="insightsPage" hidden>数据洞察</a>
-        <a class="nav-toggle" href="sota.html" data-i18n="sotaPage">SOTA models</a>
-        <button class="nav-toggle" id="api-open" type="button" aria-haspopup="dialog" data-i18n="apiTitle">API Base URLs</button>
-        <a class="nav-toggle" href="changelog.html" data-i18n="changelog">Changelog</a>
-        <a class="nav-toggle" href="about.html" data-i18n="navAbout">介绍</a>
-        <div class="sticky-nav-controls">
-        <span class="sticky-nav-controls-sep" aria-hidden="true">&middot;</span>
-        <button class="nav-toggle" id="lang-toggle" type="button" data-i18n-title="langTitle" title="Switch language">中文</button>
-        <button class="nav-toggle theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <mask id="theme-moon-mask">
-          <rect width="24" height="24" fill="#fff"></rect>
-          <circle class="theme-toggle-hole" cx="17" cy="7" r="7" fill="#000"></circle>
-        </mask>
-        <circle class="theme-toggle-core" cx="12" cy="12" mask="url(#theme-moon-mask)"></circle>
-        <g class="theme-toggle-rays">
-          <line x1="12" y1="1.6" x2="12" y2="3.8"></line><line x1="12" y1="20.2" x2="12" y2="22.4"></line>
-          <line x1="1.6" y1="12" x2="3.8" y2="12"></line><line x1="20.2" y1="12" x2="22.4" y2="12"></line>
-          <line x1="4.6" y1="4.6" x2="6.2" y2="6.2"></line><line x1="17.8" y1="17.8" x2="19.4" y2="19.4"></line>
-          <line x1="4.6" y1="19.4" x2="6.2" y2="17.8"></line><line x1="17.8" y1="6.2" x2="19.4" y2="4.6"></line>
-        </g>
-      </svg>
-        </button>
+  <nav class="sticky-nav" data-page="catalog"><script src="navigation.js"></script></nav>
+
+  <main class="content-shell models-dashboard" id="catalog-view">
+    <header class="page-title">
+      <h1 data-i18n="catalog">Catalog</h1>
+      <button class="primary" id="pk-toggle" type="button" aria-keyshortcuts="Alt+P" aria-pressed="false">Compare</button>
+    </header>
+    <div class="catalog-tools">
+      <div class="quick-filters">
+        <button data-quick="all" aria-pressed="true"><span data-i18n="h2">All models</span> <small id="model-count" aria-live="polite"></small></button>
+        <details id="task-filter" data-dropdown="panel">
+          <summary>Tasks</summary>
+          <div class="task-options"></div>
+        </details>
+        <button data-quick="sota">SOTA<small></small></button>
+        <button data-quick="openWeights"><span data-i18n="badgeOpen">Open</span><small></small></button>
+        <button data-quick="china"><span data-i18n="badgeChina">Chinese</span><small></small></button>
+        <button data-quick="free"><span data-i18n="badgeFree">Free</span><small></small></button>
+      </div>
+      <div class="view-controls">
+        <div class="view-switch">
+          <button id="flat-view" data-i18n-aria="flat" data-i18n-title="flat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+          <button id="group-view" data-i18n-aria="group" data-i18n-title="group" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg></button>
         </div>
       </div>
     </div>
-  </nav>
+    <div class="toolbar">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5 5"/></svg>
+        <input id="name-filter" type="search" data-i18n-aria="filterName" aria-keyshortcuts="/ Meta+K Control+K" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <details data-dropdown="multiple" class="provider-filter" id="provider-filter">
+        <summary data-i18n-title="filterProvider">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3m-3 4h3m-3 4h3"/></svg>
+          <span class="provider-summary" id="provider-summary"></span>
+        </summary>
+        <div class="provider-picker">
+          <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5 5"/></svg><input id="provider-search" type="search" data-i18n-aria="apiSearch" autocomplete="off"></label>
+          <div class="provider-options" role="group" data-i18n-aria="filterProvider"></div>
+          <p class="provider-empty" hidden data-i18n="noProviders"></p>
+        </div>
+      </details>
+        <button data-quick="favorites" data-i18n-aria="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-4.9 7-1z"/></svg><span class="full-label" data-i18n="favorites">Favorites</span><span class="short-label" data-i18n="shortFavorites">Saved</span></button>
+      <details data-dropdown="multiple" class="context-filter" id="context-filter">
+        <summary data-i18n-title="filterContext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span id="context-summary"></span></summary>
+        <div class="context-options">
+          <label><input type="checkbox" value="0:32000"> &lt; 32K</label>
+          <label><input type="checkbox" value="32000:64000"> 32K ≤ x &lt; 64K</label>
+          <label><input type="checkbox" value="64000:128000"> 64K ≤ x &lt; 128K</label>
+          <label><input type="checkbox" value="128000:200000"> 128K ≤ x &lt; 200K</label>
+          <label><input type="checkbox" value="200000:1000000"> 200K ≤ x &lt; 1M</label>
+          <label><input type="checkbox" value="1000000:Infinity"> ≥ 1M</label>
+          <label><input type="checkbox" value="unknown"> <span data-i18n="contextUnknown">Unknown</span></label>
+        </div>
+      </details>
+      <details data-dropdown="panel" data-align="end" class="advanced" id="advanced">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M6 4h4v6H6zM14 14h4v6h-4z"/></svg><span class="full-label" data-i18n="advanced">Filters</span><span class="short-label" data-i18n="shortFilters">Filters</span><small id="extra-count" hidden></small></summary>
+        <div class="filter-options">
+          <div id="task-advanced"></div>
+          <div class="mobile-sort"><select id="mobile-sort" data-i18n-aria="sort"></select></div>
 
-  <main class="content-shell models-dashboard">
-    <section class="surface-panel content-card data-table-card">
-      <header class="content-card-header">
-        <h2 class="content-card-title" data-i18n="h2">All models</h2>
-        <div class="content-card-actions"><button class="text-control" id="pk-toggle" type="button" aria-keyshortcuts="Alt+P" aria-pressed="false" data-i18n="pkEnter">Start PK</button><span id="model-count" aria-live="polite">&hellip;</span></div>
-      </header>
-      <div class="content-card-body">
-        <div class="action-bar models-action-bar">
-          <label class="action-bar-field">
-            <span class="field-label" data-i18n="filterName">Search models</span>
-            <input class="text-control" id="name-filter" type="search" placeholder="Name, ID, or tag…" autocomplete="off" spellcheck="false">
-          </label>
           <div class="action-bar-field">
-            <span class="field-label" id="provider-label" data-i18n="filterProvider">Filter by provider</span>
-            <details class="provider-filter" id="provider-filter">
-              <summary class="select-control" aria-labelledby="provider-label provider-summary"><span class="provider-summary" id="provider-summary">All providers</span></summary>
-              <div class="provider-options" role="group" aria-labelledby="provider-label"></div>
-            </details>
-          </div>
-          <div class="action-bar-field">
-            <span class="field-label" id="context-label" data-i18n="filterContext">Context size</span>
-            <details class="context-filter" id="context-filter">
-              <summary class="select-control" aria-labelledby="context-label context-summary"><span id="context-summary">Any</span></summary>
-              <div class="context-options">
-                <label><input type="checkbox" value="0:32000"> &lt; 32K</label>
-                <label><input type="checkbox" value="32000:64000"> 32K ≤ x &lt; 64K</label>
-                <label><input type="checkbox" value="64000:128000"> 64K ≤ x &lt; 128K</label>
-                <label><input type="checkbox" value="128000:200000"> 128K ≤ x &lt; 200K</label>
-                <label><input type="checkbox" value="200000:1000000"> 200K ≤ x &lt; 1M</label>
-                <label><input type="checkbox" value="1000000:Infinity"> ≥ 1M</label>
-                <label><input type="checkbox" value="unknown"> <span data-i18n="contextUnknown">Unknown</span></label>
-              </div>
-            </details>
-          </div>
-          <label class="action-bar-field">
-            <span class="field-label" data-i18n="priceCurrency">Price currency</span>
-            <select class="select-control" id="currency-select">
-              <option value="USD" data-i18n="currencyUSD">USD — US dollar</option>
-              <option value="CNY" data-i18n="currencyCNY">CNY — Chinese yuan</option>
-              <option value="HKD" data-i18n="currencyHKD">HKD — Hong Kong dollar</option>
-              <option value="EUR" data-i18n="currencyEUR">EUR — Euro</option>
-              <option value="JPY" data-i18n="currencyJPY">JPY — Japanese yen</option>
-              <option value="KRW" data-i18n="currencyKRW">KRW — South Korean won</option>
-            </select>
-          </label>
-          <label class="action-bar-field">
-            <span class="field-label" data-i18n="filterSota" data-i18n-title="sotaHelp">SOTA</span>
-            <select class="select-control" id="sota-filter">
+            <span class="field-label" id="sota-filter-label" data-i18n="filterSota" data-i18n-title="sotaHelp">SOTA</span>
+            <select id="sota-filter" aria-labelledby="sota-filter-label">
               <option value="all" data-i18n="sotaAll">All</option>
               <option value="yes" data-i18n="sotaYes">SOTA only</option>
               <option value="no" data-i18n="sotaNo">Unmarked</option>
             </select>
-          </label>
-          <label class="action-bar-field">
-            <span class="field-label" data-i18n="filterOpen" data-i18n-title="openHelp"></span>
-            <select class="select-control" id="open-weights-filter">
+          </div>
+          <div class="action-bar-field">
+            <span id="open-weights-filter-label" class="field-label" data-i18n="filterOpen" data-i18n-title="openHelp"></span>
+            <select id="open-weights-filter" aria-labelledby="open-weights-filter-label">
               <option value="all" data-i18n="sotaAll">All</option>
               <option value="yes" data-i18n="traitYes">Yes</option>
               <option value="no" data-i18n="traitNo">No</option>
               <option value="unknown" data-i18n="contextUnknown">Unknown</option>
             </select>
-          </label>
-          <label class="action-bar-field">
-            <span class="field-label" data-i18n="filterChina" data-i18n-title="chinaHelp"></span>
-            <select class="select-control" id="china-filter">
+          </div>
+          <div class="action-bar-field">
+            <span id="china-filter-label" class="field-label" data-i18n="filterChina" data-i18n-title="chinaHelp"></span>
+            <select id="china-filter" aria-labelledby="china-filter-label">
               <option value="all" data-i18n="sotaAll">All</option>
               <option value="yes" data-i18n="traitYes">Yes</option>
               <option value="no" data-i18n="traitNo">No</option>
               <option value="unknown" data-i18n="contextUnknown">Unknown</option>
             </select>
-          </label>
-          <button class="text-control reset-button" id="reset-filters" type="button" data-i18n="reset">[ Reset ]</button>
+          </div>
         </div>
-
-        <div class="exchange-info">
-          <span id="exchange-status" role="status" aria-live="polite" hidden></span>
-          <button class="text-control exchange-refresh" id="refresh-rate" type="button" data-i18n="refreshRate" hidden>Refresh rate</button>
-        </div>
-
-        <div class="data-table-wrap models-catalog-table-wrap">
-          <table class="data-table models-catalog-table">
-            <caption class="visually-hidden" data-i18n="caption">All models</caption>
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="thModel">Model</th>
-                <th scope="col" class="data-table-col-num" data-i18n="thContext">Context</th>
-                <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="in"><span data-i18n="thInput">Input&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-                <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="out"><span data-i18n="thOutput">Output&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-                <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cr"><span data-i18n="thCacheRead">Cache read&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-                <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cw"><span data-i18n="thCacheWrite">Cache write&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-              </tr>
-            </thead>
-            <tbody id="models-tbody"></tbody>
-          </table>
+      </details>
+      <div id="catalog-pricing">
+        <div class="view-controls" id="price-controls">
+        <button id="reset-filters" type="button" data-i18n="reset" hidden>Reset</button>
+        <span data-i18n="unit">Per 1M tokens</span>
+        <select data-show-value id="currency-select" data-i18n-aria="priceCurrency">
+            <option value="USD" data-i18n="currencyUSD">USD</option><option value="CNY" data-i18n="currencyCNY">CNY</option><option value="HKD" data-i18n="currencyHKD">HKD</option><option value="EUR" data-i18n="currencyEUR">EUR</option><option value="JPY" data-i18n="currencyJPY">JPY</option><option value="KRW" data-i18n="currencyKRW">KRW</option>
+        </select>
         </div>
       </div>
-    </section>
+    </div>
+    <div id="task-chips"></div>
+    <div id="catalog-rate">
+    <div class="exchange-info">
+      <span id="exchange-status" role="status" aria-live="polite" hidden></span>
+      <button class="exchange-refresh" id="refresh-rate" type="button" data-i18n="refreshRate" hidden>Refresh rate</button>
+    </div>
+    </div>
+    <table class="data-table models-catalog-table">
+      <caption class="visually-hidden" data-i18n="caption">All models</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="thModel">Model</th>
+          <th scope="col" id="provider-heading" data-i18n="provider">Provider</th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="ctx"><span data-i18n="thContext">Context</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="in"><span data-i18n="thInput">Input&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="out"><span data-i18n="thOutput">Output&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cr"><span data-i18n="thCacheRead">Cache read&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cw"><span data-i18n="thCacheWrite">Cache write&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th class="pk-column" scope="col"><span class="visually-hidden" data-i18n="pkSelect"></span></th>
+        </tr>
+      </thead>
+      <tbody id="models-tbody"></tbody>
+    </table>
+    <div class="pagination">
+      <span id="result-range" role="status"></span>
+      <select id="page-size" data-i18n-aria="pageSize">
+        <option>9</option><option>25</option><option>50</option><option>100</option><option>200</option>
+      </select>
+      <div id="pages"></div>
+    </div>
   </main>
 
-  <aside class="pk-bar" id="pk-bar" aria-label="Model PK" hidden>
+  <main id="releases-view" class="content-shell" hidden>
+    <header class="page-title"><h1 data-i18n="releases">Releases</h1></header>
+    <p class="release-intro" data-i18n="releaseIntro"></p>
+    <div class="release-layout">
+      <div id="release-sidebar">
+        <section class="release-directory" id="release-directory">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5 5"/></svg>
+            <input type="search" id="release-vendor-search" autocomplete="off" data-i18n-aria="findProvider">
+          </label>
+          <div class="release-providers" id="release-providers"></div>
+          <p id="release-provider-empty" data-i18n="noProviders" hidden></p>
+        </section>
+      </div>
+      <section class="release-content" aria-labelledby="release-heading">
+        <div class="release-top">
+          <h2 id="release-heading"></h2>
+          <details id="release-picker" data-dropdown="panel">
+            <summary><span class="provider-summary"></span></summary>
+            <div class="release-popup"></div>
+          </details>
+          <div id="release-star"></div>
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5 5"/></svg>
+            <input type="search" id="release-search" data-i18n-aria="releaseQuery" autocomplete="off" spellcheck="false">
+          </label>
+          <select id="release-order" data-i18n-aria="sortModels">
+            <option value="latest" data-i18n="latest"></option>
+            <option value="earliest" data-i18n="earliest"></option>
+          </select>
+        </div>
+        <div class="release-tools">
+          <div class="quick-filters" id="release-tabs">
+            <button data-dated="yes" aria-pressed="true"><span data-i18n="dated"></span><small></small></button>
+            <button data-dated="no" aria-pressed="false"><span data-i18n="undated"></span><small></small></button>
+          </div>
+          <div id="release-pricing"></div>
+        </div>
+        <div id="release-rate"></div>
+        <p id="release-warning" role="status" hidden data-i18n="archiveError"></p>
+        <table class="data-table release-table" id="release-table">
+          <caption class="visually-hidden" data-i18n="releases"></caption>
+          <thead><tr>
+            <th scope="col" data-i18n="pkRelease"></th>
+            <th scope="col" data-i18n="thModel"></th>
+            <th scope="col" data-i18n="thContext"></th>
+            <th scope="col" data-i18n="thInput"></th>
+            <th scope="col" data-i18n="thOutput"></th>
+            <th scope="col" class="pk-column"><span class="visually-hidden" data-i18n="pkSelect"></span></th>
+          </tr></thead>
+          <tbody id="release-rows"></tbody>
+        </table>
+        <p class="release-empty" id="release-empty" role="status" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <aside class="pk-bar" id="pk-bar" data-i18n-aria="pkTitle" hidden>
     <span id="pk-count" role="status" aria-live="polite"></span>
     <div class="pk-selected" id="pk-selected"></div>
     <button class="text-control" id="pk-clear" type="button" data-i18n="pkClear">Clear</button>
     <button class="text-control" id="pk-start" type="button" data-i18n="pkStart" disabled>Compare</button>
   </aside>
-  <dialog class="pk-dialog" id="pk-dialog" aria-labelledby="pk-title">
-    <div class="pk-header">
-      <h2 id="pk-title" data-i18n="pkTitle">Model PK</h2>
-      <div class="pk-header-actions">
-        <button class="pk-share" id="pk-share" type="button" aria-label="Share comparison" title="Share comparison" data-i18n-aria="pkShare" data-i18n-title="pkShare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V2m-4 4 4-4 4 4M4 10v7h12v-7"/></svg></button>
-        <button class="dialog-close" id="pk-close" type="button" aria-label="Close" title="Close" data-i18n-aria="pkClose" data-i18n-title="pkClose"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
-      </div>
+  <main id="compare-view" class="content-shell" hidden>
+    <header class="page-title">
+      <h1 id="pk-title" data-i18n="pkTitle">Model comparison</h1>
+      <small id="pk-total"></small>
+      <button class="pk-share" id="pk-share" type="button" aria-label="Share comparison" title="Share comparison" data-i18n-aria="pkShare" data-i18n-title="pkShare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V2m-4 4 4-4 4 4M4 10v7h12v-7"/></svg><span data-i18n="pkShare"></span></button>
+      <button class="primary" id="pk-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span data-i18n="addModels"></span></button>
+    </header>
+    <div id="pk-share-feedback" role="status" hidden></div>
+    <div id="pk-options">
+      <label class="diff-toggle"><input type="checkbox" id="diff-only"><span data-i18n="diffOnly"></span></label>
     </div>
-    <div id="pk-share-feedback" class="pk-share-feedback" role="status" hidden></div>
-    <div class="data-table-wrap pk-table-wrap" tabindex="0" role="region" aria-labelledby="pk-title">
+    <div id="compare-rate"></div>
+    <div class="pk-table-wrap" tabindex="0" role="region" aria-labelledby="pk-title">
       <table class="data-table pk-table" id="pk-table"></table>
     </div>
-  </dialog>
+    <p id="compare-empty" class="table-empty" data-i18n="comparisonEmpty"></p>
+    <section id="estimator">
+      <header>
+        <strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V3m6 17V7m5 13V12"/></svg><span data-i18n="estimate"></span></strong>
+        <label><span data-i18n="totalIn"></span><input id="usage-in" inputmode="numeric" value="1,000,000"></label>
+        <label><span data-i18n="totalOut"></span><input id="usage-out" inputmode="numeric" value="200,000"></label> tokens
+        <small data-i18n="estimateNote"></small>
+      </header>
+      <div id="estimate-scroll"><table class="data-table pk-table" id="estimate-table"></table></div>
+    </section>
+    <section id="pk-notes"></section>
+  </main>
 
-  <dialog class="api-dialog" id="api-dialog" aria-labelledby="api-title">
-    <header class="api-header">
-      <h2 id="api-title" data-i18n="apiTitle">API Base URLs</h2>
-      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close" title="Close" data-i18n-aria="pkClose" data-i18n-title="pkClose"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
-    </header>
-    <p class="api-note" data-i18n="apiNote">Use the Base URL for your protocol. Replace any {placeholders} with your values.</p>
-    <div class="api-filters">
-      <div>
-        <span class="field-label" id="api-provider-label" data-i18n="filterProvider">Filter by provider</span>
-        <details class="provider-filter" id="api-provider">
-          <summary class="select-control" aria-labelledby="api-provider-label api-provider-summary"><span class="provider-summary" id="api-provider-summary">All providers</span></summary>
+  <main id="api-view" class="content-shell" hidden>
+    <header class="page-title"><h1 data-i18n="apiTitle">API endpoints</h1></header>
+    <p id="api-counts"></p>
+    <div class="api-layout">
+      <div class="api-filters">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5 5"/></svg>
+          <input id="api-search" type="search" data-i18n-aria="apiSearch" aria-keyshortcuts="/ Meta+K Control+K" autocomplete="off"><kbd>/</kbd>
+        </label>
+        <div class="api-filter-row">
+          <span class="visually-hidden" id="api-provider-label" data-i18n="filterProvider"></span>
+        <details data-dropdown="multiple" class="provider-filter" id="api-provider">
+          <summary aria-labelledby="api-provider-label api-provider-summary"><span class="provider-summary" id="api-provider-summary">All providers</span></summary>
           <div class="provider-options" role="group" aria-labelledby="api-provider-label"></div>
         </details>
-      </div>
-      <label><span class="field-label" data-i18n="apiSearch">Search provider name or ID</span><input class="text-control" id="api-search" type="search" autocomplete="off" autofocus></label>
-      <label><span class="field-label" data-i18n="apiProtocol">Protocol</span><select class="select-control" id="api-protocol">
+          <select id="api-protocol" data-i18n-aria="apiProtocol">
         <option value="" data-i18n="apiAll">All protocols</option>
         <option value="openai-completions">OpenAI Chat Completions</option>
         <option value="anthropic-messages">Anthropic Messages</option>
         <option value="openai-responses">OpenAI Responses</option>
         <option value="google-generative-ai">Google Generative AI</option>
-      </select></label>
-    </div>
-    <p id="api-status" class="api-note" role="status"></p>
-    <div id="api-results" class="api-results"></div>
-  </dialog>
-
-  <footer class="site-footer">
-      <div class="footer-info">
-        <span>© 2026 wangruofeng</span>
-        <a href="https://wangruofeng.com/" target="_blank" rel="noopener noreferrer" data-i18n="footerBlog">Blog</a>
-        <a href="https://x.com/oneruofeng" target="_blank" rel="noopener noreferrer">X</a>
-        <a id="footer-github" href="https://github.com/wangruofeng/ai-models" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
-        <span class="footer-source">
-        <span data-i18n="footerSource">Data primarily sourced from</span>
-      <a class="sticky-nav-logo" href="https://pi.dev/models" aria-label="Pi model catalog" data-i18n-aria="navHome">
-        <svg class="pi-logo-mark" viewBox="0 0 44 44" width="44" height="44" role="img" aria-hidden="true">
-          <text x="22" y="31" font-family="Georgia, 'Times New Roman', serif" font-size="28" text-anchor="middle" fill="currentColor">&#960;</text>
-        </svg>
-      </a>
-        </span>
+      </select>
+        </div>
+        <div id="api-list"></div>
       </div>
-  </footer>
+      <div>
+        <p id="api-status" role="status"></p>
+        <div id="api-results"></div>
+      </div>
+    </div>
+  </main>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-i18n-aria="backToTop" data-i18n-title="backToTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4.6M5.6 11.2 12 4.6l6.4 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <footer class="site-footer"></footer>
 
+  <script src="api-examples.js"></script>
+  <script src="dropdown.js"></script>
+  <script src="releases.js"></script>
+  <script src="taxonomy.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

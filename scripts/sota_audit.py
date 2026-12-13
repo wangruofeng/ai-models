@@ -32,6 +32,10 @@ def reconcile(models, groups=None):
         ref = next((x for x in rows if x.get('sota') and x.get('release')), None)
         if not ref:
             raise ValueError('缺少核实依据：' + family)
+        # 榜单只收录有专属图标的研发方，目录仍保留所有已核实的旗舰标记。
+        brand = rule.get('brand')
+        listed = (not parent and brand and brand != 'model'
+                  and (ROOT / 'assets' / 'brands' / f'{brand}.svg').is_file())
         for row in rows:
             key = row['p'] + ' ' + row['id']
             marker = row.get('sota') or {}
@@ -40,8 +44,8 @@ def reconcile(models, groups=None):
                 raise ValueError('跨平台能力或发布日期冲突，先核查官方来源：' + key)
             updated = dict(marker or ref['sota'])
             updated.pop('display', None)
-            if row is rows[0] and not parent:
-                updated['display'] = {'developer': rule['developer'], 'brand': rule['brand']}
+            if row is rows[0] and listed:
+                updated['display'] = {'developer': rule['developer'], 'brand': brand}
             if marker != updated or not row.get('release'):
                 changes.append(key)
                 row['sota'] = updated
@@ -51,7 +55,8 @@ def reconcile(models, groups=None):
         raise ValueError('存在未归组或已过期的旗舰：' + str(unknown))
     candidates = [k for k, m in index.items() if k not in mapped and m['id'].split('/')[-1] in aliases]
     counts = Counter(m['p'] for m in models if m.get('sota'))
-    return dict(groups=sum(not g.get("listedWith") for g in groups.values()), marked=sum(counts.values()), providers=len(counts),
+    displayed = sum('display' in m['sota'] for m in models if m.get('sota'))
+    return dict(groups=displayed, marked=sum(counts.values()), providers=len(counts),
                 by_provider={p: counts[p] for p in sorted({m['p'] for m in models})},
                 changed=changes, missing=missing, review=candidates)
 

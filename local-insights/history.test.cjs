@@ -36,3 +36,10 @@ test('local access requires both loopback host and socket, with no forwarding he
   assert.equal(isLocal(req('localhost:3457', '192.168.1.8')), false);
   assert.equal(isLocal(req('localhost:3457', '127.0.0.1', { 'x-forwarded-for': '1.2.3.4' })), false);
 });
+test('task coverage deduplicates paths and counts token prices separately from other charges', () => {
+  const m = {p:'a', id:'1', tasks:[{id:'tts'}, {id:'tts'}, {id:'asr'}], in:0, out:0, ctx:128000};
+  const current = {models:[m, m, {p:'a', id:'2', in:null, out:null}]};
+  assert.deepEqual(buildInsights([], current).profile.breakdown, [
+    {id:'a', total:2, tasks:{tts:1, asr:1}, classified:1, priced:1, dated:0, context:1, sota:0}
+  ]);
+});
