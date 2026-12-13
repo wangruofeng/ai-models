@@ -521,15 +521,12 @@
       if (!groups.has(family)) groups.set(family, []);
       groups.get(family).push(id);
     });
-    var ordered = Array.from(groups.values());
+    var ordered = Array.from(groups.values()).flat();
     if (prioritizeFavorites) {
       var favorites = new Set(favoriteProviders);
-      ordered.sort(function (a, b) {
-        return Number(b.some(function (id) { return favorites.has(id); })) -
-               Number(a.some(function (id) { return favorites.has(id); }));
-      });
+      ordered.sort(function (a, b) { return Number(favorites.has(b)) - Number(favorites.has(a)); });
     }
-    return ordered.flat();
+    return ordered;
   }
 
   function brandIcon(brand) {
@@ -582,64 +579,22 @@
   }
 
   function renderSotaPage() {
-    var directProviders = new Set([
-      'anthropic', 'ant-ling', 'cerebras', 'deepseek', 'google', 'meta', 'minimax', 'minimax-cn',
-      'mistral', 'moonshotai', 'moonshotai-cn', 'nvidia', 'openai', 'volcengine', 'xai', 'xiaomi', 'zai-api', 'zai-api-cn'
-    ]);
-    // 这些原厂入口也托管其他厂商的模型，只保留自研系列。
-    var ownModels = {
-      mistral: /^(?:mistral|mixtral|ministral|magistral|codestral|devstral|pixtral|voxtral)(?:-|$)/,
-      nvidia: /^nvidia\//,
-      volcengine: /^doubao-/
-    };
-    var regionalProviders = { 'minimax-cn': 'minimax', 'moonshotai-cn': 'moonshotai', 'zai-api-cn': 'zai-api' };
-    var groups = new Map();
-    data.models.forEach(function (model) {
-      if (!model.sota || !directProviders.has(model.p)) return;
-      if (ownModels[model.p] && !ownModels[model.p].test(model.id)) return;
-      var provider = regionalProviders[model.p] || model.p;
-      if (!groups.has(provider)) groups.set(provider, new Map());
-      var models = groups.get(provider);
-      if (!models.has(model.id) || model.p === provider) models.set(model.id, model);
-    });
-    // 原厂按量入口尚未入库时，仅用已核实的精确型号代表研发方，不展示分发商重复卡片。
-    var representatives = [
-      { provider: 'qwen', name: 'Qwen', brand: 'qwen', p: 'openrouter', id: 'qwen/qwen4-max' },
-      { provider: 'zai-api', name: 'Z.ai', brand: 'zai', p: 'zai', id: 'glm-5.4' },
-      { provider: 'tencent', name: 'Tencent', brand: 'tencent', p: 'openrouter', id: 'tencent/hy4' },
-      { provider: 'stepfun', name: 'StepFun', brand: 'stepfun', p: 'openrouter', id: 'stepfun/step-5' },
-      { provider: 'thinkingmachines', name: 'Thinking Machines Lab', brand: 'model', p: 'openrouter', id: 'thinkingmachines/inkling-2-small' },
-      { provider: 'reflection', name: 'Reflection', brand: 'model', p: 'openrouter', id: 'reflection/beam-1.0-501b-a23b' },
-      { provider: 'radixark', name: 'RadixArk', brand: 'model', p: 'openrouter', id: 'radixark/daisyrose-27b' },
-      { provider: 'cohere', name: 'Cohere', brand: 'cohere', p: 'openrouter', id: 'cohere/command-a-plus' },
-      { provider: 'ant-ling', name: 'inclusionAI', brand: 'antgroup', p: 'vercel-ai-gateway', id: 'inclusionai/ling-3.1-flash-1019' },
-      { provider: 'upstage', name: 'Upstage', brand: 'model', p: 'openrouter', id: 'upstage/solar-pro4' },
-      { provider: 'google', name: 'Google Gemini', brand: 'gemini', p: 'openrouter', id: 'google/gemini-nano-banana-3' }
-    ];
-    representatives.forEach(function (entry) {
-      var model = data.models.find(function (m) { return m.p === entry.p && m.id === entry.id && m.sota; });
-      if (!model) return;
-      if (!groups.has(entry.provider)) groups.set(entry.provider, new Map());
-      var models = groups.get(entry.provider);
-      if (!models.has(model.id)) models.set(model.id, model);
-    });
-    var entries = [];
-    groups.forEach(function (models, provider) {
-      models.forEach(function (model) { entries.push({ provider: provider, model: model }); });
-    });
+    // 同步脚本按研发方与精确版本选择一个代表入口，第三方独有的旗舰也能上榜。
+    var entries = data.models.filter(function (m) { return m.sota && m.sota.display; })
+      .map(function (model) { return { provider: model.p, model: model }; });
     entries.sort(function (a, b) {
       return (b.model.release?.date || '').localeCompare(a.model.release?.date || '');
     });
     var timeline = entries.map(function ({ provider, model }) {
       var release = model.release;
-      var representative = representatives.find(function (entry) { return entry.provider === provider; });
+      var representative = model.sota.display;
       var categories = model.sota.categories.map(function (key) { return t('sotaCategories')[key]; });
       return '<li class="sota-event"><p class="sota-release">' +
         (release ? '<a href="' + escapeHtml(release.source) + '" target="_blank" rel="noopener noreferrer"><time datetime="' +
           escapeHtml(release.date) + '">' + escapeHtml(release.date) + '</time></a>' : t('sotaPageReleaseUnknown')) +
         '</p><article class="sota-card surface-panel" data-provider="' + escapeHtml(provider) + '">' +
-        '<div class="sota-model-header"><span class="sota-provider-icon">' + brandIcon(representative ? representative.brand : PROVIDER_BRANDS[provider]) +
-        '</span><div><span class="sota-provider-name">' + escapeHtml(representative ? representative.name : providerName(provider)) + '</span>' +
+        '<div class="sota-model-header"><span class="sota-provider-icon">' + brandIcon(representative.brand) +
+        '</span><div><span class="sota-provider-name">' + escapeHtml(representative.developer) + '</span>' +
         '<h2>' + escapeHtml(model.n) + '</h2><code>' + escapeHtml(model.id) + '</code></div></div>' +
         '<div class="sota-model-meta"><span class="sota-capabilities">' + categories.map(function (category) {
           return '<span>' + escapeHtml(category) + '</span>';
@@ -715,14 +670,19 @@
     }
 
     var html = '';
-    orderProviders(data.providers.map(function (provider) { return provider.name; })).forEach(function (provider) {
+    orderProviders(data.providers.map(function (provider) { return provider.name; }), true).forEach(function (provider) {
       var items = groups.get(provider);
       if (!items) return;
       if (priceSort.direction !== 'none') items.sort(comparePrices);
+      else items.sort(function (a, b) {
+        return Number(!!b.sota) - Number(!!a.sota) ||
+          (a.sota && b.sota ? (b.release?.date || '').localeCompare(a.release?.date || '') : 0);
+      });
       html += '<tr class="models-provider-row"><th scope="rowgroup" colspan="6">' +
         '<a class="models-provider-link" href="?provider=' + encodeURIComponent(provider) + '">' +
         providerIdentity(provider) + ' ' +
-        '<span class="models-provider-count">' + t('modelsCount')(items.length) + '</span></a></th></tr>';
+        '<span class="models-provider-count">' + t('modelsCount')(items.length) + '</span></a>' +
+        sotaCount(items.filter(function (m) { return m.sota; }).length) + favoriteButton(provider) + '</th></tr>';
       for (var j = 0; j < items.length; j++) {
         var d = items[j];
         var description = lang === 'zh-CN' && d.descriptionZh ? d.descriptionZh : d.description;
@@ -1024,7 +984,9 @@
       render();
     });
 
-    els.providerFilter.addEventListener('click', function (event) {
+    els.providerFilter.addEventListener('click', toggleFavorite);
+    els.tbody.addEventListener('click', toggleFavorite);
+    function toggleFavorite(event) {
       var button = event.target.closest('[data-favorite-provider]');
       if (!button) return;
       event.stopPropagation();
@@ -1034,11 +996,12 @@
       else favoriteProviders.splice(index, 1);
       try { localStorage.setItem(FAVORITES_CACHE_KEY, JSON.stringify(favoriteProviders)); } catch (err) { /* ignore */ }
       buildProviderSelect();
-      updateProviderSummary();
-      Array.from(els.providerFilter.querySelectorAll('[data-favorite-provider]')).find(function (item) {
+      render();
+      var replacement = Array.from(event.currentTarget.querySelectorAll('[data-favorite-provider]')).find(function (item) {
         return item.dataset.favoriteProvider === provider;
-      }).focus();
-    });
+      });
+      if (replacement) replacement.focus();
+    }
 
     els.providerFilter.addEventListener('change', function (event) {
       state.providers = event.target.value === 'all' ? [] :
@@ -1268,15 +1231,27 @@
     });
   }
 
+  function favoriteButton(id) {
+    var favorite = favoriteProviders.indexOf(id) !== -1;
+    var favoriteLabel = t(favorite ? 'unfavoriteProvider' : 'favoriteProvider') + ' · ' + providerName(id);
+    return '<button class="provider-favorite" type="button" data-favorite-provider="' + escapeHtml(id) + '" aria-pressed="' + favorite + '" aria-label="' + escapeHtml(favoriteLabel) + '" title="' + escapeHtml(favoriteLabel) + '">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z"/></svg></button>';
+  }
+
+  function sotaCount(count) {
+    return count ? '<small class="provider-sota">SOTA ' + count + '</small>' : '';
+  }
+
   function buildProviderSelect() {
+    var counts = new Map();
+    data.models.forEach(function (model) {
+      if (model.sota) counts.set(model.p, (counts.get(model.p) || 0) + 1);
+    });
     var options = '<label><input type="checkbox" name="provider" value="all" checked><span data-i18n="allProviders">' + escapeHtml(t('allProviders')) + '</span></label>';
     orderProviders(data.providers.map(function (provider) { return provider.name; }), true).forEach(function (id) {
-      var favorite = favoriteProviders.indexOf(id) !== -1;
-      var favoriteLabel = t(favorite ? 'unfavoriteProvider' : 'favoriteProvider') + ' · ' + providerName(id);
       options += '<div class="provider-option"><label title="' + escapeHtml(id) + '"><input type="checkbox" name="provider" value="' + escapeHtml(id) + '">' +
-        brandIcon(PROVIDER_BRANDS[id]) + '<span>' + escapeHtml(providerName(id)) + '</span></label>' +
-        '<button class="provider-favorite" type="button" data-favorite-provider="' + escapeHtml(id) + '" aria-pressed="' + favorite + '" aria-label="' + escapeHtml(favoriteLabel) + '" title="' + escapeHtml(favoriteLabel) + '">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z"/></svg></button></div>';
+        brandIcon(PROVIDER_BRANDS[id]) + '<span>' + escapeHtml(providerName(id)) + '</span>' + sotaCount(counts.get(id)) + '</label>' +
+        favoriteButton(id) + '</div>';
     });
     els.providerFilter.querySelector('.provider-options').innerHTML = options;
   }
@@ -1311,7 +1286,7 @@
   applyI18n();
   if (isChangelog) return;
 
-  fetch('data.json')
+  fetch('data.json', { cache: 'no-cache' })
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();

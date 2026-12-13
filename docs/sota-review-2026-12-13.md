@@ -16,3 +16,74 @@
 新增 39 条发布信息，另将 2 条 GLM 日期来源从次级资料换成官方公告，日期不变。包含上述旗舰及 [Ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)、Ember 1.1 和 Mythos 5.2。各入口链接见 data.json。175 条旗舰记录精确到日，3 条 Seed 2.1 Pro 保留 2026-09，[发布公告](https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement)未确认该版本的具体日期。未核实变体不补日期。
 
 校验脚本通过。Chrome 在 1440 和 390 像素宽度分别验证英文亮色与中文暗色，均显示 27 个唯一型号，54 个 HTTPS 来源链接，日期倒序。新型号可见，三个旧旗舰均已移除，无横向溢出或控制台错误。
+
+## 同日首次多源补录
+
+上文为当天首次核对。Pi 仍为 1695 个入口，新增 44 个自动补充入口和 1 个手动核实的 Batch 入口，目录合计 1885 个入口、48 个 provider。原有 1840 个入口不变。
+
+[OpenAI 发布日志](https://developers.openai.com/api/docs/changelog)记录 12 月 11 日发布 GPT-6.3 Astra。[模型卡](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[OpenRouter](https://openrouter.ai/openai/gpt-6.3-astra) 和 [models.dev](https://models.dev/api.json) 交叉核对后，收录官方标准、Healthcare、OpenRouter 标准与 Batch。上下文 1,050,000，超过 272,000 输入 tokens 触发整次请求长上下文价格。标准档每百万 tokens 输入 $8、输出 $40、缓存读取 $0.40、30 分钟写入 $10。Batch 半价。Healthcare 为单独配置，不继承旗舰。其他平台单方记录不直接标记。
+
+新增 3 个旗舰入口、4 个发布日期。此阶段 181 个旗舰入口覆盖 43 个 provider，其中 178 个精确到日。Chrome 桌面和移动端中英文亮暗主题复测，搜索返回 4 行、3 个标记。SOTA 页 28 个唯一型号，56 个 HTTPS 链接，按发布时间倒序，GPT-6.3 Astra 仅展示一次。
+
+## 跨平台复核后的最终结果
+
+全量扫描 1897 个入口，198 个标记覆盖 46/48 个供应商，独立页展示 32 项。与 1885 条的本地基线相比新增 12 个入口、17 个标记。新增 18 条发布时间，2 个 Kimi Code 入口对齐 K3.1 Pro 能力分类。原有核实日期不会因为展示字段调整而刷新。线上核对时仍是旧目录 1840 条，OpenAI 和 Codex 都没有旗舰标记。
+
+- [OpenAI 模型卡](https://developers.openai.com/api/docs/models/gpt-6.3-astra)与[更新日志](https://developers.openai.com/api/docs/changelog)确认 Astra，新增 [Codex](https://developers.openai.com/codex/models)、[Azure](https://ai.azure.com/catalog/models/gpt-6.3-astra?publisher=openai)、[Cloudflare](https://developers.cloudflare.com/ai/models/openai/gpt-6.3-astra/)、[Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models)、[OpenCode](https://opencode.ai/docs/console/models/)、[Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html) 三个 ID、[Vercel 标准](https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra)和 [Fast](https://vercel.com/ai-gateway/models/openai/gpt-6.3-astra-fast)。同版本共 13 个已标记入口。平台规格参考 [models.dev](https://models.dev/api.json)，未确认的价格或窗口留空。可见性受套餐、区域和权限影响。
+- 11 月 4 日发布的 [GPT Image 2.6 Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) 和 [Flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) 均已入库。按精细编辑能力选择 Sunburst 为图像旗舰，保留 Flare 作为快速迭代型号。
+- [Baseten Beam](https://www.baseten.co/resources/changelog/beam-10-available-on-baseten/)、[NVIDIA BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16)、[Arrow 2](https://quiver.ai/models) 补标。榜单补齐 Arrow 2、Telos、[Mercury 3](https://www.inceptionlabs.ai/blog/introducing-mercury-3) 等仅有第三方入口的型号。[Ling 官网](https://www.ant-ling.com/en/)仍标记 3.1 Flash 为旗舰，对齐原厂、[OpenRouter](https://openrouter.ai/inclusionai/ling-3.1-flash) 和 [Vercel](https://vercel.com/ai-gateway/models/inclusionai/ling-3.1-flash)；1019 快照保留独立日期，共用榜单位置。
+- [DeepSeek 1017](https://api-docs.deepseek.com/news/news261017/) 与 [9 月版](https://openrouter.ai/deepseek/deepseek-v4.1-flash) 存在同名风险。11 个普通别名未确认指向新版，不传播标记。Cerebras 和 Groq 现有目录仅有 GPT-OSS、Qwen 3.8 等旧款，未强行补标。扫描覆盖所有入口，未逐个实测 API 可用性。
+- Chrome 1440/390 两种宽度、中英文及亮暗主题，逐入口核对目录标记与筛选，验证星标双向同步和刷新持久性、桌面 PK、两种榜单视图、发布日期排序及去重。
+
+### 各供应商 SOTA 入口数
+
+| 供应商 | 数量 |
+|---|---:|
+| amazon-bedrock | 13 |
+| ant-ling | 1 |
+| anthropic | 1 |
+| azure | 1 |
+| baseten | 4 |
+| cerebras | 0 |
+| cloudflare-ai-gateway | 4 |
+| cloudflare-workers-ai | 2 |
+| deepseek | 1 |
+| fireworks | 7 |
+| github-copilot | 5 |
+| google | 2 |
+| google-ai-ultra | 2 |
+| google-vertex | 2 |
+| groq | 0 |
+| huggingface | 9 |
+| kimi-coding | 2 |
+| meta | 1 |
+| minimax | 1 |
+| minimax-cn | 1 |
+| mistral | 3 |
+| moonshotai | 2 |
+| moonshotai-cn | 2 |
+| nvidia | 4 |
+| openai | 2 |
+| openai-codex | 1 |
+| opencode | 9 |
+| opencode-go | 10 |
+| openrouter | 32 |
+| qwen-token-plan | 4 |
+| qwen-token-plan-cn | 4 |
+| qwen-token-plan-individual | 2 |
+| qwen-token-plan-individual-cn | 2 |
+| radius | 7 |
+| together | 6 |
+| vercel-ai-gateway | 28 |
+| volcengine | 4 |
+| volcengine-agent-plan | 2 |
+| volcengine-coding-plan | 2 |
+| xai | 1 |
+| xiaomi | 2 |
+| xiaomi-token-plan-ams | 2 |
+| xiaomi-token-plan-cn | 2 |
+| xiaomi-token-plan-sgp | 2 |
+| zai | 1 |
+| zai-api | 1 |
+| zai-api-cn | 1 |
+| zai-coding-cn | 1 |

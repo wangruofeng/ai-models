@@ -2,6 +2,14 @@
 
 ## 数据来源与人工补充
 
+每次同步读取 [Pi](https://pi.dev/models)、[OpenAI 目录](https://developers.openai.com/api/docs/models/all)与[发布日志](https://developers.openai.com/api/docs/changelog)、[OpenRouter](https://openrouter.ai/api/v1/models) 和 [models.dev](https://models.dev/api.json)。按 (provider, id) 去重，同一型号在不同平台分别计价。目录统计按入口计算。12 月 13 日合并 1695 个 Pi 入口和 202 个补充入口。
+
+- Pi 提供基础分组和顺序。OpenAI 目录或发布日志确认 ID、models.dev 提供同平台上下文与报价时，可补入文本输出型号。发布日志覆盖部分未进入模型目录的配置。官方 ID 只证明身份，价格仍需核对模型卡。
+- OpenRouter 每 token 价格乘以一百万，与 models.dev 的同平台上下文、输入和输出价格一致才自动补入。缓存以平台为准，差异记入清单。若 models.dev 暂无该入口，允许 OpenAI 官方精确 ID 与 OpenRouter 交叉核实该分发入口，不把平台价格复制给原厂。
+- 仅有单方记录、价格冲突、特殊输出类型等情况进入核对清单。其他同名 provider 的 models.dev 差异仅提示。来源之间可能共享上游，交叉比对不能代替厂商核实。必要来源请求失败或结构异常时停止写入。
+- `source` 用于链接补充条目，`catalogSources` 记录自动补充依据。Pi 后续补录同一入口时只计一次，保留既有补充信息并报告差异。自动补充的历史入口若暂时失去佐证则保留待查。已核实价格、旗舰和价格条件需要人工复核后再变更。
+- 每次写入检查本地 `reference/catalog-review.json`。added 和 new_pi 是新增候选，review 是需人工检查的来源记录，conflicts 列出数值差异，retained 标识失去佐证的自动补充。差异可能来自套餐、缓存缺失或计价档位。确认新旗舰时同步发布日与 SOTA，单独核对官网公告和近期榜单。
+
 Gemini 4 Neon 尚未被本次 Pi 快照收录，已根据 [Google 2026-11-18 官方公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)补充到 Google 分组（`gemini-4-neon`）：上下文 100 万 tokens，输入／输出／缓存读取分别为 $3／$15／$0.15 每百万 tokens；缓存写入价格未公布，保留 `null`。核对日期为 2026-11-19。
 
 - 每个模型包含：显示名、model ID、上下文窗口、输入/输出/缓存读写价格（$/M tokens）
@@ -70,17 +78,19 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 SOTA 表示各研发厂商在相应能力方向的当前旗舰。以官方说明为准，用 [AIHOT](https://aihot.news/leaderboard) 发现候选。未标记可能表示尚未核实、型号缺失或映射不明。目录同步按精确的 provider 和 ID 保留标记，不自动继承到新版本、动态别名或加速变体。
 
-目录共 1840 个入口、48 个 provider，其中 178 个入口具有 `sota` 标记，覆盖 42 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
+目录共 1897 个入口、48 个 provider，其中 198 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
 
-MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 尚未入库，已撤下 6.2 Astra 标记。独立页读取 data.json，按自研系列、地区和精确第三方映射去重，展示 27 个型号。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
+MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 已接替 6.2 Astra，Healthcare 单独收录，不继承旗舰标记。独立页读取 data.json，按自研系列、地区和精确第三方映射去重，展示 32 个型号。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
 
-SOTA 与 PK 共用 `release.date` 和 `release.source`。178 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
+SOTA 与 PK 共用 `release.date` 和 `release.source`。198 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
+
+[跨平台映射](../scripts/sota-groups.json)按已核实的研发方、版本和能力分组。每次目录更新均执行 [一致性检查](../scripts/sota_audit.py)，按精确入口补齐已知漏标，同组日期或能力冲突时停止并核查来源。原厂优先，缺失时按核实顺序选取第三方。每组代表入口写入 `sota.display`，独立页只展示这些入口。不同快照可通过 listedWith 共用一个榜单位置，保留各自发布日期。未经确认的同名入口列入 review。
 
 SOTA 页标题右侧的图标可一键切换时间线卡片与紧凑列表，默认使用时间线；视图偏好保存在浏览器本地，刷新和切换语言后保留。列表保留研发方、模型名称、发布日期、能力与官方来源。
 
-## GPT 生图模型（2026-10-18 核对）
+## GPT 生图模型（2026-12-13 补充 2.6）
 
-OpenAI 分组收录 10 个 GPT 生图型号，包含通用别名及带日期的固定快照。价格单位为美元／100 万 tokens，采用标准 API 单价，不是每张图片价格，也不是 Batch 折扣价。
+OpenAI 分组收录 12 个 GPT 生图型号，包含通用别名及带日期的固定快照。价格单位为美元／100 万 tokens，采用标准 API 单价，不是每张图片价格，也不是 Batch 折扣价。
 
 | 模型 | 文本输入 | 图片输入 | 图片输出 | 缓存文本输入 | 缓存图片输入 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -90,6 +100,7 @@ OpenAI 分组收录 10 个 GPT 生图型号，包含通用别名及带日期的�
 | gpt-image-2、gpt-image-2-2026-04-21 | 5 | 8 | 30 | 1.25 | 2 |
 | gpt-image-2.5-flare、gpt-image-2.5-flare-2026-09-08 | 5 | 8 | 30 | 1.25 | 2 |
 | gpt-image-2.5-sunburst、gpt-image-2.5-sunburst-2026-09-08 | 5 | 8 | 30 | 1.25 | 2 |
+| gpt-image-2.6-flare、gpt-image-2.6-sunburst | 5 | 8 | 30 | 1.25 | 2 |
 
 - Flare 侧重速度，适合日常生图和试构图；Sunburst 侧重质量与编辑控制，适合最终成图及细修。两者 token 单价相同，但每张图的 token 消耗可能不同。
 - 带日期的名称用于锁定版本，不代表比通用别名更高级。Image 1、Mini、1.5 与 chatgpt-image-latest 的官方模型页已标记弃用。

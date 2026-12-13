@@ -1,6 +1,6 @@
 # AI 模型目录
 
-基于 Pi 的 AI 模型与价格目录，可按供应商和上下文筛选、比较价格、查看 SOTA 旗舰和复制 API 接入地址。
+合并 Pi、厂商官方资料、OpenRouter 和 models.dev 的 AI 模型与价格目录，可按供应商和上下文筛选、比较价格、查看 SOTA 旗舰和复制 API 接入地址。
 
 [打开站点](https://ai-models.wangruofeng007.com/) · [更新日志](https://ai-models.wangruofeng007.com/changelog.html)
 
@@ -15,7 +15,7 @@ npm run dev
 
 ## 数据
 
-最近同步：2026-12-13。pi.dev/models 源站共 1695 个模型，另保留 145 个官方补充条目，合计 1840 个模型、48 个 provider。
+最近同步：2026-12-13。pi.dev/models 源站共 1695 个模型，另合并 202 个多源补充条目，合计 1897 个模型、48 个 provider。
 
 ## 文档
 

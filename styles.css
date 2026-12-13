@@ -747,7 +747,7 @@ button {
 .provider-favorite:focus-visible { outline: 1.5px solid var(--thead-text); outline-offset: -2px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .provider-favorite { opacity: 0; pointer-events: none; }
+  .provider-favorite { opacity: .65; }
   .provider-favorite[aria-pressed="true"],
   .provider-option:hover .provider-favorite,
   .provider-option:focus-within .provider-favorite {
@@ -1095,3 +1095,21 @@ body.pk-mode .models-model-col ~ td { cursor: pointer; }
 #pk-toggle:hover::after { opacity: 1; }
 
 .nav-project-name, .nav-project-name:hover { text-decoration: none; }
+
+/* 收藏按供应商存储，SOTA 数按实际入口统计。 */
+.provider-sota {
+  display: inline-block;
+  flex: none;
+  margin-inline-start: 6px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  font: 500 10px/1.5 var(--mono);
+  color: var(--text-2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.provider-option .provider-sota { margin-inline-start: auto; }
+.models-provider-row .provider-favorite { vertical-align: middle; }
+.models-provider-row:hover .provider-favorite,
+.models-provider-row:focus-within .provider-favorite { opacity: 1; pointer-events: auto; }

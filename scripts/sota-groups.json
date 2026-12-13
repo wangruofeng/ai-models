@@ -1,0 +1,399 @@
+{
+  "Anthropic": {
+    "developer": "Anthropic",
+    "brand": "anthropic",
+    "entries": [
+      "anthropic claude-fable-5-2",
+      "openrouter anthropic/claude-fable-5.2",
+      "openrouter anthropic/claude-fable-5.2:batch",
+      "vercel-ai-gateway anthropic/claude-fable-5.2",
+      "vercel-ai-gateway anthropic/claude-fable-5.2-batch",
+      "amazon-bedrock anthropic.claude-fable-5-2",
+      "amazon-bedrock global.anthropic.claude-fable-5-2",
+      "amazon-bedrock us.anthropic.claude-fable-5-2",
+      "cloudflare-ai-gateway claude-fable-5-2",
+      "github-copilot claude-fable-5.2",
+      "opencode claude-fable-5-2",
+      "radius claude-fable-5-2"
+    ]
+  },
+  "ByteDance": {
+    "developer": "ByteDance",
+    "brand": "volcengine",
+    "entries": [
+      "volcengine doubao-seed-2-1-pro-260915",
+      "volcengine-coding-plan doubao-seed-2.1-pro",
+      "volcengine-agent-plan doubao-seed-2.1-pro"
+    ]
+  },
+  "ByteDance Image": {
+    "developer": "ByteDance",
+    "brand": "volcengine",
+    "entries": [
+      "volcengine doubao-seedream-5-5-261028"
+    ]
+  },
+  "Cohere": {
+    "developer": "Cohere",
+    "brand": "model",
+    "entries": [
+      "openrouter cohere/command-a-plus",
+      "huggingface coherelabs/command-a-plus-05-2026-bf16"
+    ]
+  },
+  "DeepSeek": {
+    "developer": "DeepSeek",
+    "brand": "deepseek",
+    "entries": [
+      "deepseek deepseek-flash",
+      "openrouter deepseek/deepseek-v4.1-flash-1017",
+      "openrouter deepseek/deepseek-v4.1-flash-1017:batch",
+      "vercel-ai-gateway deepseek/deepseek-v4.1-flash-1017",
+      "baseten deepseek-ai/deepseek-v4.1-flash-1017",
+      "cloudflare-ai-gateway workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "cloudflare-workers-ai @cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "fireworks accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "fireworks accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+      "huggingface deepseek-ai/deepseek-v4.1-flash-1017",
+      "opencode deepseek-v4.1-flash",
+      "opencode-go deepseek-v4.1-flash",
+      "qwen-token-plan deepseek-v4.1-flash-1017",
+      "qwen-token-plan-cn deepseek-v4.1-flash-1017",
+      "qwen-token-plan-individual deepseek-v4.1-flash-1017",
+      "qwen-token-plan-individual-cn deepseek-v4.1-flash-1017",
+      "together deepseek-ai/deepseek-v4.1-flash-1017",
+      "mistral deepseek-v4-1-flash-1017",
+      "volcengine deepseek-v4-1-flash-261017"
+    ]
+  },
+  "Google Carbon": {
+    "developer": "Google Gemini",
+    "brand": "gemini",
+    "entries": [
+      "google gemini-4-carbon",
+      "openrouter google/gemini-4-carbon",
+      "openrouter google/gemini-4-carbon:batch",
+      "vercel-ai-gateway google/gemini-4-carbon",
+      "github-copilot gemini-4-carbon",
+      "google-ai-ultra gemini-4-carbon",
+      "google-vertex gemini-4-carbon",
+      "opencode gemini-4-carbon",
+      "radius gemini-4-carbon"
+    ]
+  },
+  "Google Gemini": {
+    "developer": "Google Gemini",
+    "brand": "gemini",
+    "entries": [
+      "openrouter google/gemini-nano-banana-3"
+    ]
+  },
+  "Google Neon": {
+    "developer": "Google Gemini",
+    "brand": "gemini",
+    "entries": [
+      "google gemini-4-neon",
+      "openrouter google/gemini-4-neon",
+      "openrouter google/gemini-4-neon:batch",
+      "vercel-ai-gateway google/gemini-4-neon",
+      "github-copilot gemini-4-neon",
+      "google-ai-ultra gemini-4-neon",
+      "google-vertex gemini-4-neon",
+      "opencode gemini-4-neon",
+      "radius gemini-4-neon"
+    ]
+  },
+  "Inception": {
+    "developer": "Inception",
+    "brand": "model",
+    "entries": [
+      "vercel-ai-gateway inception/mercury-3"
+    ]
+  },
+  "Kimi": {
+    "developer": "Kimi",
+    "brand": "moonshot",
+    "entries": [
+      "moonshotai kimi-k3.1-pro",
+      "moonshotai-cn kimi-k3.1-pro",
+      "opencode kimi-k3.1-pro",
+      "opencode-go kimi-k3.1-pro",
+      "qwen-token-plan kimi-k3.1-pro",
+      "qwen-token-plan-cn kimi-k3.1-pro",
+      "radius kimi-k3.1-pro",
+      "volcengine-coding-plan kimi-k3.1-pro",
+      "volcengine-agent-plan kimi-k3.1-pro",
+      "moonshotai kimi-k3.1-pro-highspeed",
+      "openrouter moonshotai/kimi-k3.1-pro",
+      "openrouter moonshotai/kimi-k3.1-pro:batch",
+      "vercel-ai-gateway moonshotai/kimi-k3.1-pro",
+      "vercel-ai-gateway moonshotai/kimi-k3.1-pro-highspeed",
+      "amazon-bedrock global.moonshotai.kimi-k3.1",
+      "amazon-bedrock in.moonshotai.kimi-k3.1",
+      "amazon-bedrock us.moonshotai.kimi-k3.1",
+      "baseten moonshotai/kimi-k3.1-pro",
+      "fireworks accounts/fireworks/models/kimi-k3p1-pro",
+      "fireworks accounts/fireworks/routers/kimi-k3p1-pro-us",
+      "huggingface moonshotai/kimi-k3.1-pro",
+      "kimi-coding k3.1-pro",
+      "kimi-coding k3.1-pro-highspeed",
+      "moonshotai-cn kimi-k3.1-pro-highspeed",
+      "together moonshotai/kimi-k3.1-pro",
+      "nvidia moonshotai/kimi-k3.1-pro",
+      "volcengine kimi-k3-1-pro-261024"
+    ]
+  },
+  "Meituan": {
+    "developer": "Meituan",
+    "brand": "model",
+    "entries": [
+      "vercel-ai-gateway meituan/longcat-2.5",
+      "opencode-go longcat-2.5"
+    ]
+  },
+  "Meta": {
+    "developer": "Meta",
+    "brand": "meta",
+    "entries": [
+      "meta muse-wonder-1.0",
+      "openrouter meta/muse-wonder",
+      "vercel-ai-gateway meta/muse-wonder-1.0",
+      "opencode muse-wonder-1.0"
+    ]
+  },
+  "MiniMax": {
+    "developer": "MiniMax",
+    "brand": "minimax",
+    "entries": [
+      "minimax minimax-m4",
+      "openrouter minimax/minimax-m4",
+      "vercel-ai-gateway minimax/minimax-m4",
+      "minimax-cn minimax-m4",
+      "opencode-go minimax-m4"
+    ]
+  },
+  "Mistral": {
+    "developer": "Mistral",
+    "brand": "mistral",
+    "entries": [
+      "mistral mistral-large-4",
+      "openrouter mistralai/mistral-large-4-0",
+      "vercel-ai-gateway mistral/mistral-large-4",
+      "huggingface mistralai/mistral-large-4-1t-a52b",
+      "opencode mistral-large-4",
+      "radius mistral-large-4",
+      "nvidia mistralai/mistral-large-4-1t-a52b"
+    ]
+  },
+  "NVIDIA": {
+    "developer": "NVIDIA",
+    "brand": "nvidia",
+    "entries": [
+      "nvidia nvidia/nemotron-3-ultra-550b-a55b",
+      "openrouter nvidia/nemotron-3-ultra-550b-a55b",
+      "openrouter nvidia/nemotron-3-ultra-550b-a55b:free",
+      "vercel-ai-gateway nvidia/nemotron-3-ultra-550b-a55b",
+      "fireworks accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+      "huggingface nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16"
+    ]
+  },
+  "OpenAI": {
+    "developer": "OpenAI",
+    "brand": "openai",
+    "entries": [
+      "openai gpt-6.3-astra",
+      "openrouter openai/gpt-6.3-astra",
+      "openrouter openai/gpt-6.3-astra:batch",
+      "vercel-ai-gateway openai/gpt-6.3-astra",
+      "vercel-ai-gateway openai/gpt-6.3-astra-fast",
+      "amazon-bedrock openai.gpt-6.3-astra",
+      "amazon-bedrock global.openai.gpt-6.3-astra",
+      "amazon-bedrock us.openai.gpt-6.3-astra",
+      "azure gpt-6.3-astra",
+      "cloudflare-ai-gateway gpt-6.3-astra",
+      "github-copilot gpt-6.3-astra",
+      "openai-codex gpt-6.3-astra",
+      "opencode gpt-6.3-astra"
+    ]
+  },
+  "OpenAI Image": {
+    "developer": "OpenAI",
+    "brand": "openai",
+    "entries": [
+      "openai gpt-image-2.6-sunburst"
+    ]
+  },
+  "QuiverAI": {
+    "developer": "QuiverAI",
+    "brand": "model",
+    "entries": [
+      "vercel-ai-gateway quiverai/arrow-2"
+    ]
+  },
+  "QuiverAI Telos": {
+    "developer": "QuiverAI",
+    "brand": "model",
+    "entries": [
+      "vercel-ai-gateway quiverai/arrow-2-telos"
+    ]
+  },
+  "Qwen": {
+    "developer": "Qwen",
+    "brand": "qwen",
+    "entries": [
+      "openrouter qwen/qwen4-max",
+      "vercel-ai-gateway alibaba/qwen4-max",
+      "fireworks accounts/fireworks/models/qwen4-max",
+      "opencode-go qwen4-max",
+      "qwen-token-plan qwen4-max",
+      "qwen-token-plan-cn qwen4-max",
+      "qwen-token-plan-individual qwen4-max",
+      "qwen-token-plan-individual-cn qwen4-max",
+      "together qwen/qwen4-max"
+    ]
+  },
+  "RadixArk": {
+    "developer": "RadixArk",
+    "brand": "model",
+    "entries": [
+      "openrouter radixark/daisyrose-27b",
+      "huggingface radixark/daisyrose-27b"
+    ]
+  },
+  "Reflection": {
+    "developer": "Reflection",
+    "brand": "model",
+    "entries": [
+      "openrouter reflection/beam-1.0-501b-a23b",
+      "vercel-ai-gateway reflection/beam",
+      "baseten reflection/beam-1.0",
+      "huggingface reflection/beam-1.0-501b-a23b"
+    ]
+  },
+  "StepFun": {
+    "developer": "StepFun",
+    "brand": "model",
+    "entries": [
+      "openrouter stepfun/step-5",
+      "vercel-ai-gateway stepfun/step-5",
+      "opencode-go step-5",
+      "together stepfun-ai/step-5"
+    ]
+  },
+  "Tencent": {
+    "developer": "Tencent",
+    "brand": "model",
+    "entries": [
+      "openrouter tencent/hy4",
+      "vercel-ai-gateway tencent/hy4",
+      "huggingface tencent/hy4",
+      "opencode-go hy4",
+      "together tencent/hy4"
+    ]
+  },
+  "Thinking Machines Lab": {
+    "developer": "Thinking Machines Lab",
+    "brand": "model",
+    "entries": [
+      "openrouter thinkingmachines/inkling-2-small",
+      "vercel-ai-gateway thinkingmachines/inkling-2-small",
+      "cloudflare-ai-gateway workers-ai/@cf/thinkingmachines/inkling-2-small",
+      "cloudflare-workers-ai @cf/thinkingmachines/inkling-2-small",
+      "fireworks accounts/fireworks/models/inkling-2-small",
+      "huggingface thinkingmachines/inkling-2-small",
+      "together thinkingmachines/inkling-2-small",
+      "nvidia thinkingmachines/inkling-2-small"
+    ]
+  },
+  "Upstage": {
+    "developer": "Upstage",
+    "brand": "model",
+    "entries": [
+      "openrouter upstage/solar-pro4"
+    ]
+  },
+  "Xiaomi": {
+    "developer": "Xiaomi",
+    "brand": "xiaomi",
+    "entries": [
+      "xiaomi mimo-v2.6-pro",
+      "openrouter xiaomi/mimo-v2.6-pro",
+      "vercel-ai-gateway xiaomi/mimo-v2.6-pro",
+      "opencode-go mimo-v2.6-pro",
+      "xiaomi-token-plan-ams mimo-v2.6-pro",
+      "xiaomi-token-plan-cn mimo-v2.6-pro",
+      "xiaomi-token-plan-sgp mimo-v2.6-pro"
+    ]
+  },
+  "Xiaomi UltraSpeed": {
+    "developer": "Xiaomi",
+    "brand": "xiaomi",
+    "entries": [
+      "xiaomi mimo-v2.6-pro-ultraspeed",
+      "openrouter xiaomi/mimo-v2.6-pro-ultraspeed",
+      "vercel-ai-gateway xiaomi/mimo-v2.6-pro-ultraspeed",
+      "xiaomi-token-plan-ams mimo-v2.6-pro-ultraspeed",
+      "xiaomi-token-plan-cn mimo-v2.6-pro-ultraspeed",
+      "xiaomi-token-plan-sgp mimo-v2.6-pro-ultraspeed"
+    ]
+  },
+  "Z.ai": {
+    "developer": "Z.ai",
+    "brand": "zai",
+    "entries": [
+      "zai glm-5.4",
+      "openrouter z-ai/glm-5.4",
+      "vercel-ai-gateway zai/glm-5.4",
+      "amazon-bedrock global.zai.glm-5.4",
+      "amazon-bedrock us.zai.glm-5.4",
+      "baseten zai-org/glm-5.4",
+      "opencode-go glm-5.4",
+      "qwen-token-plan glm-5.4",
+      "qwen-token-plan-cn glm-5.4",
+      "radius glm-5.4",
+      "zai-coding-cn glm-5.4",
+      "mistral zai-glm-5-4"
+    ]
+  },
+  "Z.ai Image": {
+    "developer": "Z.ai",
+    "brand": "zai",
+    "entries": [
+      "zai-api glm-image",
+      "zai-api-cn glm-image"
+    ]
+  },
+  "inclusionAI": {
+    "developer": "inclusionAI",
+    "brand": "antgroup",
+    "entries": [
+      "ant-ling ling-3.1-flash",
+      "openrouter inclusionai/ling-3.1-flash",
+      "vercel-ai-gateway inclusionai/ling-3.1-flash"
+    ]
+  },
+  "inclusionAI 1019": {
+    "developer": "inclusionAI",
+    "brand": "antgroup",
+    "entries": [
+      "vercel-ai-gateway inclusionai/ling-3.1-flash-1019"
+    ],
+    "listedWith": "inclusionAI"
+  },
+  "xAI": {
+    "developer": "xAI",
+    "brand": "xai",
+    "entries": [
+      "xai grok-4.7",
+      "openrouter x-ai/grok-4.7",
+      "openrouter x-ai/grok-4.7:batch",
+      "vercel-ai-gateway spacexai/grok-4.7",
+      "amazon-bedrock global.xai.grok-4.7",
+      "amazon-bedrock us.xai.grok-4.7",
+      "github-copilot grok-4.7",
+      "opencode grok-4.7",
+      "opencode-go grok-4.7",
+      "radius grok-4.7"
+    ]
+  }
+}

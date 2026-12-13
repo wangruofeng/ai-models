@@ -58,7 +58,9 @@ def validate(before, after, date):
             source = urlparse(s.get('source', ''))
             if source.scheme != 'https' or not source.netloc:
                 raise ValueError(f'来源 URL 无效：{key}')
-            if a.get('sota') != s and verified != date:
+            # 榜单代表的切换不等于重新核实型号。其余字段仍须严格核对日期。
+            previous = {k: v for k, v in a.get('sota', {}).items() if k != 'display'}
+            if previous != {k: v for k, v in s.items() if k != 'display'} and verified != date:
                 raise ValueError(f'变更标记须填写本轮日期：{key}')
             if not b.get('release'):
                 release_missing += 1
@@ -83,6 +85,13 @@ def main():
                           json.loads(args.after.read_text()), args.date)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.exit(1, f'校验失败：{exc}\n')
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'scripts'))
+    from sota_audit import reconcile
+    audit = reconcile(json.loads(args.after.read_text())['models'])
+    if audit['changed']:
+        parser.exit(1, '榜单或跨平台标记缺失：' + str(audit['changed']))
+    result['displayed'] = audit['groups']
     print(json.dumps(result, ensure_ascii=False))
 
 
