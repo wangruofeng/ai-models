@@ -1,5 +1,65 @@
 [
   {
+    "p": "azure",
+    "id": "gpt-5",
+    "n": "GPT-5",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "azure",
+    "id": "gpt-5-mini",
+    "n": "GPT-5 Mini",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "azure",
+    "id": "gpt-5-nano",
+    "n": "GPT-5 Nano",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "azure",
+    "id": "gpt-5-pro",
+    "n": "GPT-5 Pro",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://openai.com/index/introducing-gpt-5/"
+    }
+  },
+  {
+    "p": "azure",
+    "id": "o3",
+    "n": "o3",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "azure",
+    "id": "o3-pro",
+    "n": "o3-pro",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-06-10",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
     "p": "baseten",
     "id": "nvidia/nvidia-nemotron-3-ultra-550b-a55b",
     "n": "Nemotron 3 Ultra",
@@ -27,6 +87,66 @@
     "release": {
       "date": "2026-08-12",
       "source": "https://docs.x.ai/developers/release-notes"
+    }
+  },
+  {
+    "p": "openai",
+    "id": "gpt-5",
+    "n": "GPT-5",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "openai",
+    "id": "gpt-5-mini",
+    "n": "GPT-5 Mini",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "openai",
+    "id": "gpt-5-nano",
+    "n": "GPT-5 Nano",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "openai",
+    "id": "gpt-5-pro",
+    "n": "GPT-5 Pro",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://openai.com/index/introducing-gpt-5/"
+    }
+  },
+  {
+    "p": "openai",
+    "id": "o3",
+    "n": "o3",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "openai",
+    "id": "o3-pro",
+    "n": "o3-pro",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-06-10",
+      "source": "https://developers.openai.com/api/docs/changelog"
     }
   },
   {
@@ -117,6 +237,137 @@
     "release": {
       "date": "2026-10-16",
       "source": "https://reflection.ai/blog/beam-is-available"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-batch",
+    "n": "GPT-5 (Batch)",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-fast",
+    "n": "GPT-5 (Fast)",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-mini-batch",
+    "n": "GPT-5 mini (Batch)",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-mini-fast",
+    "n": "GPT-5 mini (Fast)",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-nano-batch",
+    "n": "GPT-5 nano (Batch)",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-pro",
+    "n": "GPT-5 pro",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://openai.com/index/introducing-gpt-5/"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/gpt-5-pro-batch",
+    "n": "GPT-5 pro (Batch)",
+    "ctx": 400000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://openai.com/index/introducing-gpt-5/"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/o3",
+    "n": "o3",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/o3-fast",
+    "n": "o3 (Fast)",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/o3-pro",
+    "n": "o3 Pro",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-06-10",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "zai",
+    "id": "glm-4.7",
+    "n": "GLM-4.7",
+    "ctx": 202752,
+    "release": {
+      "date": "2025-12-22",
+      "source": "https://docs.z.ai/release-notes/new-released"
+    }
+  },
+  {
+    "p": "zai",
+    "id": "glm-5-turbo",
+    "n": "GLM-5-Turbo",
+    "ctx": 202752,
+    "release": {
+      "date": "2026-03-15",
+      "source": "https://artificialanalysis.ai/leaderboards/models",
+      "sourceType": "secondary"
+    }
+  },
+  {
+    "p": "zai",
+    "id": "glm-5.2",
+    "n": "GLM-5.2",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-06-16",
+      "source": "https://docs.z.ai/release-notes/new-released"
     }
   }
 ]
