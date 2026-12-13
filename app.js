@@ -43,7 +43,10 @@ function mountCatalog(scope) {
           </a>
         </span>
       </div>`;
-    siteFooter.insertAdjacentHTML('afterend', `
+  }
+  const backToTopAnchor = siteFooter || sotaList?.closest('main');
+  if (backToTopAnchor) {
+    backToTopAnchor.insertAdjacentHTML('afterend', `
       <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-i18n-aria="backToTop" data-i18n-title="backToTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4.6M5.6 11.2 12 4.6l6.4 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
   }
   var githubLink = document.getElementById('footer-github');
@@ -631,7 +634,10 @@ function mountCatalog(scope) {
   function initSotaFilters() {
     const picker = $('sota-developer');
     const names = new Set(data.models.filter(m => m.sota?.display).map(m => m.sota.display.developer));
+    const spareArt = ['helix', 'turbine', 'magnet', 'heart', 'hourglass', 'processor']
+      .filter(art => !Array.from(sotaArtwork.values()).includes(art));
     for (const name of [...names].sort((a, b) => a.localeCompare(b, 'en'))) {
+      if (!sotaArtwork.has(name) && spareArt.length) sotaArtwork.set(name, spareArt.shift());
       picker.add(new Option(name, name));
     }
     const params = new URLSearchParams(location.search);
@@ -674,12 +680,22 @@ function mountCatalog(scope) {
 
   // 同一开发方在不同筛选、排序下使用固定装置和配色。
   const sotaArtwork = new Map(Object.entries({
-    OpenAI: ['gyro'], 'Google Gemini': ['prism'], MiniMax: ['pulse'], 'Z.ai': ['matrix'],
-    Anthropic: ['amber'], DeepSeek: ['quantum'], Meta: ['infinity'], xAI: ['singularity'],
-    Qwen: ['octahedron'], NVIDIA: ['circuit'], Mistral: ['knot'], StepFun: ['layers'],
-    ByteDance: ['ribbon'], Kimi: ['iris'], Meituan: ['gold'], Cohere: ['star'],
-    Tencent: ['matrix', 38], Xiaomi: ['pulse', 35], inclusionAI: ['octahedron', -70],
+    OpenAI: 'gyro', 'Google Gemini': 'prism', MiniMax: 'pulse', 'Z.ai': 'matrix',
+    Anthropic: 'amber', DeepSeek: 'quantum', Meta: 'infinity', xAI: 'singularity',
+    Qwen: 'octahedron', NVIDIA: 'circuit', Mistral: 'knot', StepFun: 'layers',
+    ByteDance: 'ribbon', Kimi: 'iris', Meituan: 'gold', Cohere: 'star',
+    Tencent: 'honeycomb', Xiaomi: 'battery', inclusionAI: 'lotus',
   }));
+
+  // 有上下方向的装置仅小幅摆动，环形装置可以连续旋转。
+  const rotatingArt = new Set(['gyro', 'pulse', 'quantum', 'knot', 'iris', 'star', 'turbine', 'honeycomb']);
+  const artObserver = sotaList && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting);
+  }) : null;
+  if (artObserver) {
+    artObserver.observe(document.querySelector('.lab-landscape img'));
+    signal.addEventListener('abort', () => artObserver.disconnect(), { once: true });
+  }
 
   function renderSotaPage() {
     if (!data) return;
@@ -700,11 +716,11 @@ function mountCatalog(scope) {
     if (order === 'developer') entries.sort((a, b) => a.sota.display.developer.localeCompare(b.sota.display.developer, lang));
     const cards = entries.map(m => {
       const { release, sota, id } = m;
-      const [art, shift = 0] = sotaArtwork.get(sota.display.developer) || ['gyro'];
+      const art = sotaArtwork.get(sota.display.developer);
       const date = release ? `<a href="${escapeHtml(release.source)}" target="_blank" rel="noopener noreferrer"><time datetime="${escapeHtml(release.date)}">${escapeHtml(release.date)}</time></a>` : t('sotaPageReleaseUnknown');
       const info = t('sotaDetail')(sota.categories.map(key => t('sotaCategories')[key]).join(' / '), sota.verifiedAt);
       return `<li class="sota-event"><article class="sota-card" data-provider="${escapeHtml(m.p)}">
-        <img class="form" alt="" loading="lazy" decoding="async" src="assets/lab/${art}.webp" style="--shift:${shift}deg">
+        ${art ? `<img class="form${rotatingArt.has(art) ? ' rotating' : ''}" alt="" loading="lazy" decoding="async" src="assets/lab/${art}.webp">` : ''}
         <header>${brandIcon(modelBrand(m) || sota.display.brand)} ${escapeHtml(sota.display.developer)}${date}</header>
         <div class="sota-main"><h2><a href="index.html?model=${encodeURIComponent(id)}" title="${escapeHtml(id)}">${modelTitle(m)}</a></h2>
           <code>${escapeHtml(id)}</code><div class="sota-capabilities">${capabilities(m)}</div>
@@ -713,7 +729,9 @@ function mountCatalog(scope) {
           <a href="${escapeHtml(sota.source)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(info)}">${t('sotaPageSource')}</a></footer>
       </article></li>`;
     });
+    if (artObserver) sotaList.querySelectorAll('.form').forEach(img => artObserver.unobserve(img));
     sotaList.innerHTML = cards.length ? '<ol class="sota-cards">' + cards.join('') + '</ol>' : '<p>' + t('sotaPageEmpty') + '</p>';
+    if (artObserver) sotaList.querySelectorAll('.form').forEach(img => artObserver.observe(img));
   }
 
   /* ---------- 渲染 ---------- */

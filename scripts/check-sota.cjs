@@ -157,6 +157,17 @@ async function check(browser, width, lang, theme) {
   const verified = await p.locator('#verified time').textContent();
   await p.click('.sidebar [data-route="sota"]');
   await p.waitForSelector('.sota-card');
+  const artwork = new Map();
+  for (const [id, src] of await p.locator('.sota-card').evaluateAll(items =>
+    items.map(el => [el.querySelector('code').textContent, el.querySelector('img.form')?.src]))) {
+    const developer = cards.find(m => m.id === id).sota.display.developer;
+    assert.ok(src, developer + ' 缺少装置插画');
+    if (artwork.has(developer)) assert.equal(src, artwork.get(developer));
+    artwork.set(developer, src);
+  }
+  assert.equal(new Set(artwork.values()).size, artwork.size, '不同研发方不能共用装置插画');
+  assert.equal(await p.locator('.site-footer').count(), 0);
+  assert.equal(await p.locator('#back-to-top').count(), 1);
   assert.equal(await p.locator('html').getAttribute('data-theme'),theme);
   assert.equal(await p.locator('#current-view').textContent(),lang === 'zh-CN' ? 'SOTA 榜单' : 'SOTA');
   assert.equal(await p.locator('.breadcrumb').isVisible(),!mobileNav);
