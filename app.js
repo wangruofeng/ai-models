@@ -376,6 +376,7 @@ function mountCatalog(scope) {
     updateSotaView();
     if (sotaList) return;
     updatePKToggle();
+    document.querySelector('#task-filter summary').textContent = taxonomy.label('tasks');
     els.nameFilter.placeholder = t('filterPlaceholder');
     document.getElementById('provider-search').placeholder = t('apiSearchPlaceholder');
     document.getElementById('api-search').placeholder = t('apiSearchPlaceholder');

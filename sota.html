@@ -7,6 +7,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOTA models · Model Catalog</title>
+  <script>
+    // 首次绘制前确定语言和主题，不等待页面脚本或目录数据。
+    (() => {
+      const root = document.documentElement;
+      let lang, theme;
+      try {
+        lang = localStorage.getItem('pi-lang');
+        theme = localStorage.getItem('pi-theme');
+      } catch {}
+      root.lang = ['zh-CN', 'en'].includes(lang) ? lang : (/^zh/i.test(navigator.language) ? 'zh-CN' : 'en');
+      if (root.lang === 'zh-CN') document.title = 'SOTA 榜单 · 模型图鉴';
+      root.dataset.theme = ['light', 'dark'].includes(theme) ? theme :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
   <meta name="description" content="Flagship models by developer, newest first.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
@@ -27,19 +42,6 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="dropdown.css">
   <link rel="stylesheet" href="sota.css">
-  <script>
-    // 尽早应用主题与语言，避免闪烁
-    (function () {
-      try {
-        var t = localStorage.getItem('pi-theme');
-        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
-        var lang = localStorage.getItem('pi-lang');
-        if (!lang) lang = /^zh\b|zh-/i.test(navigator.language || '') ? 'zh-CN' : 'en';
-        document.documentElement.lang = lang === 'zh-CN' ? 'zh-CN' : 'en';
-      } catch (e) { /* ignore */ }
-    })();
-  </script>
 </head>
 <body>
   <nav class="sticky-nav" data-page="sota" id="page-top"></nav>
@@ -53,7 +55,7 @@
         <img class="night" data-src="assets/moon-ridge.webp" alt="">
       </div>
       <div class="content-shell">
-        <h1 data-i18n="sotaPage">SOTA models</h1>
+        <h1 data-i18n="sotaPage"><span lang="zh-CN">SOTA 榜单</span><span lang="en">SOTA models</span></h1>
         <div class="lab-summary">
           <span><b id="lab-count">—</b> <span data-i18n="flagships"></span></span>
           <span><b id="developer-count">—</b> <span data-i18n="developers"></span></span>
@@ -81,7 +83,7 @@
           </button>
         </div>
       </div>
-      <div id="sota-models"><p role="status" data-i18n="sotaPageLoading">Loading models…</p></div>
+      <div id="sota-models"><p role="status" data-i18n="sotaPageLoading"><span lang="zh-CN">正在读取模型…</span><span lang="en">Loading models…</span></p></div>
     </div>
   </main>
   <footer class="site-footer"></footer>

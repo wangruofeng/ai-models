@@ -7,6 +7,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Changelog · Model Catalog</title>
+  <script>
+    // 首次绘制前确定语言和主题，不等待页面脚本或目录数据。
+    (() => {
+      const root = document.documentElement;
+      let lang, theme;
+      try {
+        lang = localStorage.getItem('pi-lang');
+        theme = localStorage.getItem('pi-theme');
+      } catch {}
+      root.lang = ['zh-CN', 'en'].includes(lang) ? lang : (/^zh/i.test(navigator.language) ? 'zh-CN' : 'en');
+      if (root.lang === 'zh-CN') document.title = '更新日志 · 模型图鉴';
+      root.dataset.theme = ['light', 'dark'].includes(theme) ? theme :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
   <meta name="description" content="Major updates to the model catalog, pricing, and API directory.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
@@ -25,27 +40,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // 尽早应用主题与语言，避免闪烁
-    (function () {
-      try {
-        var t = localStorage.getItem('pi-theme');
-        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
-        var lang = localStorage.getItem('pi-lang');
-        if (!lang) lang = /^zh\b|zh-/i.test(navigator.language || '') ? 'zh-CN' : 'en';
-        document.documentElement.lang = lang === 'zh-CN' ? 'zh-CN' : 'en';
-      } catch (e) { /* ignore */ }
-    })();
-  </script>
 </head>
 <body class="changelog">
   <nav class="sticky-nav" data-page="changelog"></nav>
   <script defer src="navigation.js"></script>
 
   <header class="page-intro"><div class="content-shell">
-      <h1 data-i18n="changelog">Changelog</h1>
-      <p data-i18n="changelogDescription">Major updates to the model catalog, pricing, and API directory.</p>
+      <h1 data-i18n="changelog"><span lang="zh-CN">更新日志</span><span lang="en">Changelog</span></h1>
+      <p data-i18n="changelogDescription"><span lang="zh-CN">记录模型目录、价格和 API 地址的主要更新。</span><span lang="en">Major updates to the model catalog, pricing, and API directory.</span></p>
   </div></header>
   <main class="content-shell changelog-page">
 

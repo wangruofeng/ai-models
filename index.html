@@ -7,6 +7,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Model Catalog</title>
+  <script>
+    // 首次绘制前确定语言和主题，不等待页面脚本或目录数据。
+    (() => {
+      const root = document.documentElement;
+      let lang, theme;
+      try {
+        lang = localStorage.getItem('pi-lang');
+        theme = localStorage.getItem('pi-theme');
+      } catch {}
+      root.lang = ['zh-CN', 'en'].includes(lang) ? lang : (/^zh/i.test(navigator.language) ? 'zh-CN' : 'en');
+      if (root.lang === 'zh-CN') document.title = '模型图鉴';
+      root.dataset.theme = ['light', 'dark'].includes(theme) ? theme :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
   <meta name="description" content="Catalog of AI models across providers: context window, input/output and cache pricing.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
@@ -48,19 +63,6 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="dropdown.css">
   <link rel="stylesheet" href="releases.css">
-  <script>
-    // 尽早应用主题与语言，避免闪烁
-    (function () {
-      try {
-        var t = localStorage.getItem('pi-theme');
-        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
-        var lang = localStorage.getItem('pi-lang');
-        if (!lang) lang = /^zh\b|zh-/i.test(navigator.language || '') ? 'zh-CN' : 'en';
-        document.documentElement.lang = lang === 'zh-CN' ? 'zh-CN' : 'en';
-      } catch (e) { /* ignore */ }
-    })();
-  </script>
 </head>
 <body>
   <nav class="sticky-nav" data-page="catalog"></nav>
@@ -68,20 +70,20 @@
 
   <main class="content-shell models-dashboard" id="catalog-view">
     <header class="page-title">
-      <h1 data-i18n="catalog">Catalog</h1>
-      <button class="primary" id="pk-toggle" type="button" aria-keyshortcuts="Alt+P" aria-pressed="false">Compare</button>
+      <h1 data-i18n="catalog"><span lang="zh-CN">模型目录</span><span lang="en">Catalog</span></h1>
+      <button class="primary" id="pk-toggle" type="button" aria-keyshortcuts="Alt+P" aria-pressed="false"><span lang="zh-CN">模型 PK</span><span lang="en">Compare</span></button>
     </header>
     <div class="catalog-tools">
       <div class="quick-filters">
-        <button data-quick="all" aria-pressed="true"><span data-i18n="h2">All models</span> <small id="model-count" aria-live="polite"></small></button>
+        <button data-quick="all" aria-pressed="true"><span data-i18n="h2"><span lang="zh-CN">全部模型</span><span lang="en">All models</span></span> <small id="model-count" aria-live="polite"></small></button>
         <details id="task-filter" data-dropdown="panel">
-          <summary>Tasks</summary>
+          <summary><span lang="zh-CN">模型任务</span><span lang="en">Tasks</span></summary>
           <div class="task-options"></div>
         </details>
         <button data-quick="sota">SOTA<small></small></button>
-        <button data-quick="openWeights"><span data-i18n="badgeOpen">Open</span><small></small></button>
-        <button data-quick="china"><span data-i18n="badgeChina">Chinese</span><small></small></button>
-        <button data-quick="free"><span data-i18n="badgeFree">Free</span><small></small></button>
+        <button data-quick="openWeights"><span data-i18n="badgeOpen"><span lang="zh-CN">开源</span><span lang="en">Open</span></span><small></small></button>
+        <button data-quick="china"><span data-i18n="badgeChina"><span lang="zh-CN">国产</span><span lang="en">Chinese</span></span><small></small></button>
+        <button data-quick="free"><span data-i18n="badgeFree"><span lang="zh-CN">免费</span><span lang="en">Free</span></span><small></small></button>
       </div>
       <div class="view-controls">
         <div class="view-switch">
@@ -107,7 +109,7 @@
           <p class="provider-empty" hidden data-i18n="noProviders"></p>
         </div>
       </details>
-        <button data-quick="favorites" data-i18n-aria="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-4.9 7-1z"/></svg><span class="full-label" data-i18n="favorites">Favorites</span><span class="short-label" data-i18n="shortFavorites">Saved</span></button>
+        <button data-quick="favorites" data-i18n-aria="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-4.9 7-1z"/></svg><span class="full-label" data-i18n="favorites"><span lang="zh-CN">我的收藏</span><span lang="en">Favorites</span></span><span class="short-label" data-i18n="shortFavorites"><span lang="zh-CN">收藏</span><span lang="en">Saved</span></span></button>
       <details data-dropdown="multiple" class="context-filter" id="context-filter">
         <summary data-i18n-title="filterContext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span id="context-summary"></span></summary>
         <div class="context-options">
@@ -117,11 +119,11 @@
           <label><input type="checkbox" value="128000:200000"> 128K ≤ x &lt; 200K</label>
           <label><input type="checkbox" value="200000:1000000"> 200K ≤ x &lt; 1M</label>
           <label><input type="checkbox" value="1000000:Infinity"> ≥ 1M</label>
-          <label><input type="checkbox" value="unknown"> <span data-i18n="contextUnknown">Unknown</span></label>
+          <label><input type="checkbox" value="unknown"> <span data-i18n="contextUnknown"><span lang="zh-CN">未知</span><span lang="en">Unknown</span></span></label>
         </div>
       </details>
       <details data-dropdown="panel" data-align="end" class="advanced" id="advanced">
-        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M6 4h4v6H6zM14 14h4v6h-4z"/></svg><span class="full-label" data-i18n="advanced">Filters</span><span class="short-label" data-i18n="shortFilters">Filters</span><small id="extra-count" hidden></small></summary>
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M6 4h4v6H6zM14 14h4v6h-4z"/></svg><span class="full-label" data-i18n="advanced"><span lang="zh-CN">筛选</span><span lang="en">Filters</span></span><span class="short-label" data-i18n="shortFilters"><span lang="zh-CN">筛选</span><span lang="en">Filters</span></span><small id="extra-count" hidden></small></summary>
         <div class="filter-options">
           <div id="task-advanced"></div>
           <div class="mobile-sort"><select id="mobile-sort" data-i18n-aria="sort"></select></div>
@@ -157,7 +159,7 @@
       <div id="catalog-pricing">
         <div class="view-controls" id="price-controls">
         <button id="reset-filters" type="button" data-i18n="reset" hidden>Reset</button>
-        <span data-i18n="unit">Per 1M tokens</span>
+        <span data-i18n="unit"><span lang="zh-CN">每百万 tokens</span><span lang="en">Per 1M tokens</span></span>
         <select data-show-value id="currency-select" data-i18n-aria="priceCurrency">
             <option value="USD" data-i18n="currencyUSD">USD</option><option value="CNY" data-i18n="currencyCNY">CNY</option><option value="HKD" data-i18n="currencyHKD">HKD</option><option value="EUR" data-i18n="currencyEUR">EUR</option><option value="JPY" data-i18n="currencyJPY">JPY</option><option value="KRW" data-i18n="currencyKRW">KRW</option>
         </select>
@@ -172,16 +174,16 @@
     </div>
     </div>
     <table class="data-table models-catalog-table">
-      <caption class="visually-hidden" data-i18n="caption">All models</caption>
+      <caption class="visually-hidden" data-i18n="caption"><span lang="zh-CN">全部模型</span><span lang="en">All models</span></caption>
       <thead>
         <tr>
-          <th scope="col" data-i18n="thModel">Model</th>
-          <th scope="col" id="provider-heading" data-i18n="provider">Provider</th>
-          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="ctx"><span data-i18n="thContext">Context</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="in"><span data-i18n="thInput">Input&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="out"><span data-i18n="thOutput">Output&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cr"><span data-i18n="thCacheRead">Cache read&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cw"><span data-i18n="thCacheWrite">Cache write&nbsp;$/M</span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" data-i18n="thModel"><span lang="zh-CN">模型名称</span><span lang="en">Model</span></th>
+          <th scope="col" id="provider-heading" data-i18n="provider"><span lang="zh-CN">供应商</span><span lang="en">Provider</span></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="ctx"><span data-i18n="thContext"><span lang="zh-CN">上下文</span><span lang="en">Context</span></span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="in"><span data-i18n="thInput"><span lang="zh-CN">输入 $/M</span><span lang="en">Input&nbsp;$/M</span></span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="out"><span data-i18n="thOutput"><span lang="zh-CN">输出 $/M</span><span lang="en">Output&nbsp;$/M</span></span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cr"><span data-i18n="thCacheRead"><span lang="zh-CN">缓存读 $/M</span><span lang="en">Cache read&nbsp;$/M</span></span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th scope="col" class="data-table-col-num" aria-sort="none"><button class="price-sort" type="button" data-sort="cw"><span data-i18n="thCacheWrite"><span lang="zh-CN">缓存写 $/M</span><span lang="en">Cache write&nbsp;$/M</span></span> <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
           <th class="pk-column" scope="col"><span class="visually-hidden" data-i18n="pkSelect"></span></th>
         </tr>
       </thead>
@@ -197,7 +199,7 @@
   </main>
 
   <main id="releases-view" class="content-shell" hidden>
-    <header class="page-title"><h1 data-i18n="releases">Releases</h1></header>
+    <header class="page-title"><h1 data-i18n="releases"><span lang="zh-CN">发布历史</span><span lang="en">Releases</span></h1></header>
     <p class="release-intro" data-i18n="releaseIntro"></p>
     <div class="release-layout">
       <div id="release-sidebar">
@@ -256,12 +258,12 @@
   <aside class="pk-bar" id="pk-bar" data-i18n-aria="pkTitle" hidden>
     <span id="pk-count" role="status" aria-live="polite"></span>
     <div class="pk-selected" id="pk-selected"></div>
-    <button class="text-control" id="pk-clear" type="button" data-i18n="pkClear">Clear</button>
-    <button class="text-control" id="pk-start" type="button" data-i18n="pkStart" disabled>Compare</button>
+    <button class="text-control" id="pk-clear" type="button" data-i18n="pkClear"><span lang="zh-CN">清空</span><span lang="en">Clear</span></button>
+    <button class="text-control" id="pk-start" type="button" data-i18n="pkStart" disabled><span lang="zh-CN">开始 PK</span><span lang="en">Compare</span></button>
   </aside>
   <main id="compare-view" class="content-shell" hidden>
     <header class="page-title">
-      <h1 id="pk-title" data-i18n="pkTitle">Model comparison</h1>
+      <h1 id="pk-title" data-i18n="pkTitle"><span lang="zh-CN">模型 PK</span><span lang="en">Model comparison</span></h1>
       <small id="pk-total"></small>
       <button class="pk-share" id="pk-share" type="button" aria-label="Share comparison" title="Share comparison" data-i18n-aria="pkShare" data-i18n-title="pkShare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V2m-4 4 4-4 4 4M4 10v7h12v-7"/></svg><span data-i18n="pkShare"></span></button>
       <button class="primary" id="pk-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span data-i18n="addModels"></span></button>
@@ -288,7 +290,7 @@
   </main>
 
   <main id="api-view" class="content-shell" hidden>
-    <header class="page-title"><h1 data-i18n="apiTitle">API endpoints</h1></header>
+    <header class="page-title"><h1 data-i18n="apiTitle"><span lang="zh-CN">API 地址</span><span lang="en">API endpoints</span></h1></header>
     <p id="api-counts"></p>
     <div class="api-layout">
       <div class="api-filters">
@@ -299,7 +301,7 @@
         <div class="api-filter-row">
           <span class="visually-hidden" id="api-provider-label" data-i18n="filterProvider"></span>
         <details data-dropdown="multiple" class="provider-filter" id="api-provider">
-          <summary aria-labelledby="api-provider-label api-provider-summary"><span class="provider-summary" id="api-provider-summary">All providers</span></summary>
+          <summary aria-labelledby="api-provider-label api-provider-summary"><span class="provider-summary" id="api-provider-summary" data-i18n="allProviders"><span lang="zh-CN">全部供应商</span><span lang="en">All providers</span></span></summary>
           <div class="provider-options" role="group" aria-labelledby="api-provider-label"></div>
         </details>
           <select id="api-protocol" data-i18n-aria="apiProtocol">
