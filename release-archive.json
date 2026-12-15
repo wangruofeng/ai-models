@@ -70,6 +70,46 @@
     }
   },
   {
+    "p": "cloudflare-ai-gateway",
+    "id": "gpt-5",
+    "n": "GPT-5",
+    "ctx": 128000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
+    "id": "gpt-5-mini",
+    "n": "GPT-5 Mini",
+    "ctx": 128000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
+    "id": "gpt-5-nano",
+    "n": "GPT-5 Nano",
+    "ctx": 128000,
+    "release": {
+      "date": "2025-08-07",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
+    "id": "o3",
+    "n": "o3",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
     "p": "github-copilot",
     "id": "gemini-4-argon",
     "n": "Gemini 4 Argon",
@@ -87,6 +127,16 @@
     "release": {
       "date": "2026-08-12",
       "source": "https://docs.x.ai/developers/release-notes"
+    }
+  },
+  {
+    "p": "nvidia",
+    "id": "mistralai/mistral-large-4-1t-a52b",
+    "n": "Mistral Large 4",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-10-29",
+      "source": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/"
     }
   },
   {
@@ -191,6 +241,16 @@
   },
   {
     "p": "openrouter",
+    "id": "inclusionai/ling-3.0-flash-vl",
+    "n": "inclusionAI: Ling 3.0 Flash VL",
+    "ctx": 131072,
+    "release": {
+      "date": "2026-09-04",
+      "source": "https://developer.ant-ling.com/en/docs/getting-started/changelog"
+    }
+  },
+  {
+    "p": "openrouter",
     "id": "stepfun/step-5-preview",
     "n": "StepFun: Step 5 Preview",
     "ctx": 262144,
@@ -227,6 +287,56 @@
     "release": {
       "date": "2026-06-01",
       "source": "https://www.minimax.io/blog/minimax-m3"
+    }
+  },
+  {
+    "p": "together",
+    "id": "qwen/qwen3.6-plus",
+    "n": "Qwen3.6 Plus",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-04-01",
+      "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    }
+  },
+  {
+    "p": "together",
+    "id": "qwen/qwen3.7-max",
+    "n": "Qwen3.7 Max",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-05-20",
+      "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    }
+  },
+  {
+    "p": "together",
+    "id": "qwen/qwen3.7-plus",
+    "n": "Qwen3.7 Plus",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-06-01",
+      "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    }
+  },
+  {
+    "p": "together",
+    "id": "qwen/qwen3.8-flash",
+    "n": "Qwen3.8 Flash",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-08-26",
+      "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    }
+  },
+  {
+    "p": "together",
+    "id": "qwen/qwen4-max",
+    "n": "Qwen4 Max",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-11-16",
+      "source": "https://qwen.ai/blog?id=qwen4-max"
     }
   },
   {
