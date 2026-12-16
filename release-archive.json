@@ -71,6 +71,26 @@
   },
   {
     "p": "cloudflare-ai-gateway",
+    "id": "claude-sonnet-4-5",
+    "n": "Claude Sonnet 4.5 (latest)",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-09-29",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
+    "id": "gpt-4.1-nano",
+    "n": "GPT-4.1 nano",
+    "ctx": 1000000,
+    "release": {
+      "date": "2025-04-14",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
     "id": "gpt-5",
     "n": "GPT-5",
     "ctx": 128000,
@@ -103,6 +123,26 @@
     "p": "cloudflare-ai-gateway",
     "id": "o3",
     "n": "o3",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
+    "id": "o3-mini",
+    "n": "o3-mini",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-01-31",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "cloudflare-ai-gateway",
+    "id": "o4-mini",
+    "n": "o4-mini",
     "ctx": 200000,
     "release": {
       "date": "2025-04-16",
@@ -231,6 +271,16 @@
   },
   {
     "p": "opencode-go",
+    "id": "muse-ember-1.1-free",
+    "n": "Muse Ember 1.1 Free",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-12-08",
+      "source": "https://research.meta.ai/blog/muse-ember-1-1"
+    }
+  },
+  {
+    "p": "opencode-go",
     "id": "step-5-preview",
     "n": "Step 5 Preview",
     "ctx": 1000000,
@@ -247,6 +297,16 @@
     "release": {
       "date": "2026-09-04",
       "source": "https://developer.ant-ling.com/en/docs/getting-started/changelog"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "meta/muse-ember-1.1:free",
+    "n": "Meta: Muse Ember 1.1 (free)",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-12-08",
+      "source": "https://research.meta.ai/blog/muse-ember-1-1"
     }
   },
   {
