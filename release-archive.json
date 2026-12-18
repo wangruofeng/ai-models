@@ -170,6 +170,26 @@
     }
   },
   {
+    "p": "meta",
+    "id": "muse-spark-1.2-contributor",
+    "n": "Muse Spark 1.2 Contributor",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-08-05",
+      "source": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"
+    }
+  },
+  {
+    "p": "meta",
+    "id": "muse-spark-1.3-contributor",
+    "n": "Muse Spark 1.3 Contributor",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-09-02",
+      "source": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+    }
+  },
+  {
     "p": "nvidia",
     "id": "mistralai/mistral-large-4-1t-a52b",
     "n": "Mistral Large 4",
@@ -327,6 +347,26 @@
     "release": {
       "date": "2026-12-08",
       "source": "https://research.meta.ai/blog/muse-ember-1-1"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "meta/muse-spark-1.2-contributor",
+    "n": "Meta: Muse Spark 1.2 Contributor",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-08-05",
+      "source": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "meta/muse-spark-1.3-contributor",
+    "n": "Meta: Muse Spark 1.3 Contributor",
+    "ctx": 1048576,
+    "release": {
+      "date": "2026-09-02",
+      "source": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
     }
   },
   {
