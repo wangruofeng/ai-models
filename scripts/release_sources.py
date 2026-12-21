@@ -18,13 +18,13 @@ URLS = {
     'ds': 'https://api-docs.deepseek.com/updates/',
     'kb': 'https://www.kimi.com/blog/',
     'alirel': 'https://help.aliyun.com/zh/model-studio/newly-released-models',
-    'llma': 'https://artificialanalysis.ai/leaderboards/models',
+    'llma': 'https://artificialanalysis.ai/models/releases',
     'llmstats': 'https://llm-stats.com/models',
 }
 SECONDARY = {'llma', 'llmstats', 'dev'}
 # 仅匹配经确认的研发方和命名空间，不把托管平台名称当成研发方。
 OWNERS = {
-    'openai': ('openai',), 'anthropic': ('anthropic',), 'google': ('google',),
+    'openai': ('openai',), 'anthropic': ('anthropic',), 'google': ('google', 'google-ai-ultra'),
     'zai': ('zai', 'zai-org', 'z-ai', 'zai-api', 'zai-api-cn'), 'deepseek': ('deepseek', 'deepseek-ai'),
     'kimi': ('kimi', 'moonshotai', 'moonshotai-cn'), 'alibaba': ('alibaba', 'qwen'),
     'xai': ('xai', 'x-ai'), 'minimax': ('minimax',), 'mistral': ('mistral', 'mistralai'),
@@ -68,7 +68,11 @@ def official(key, html):
     if key == 'google':
         # Gemini 日志内嵌的 Markdown 保留了代码格式的模型 ID。
         for day, body in re.findall(r'(?ms)^## ([A-Z][a-z]+ \d+, \d{4})[^\n]*\n(.*?)(?=^## |\Z)', html):
-            for model in re.findall(r'(?m)^\* +(?:Released|Launched) [^\n`]{0,60}`(gemini-[\w.-]+)`', body):
+            launches = re.findall(r'(?m)^\* +(?:Released|Launched) [^\n`]{0,60}`(gemini-[\w.-]+)`', body)
+            launches += re.findall(
+                r'(?m)^\* +\*\*Gemini [^\n`]{1,60}\(`(gemini-[\w.-]+)`\) generally available \(GA\)\*\*: Released',
+                body)
+            for model in launches:
                 yield 'google', model, datetime.strptime(day, '%B %d, %Y').date().isoformat()
         return
     day = month = None
@@ -113,6 +117,8 @@ def third_party(key, html):
     # 仅解码两个页面公开的 JSON 数组，不执行远程 JS。
     stream = ''.join(json.loads(s) for s in re.findall(r'self\.__next_f\.push\(\[1,(".*?")\]\)', html))
     field = '"releases":' if key == 'llma' else '"initialData":{"llm":{"models":'
+    if field not in stream:
+        raise ValueError(f'{URLS[key]} 未找到 {field}，请检查发布数据所在页面及字段')
     start = stream.index(field) + len(field)
     rows, _ = json.JSONDecoder().raw_decode(stream, start)
     for row in rows:

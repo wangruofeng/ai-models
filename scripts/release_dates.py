@@ -55,7 +55,7 @@ def identity(row):
         provider, _, model = model.partition('/')
     owner = feeds.OWNER.get(provider)
     if (not owner or not re.fullmatch(r'[a-z0-9][a-z0-9._-]*', model)
-            or not re.search(r'\d', model) or 'latest' in model
+            or 'latest' in model or model in ('auto', 'free', 'router', 'rerank')
             or re.search(r'-(?:auto|fast|free|batch|spot|router)$', model)):
         return None
     return owner, model
@@ -124,7 +124,11 @@ def reconcile(models, groups, sources, dev, today, archive=()):
             release = archived[key]['release']
             method = 'archive'
         elif model_key:
-            release, method = automatic(hits, today)
+            # 无数字名称更容易与常驻别名混淆，必须命中研发方的精确发布事件。
+            if not re.search(r'\d', model_key[1]) and not (hits.keys() - feeds.SECONDARY):
+                release, method = None, 'needs-official'
+            else:
+                release, method = automatic(hits, today)
             existing = known[model_key]
             if release and existing and existing != {release['date']}:
                 release, method = None, 'conflict'

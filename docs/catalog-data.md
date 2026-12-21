@@ -56,7 +56,7 @@ API 地址于 2026-11-26 做了增量核对：补充 Baseten 的 Responses／Mes
 
 ### DeepSeek 官方模型
 
-截至 2026-11-15，DeepSeek 官方直连提供 `deepseek-flash`（V4.1 Flash 1017）和 `deepseek-v4-pro`（V4 Pro 0813）。[模型接口文档](https://api-docs.deepseek.com/api/list-models/)给出的上下文为 1,048,576 tokens。旧 ID `deepseek-v4-flash` 和 `deepseek-v4-flash-vision-exp` 的请求均由 `deepseek-flash` 处理。搜索、OCR 和语音按工具 API 计费。详见[官方定价](https://api-docs.deepseek.com/quick_start/pricing/)。
+[2026-12-14 更新](https://api-docs.deepseek.com/updates/)后，DeepSeek 官方直连提供 `deepseek-flash`（V4.1 Flash 1214）和 `deepseek-v4-pro`（V4 Pro 0813）。[模型接口文档](https://api-docs.deepseek.com/api/list-models/)给出的上下文为 1,048,576 tokens。旧 ID `deepseek-v4-flash` 和 `deepseek-v4-flash-vision-exp` 的请求均由 `deepseek-flash` 处理。搜索、OCR 和语音按工具 API 计费。详见[官方定价](https://api-docs.deepseek.com/quick_start/pricing/)。
 
 ### 小米与 DeepSeek 缓存价格核对（2026-10-20）
 
@@ -124,7 +124,13 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 [发布历史](../index.html#releases)按供应商和完整模型 ID 展示。日期采用模型原始发布依据 `release.source` 中的 `release.date`，平台上架时间、目录首次收录时间和 Git 提交时间都不参与推算。多个平台可提供同一款模型，供应商列表数字按入口计数。只有月份的记录保留到月，缺少依据的在库型号单独列出。第三方来源保留 `sourceType: secondary` 标识。
 
-2026-12-21 刷新洞察时，48 个供应商的 1,915 个在库入口中，1,642 个有发布日期（1,614 个精确到日、28 个精确到月），273 个待核实。
+2026-12-21 刷新洞察时，48 个供应商的 1,915 个在库入口中，1,748 个有发布日期（1,713 个精确到日、35 个精确到月），167 个待核实。
+
+[Artificial Analysis 发布目录](https://artificialanalysis.ai/models/releases)恢复后，读取了 564 条发布日期，与 [models.dev](https://models.dev/api.json) 交叉确认 OpenRouter 的 `meta/muse-glimmer-1.5` 于 2026-12-18 发布，标注为第三方依据。11 个在库入口和 1 个归档入口的旧榜单链接已更新，原日期不变。
+
+[逐项核对记录](release-review-2026-12-21.md)列出 212 个原有来源分歧、96 个补录入口及 167 个待核实入口。修正原分歧中的 9 个入口，同步修正 2 个同版本入口。复跑仍有 216 个已登记日期与至少一个候选值不同，保留原始差异。Gemini Helium 的 5 个固定入口采用 Google 的 2026-12-18 公告。
+
+无数字型号自动补日期时，要求研发方发布日志明确提及完整 ID，且另一个来源给出相同日期。Google 日志同时识别发布动词开头的条目和加粗的 GA 发布标题。浮动别名不继承原型号日期，批处理等特殊路由需逐项核实。
 
 2026-12-13 核对后，48 个供应商的 1,899 个在库入口中，1,691 个有发布日期（1,663 个精确到日、28 个精确到月），208 个待核实。另从历史目录恢复 12 个已移出且有日期依据的入口。详见[发布日期核对记录](release-review-2026-12-13.md)。
 
@@ -138,13 +144,13 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 SOTA 表示各研发厂商在相应能力方向的当前旗舰。以官方说明为准，用 [AIHOT](https://aihot.news/leaderboard) 发现候选。未标记可能表示尚未核实、型号缺失或映射不明。目录同步按精确的 provider 和 ID 保留标记，不自动继承到新版本、动态别名或加速变体。
 
-目录共 1899 个入口、48 个 provider，其中 198 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
+2026-12-21 目录共 1,915 个入口、48 个 provider，其中 196 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
 
 MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 已接替 6.2 Astra，Healthcare 单独收录，不继承旗舰标记。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
 
 SOTA 榜单按研发方和型号去重后，只展示有专属品牌图标的 19 家研发方、25 款模型。侧栏和榜单筛选按展示型号计数。目录的 SOTA 筛选、供应商旗舰计数和 PK 仍覆盖全部已标记入口。
 
-SOTA 与 PK 共用 `release.date` 和 `release.source`。198 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
+SOTA 与 PK 共用 `release.date` 和 `release.source`。196 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
 
 [跨平台映射](../scripts/sota-groups.json)按已核实的研发方、版本和能力分组。每次目录更新均执行 [一致性检查](../scripts/sota_audit.py)，按精确入口补齐已知漏标，同组日期或能力冲突时停止并核查来源。原厂优先，缺失时按核实顺序选取第三方。只有分组的 `brand` 指向 `assets/brands/` 下已有的专属 SVG 时，才给代表入口写入 `sota.display`。使用占位图标 `model.svg` 或缺少图标的分组保留旗舰标记，暂不上榜。不同快照可通过 listedWith 共用一个榜单位置，保留各自发布日期。未经确认的同名入口列入 review。
 

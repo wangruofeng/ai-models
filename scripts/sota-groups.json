@@ -46,24 +46,8 @@
     "brand": "deepseek",
     "entries": [
       "deepseek deepseek-flash",
-      "openrouter deepseek/deepseek-v4.1-flash-1017",
-      "openrouter deepseek/deepseek-v4.1-flash-1017:batch",
-      "vercel-ai-gateway deepseek/deepseek-v4.1-flash-1017",
-      "baseten deepseek-ai/deepseek-v4.1-flash-1017",
-      "cloudflare-ai-gateway workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-      "cloudflare-workers-ai @cf/deepseek-ai/deepseek-v4.1-flash-1017",
-      "fireworks accounts/fireworks/models/deepseek-v4p1-flash-1017",
-      "fireworks accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
-      "huggingface deepseek-ai/deepseek-v4.1-flash-1017",
       "opencode deepseek-v4.1-flash",
-      "opencode-go deepseek-v4.1-flash",
-      "qwen-token-plan deepseek-v4.1-flash-1017",
-      "qwen-token-plan-cn deepseek-v4.1-flash-1017",
-      "qwen-token-plan-individual deepseek-v4.1-flash-1017",
-      "qwen-token-plan-individual-cn deepseek-v4.1-flash-1017",
-      "together deepseek-ai/deepseek-v4.1-flash-1017",
-      "mistral deepseek-v4-1-flash-1017",
-      "volcengine deepseek-v4-1-flash-261017"
+      "opencode-go deepseek-v4.1-flash"
     ]
   },
   "Google Carbon": {
@@ -394,6 +378,28 @@
       "opencode grok-4.7",
       "opencode-go grok-4.7",
       "radius grok-4.7"
+    ]
+  },
+  "DeepSeek 1017": {
+    "developer": "DeepSeek",
+    "listedWith": "DeepSeek",
+    "entries": [
+      "openrouter deepseek/deepseek-v4.1-flash-1017",
+      "openrouter deepseek/deepseek-v4.1-flash-1017:batch",
+      "vercel-ai-gateway deepseek/deepseek-v4.1-flash-1017",
+      "baseten deepseek-ai/deepseek-v4.1-flash-1017",
+      "cloudflare-ai-gateway workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "cloudflare-workers-ai @cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "fireworks accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "fireworks accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+      "huggingface deepseek-ai/deepseek-v4.1-flash-1017",
+      "qwen-token-plan deepseek-v4.1-flash-1017",
+      "qwen-token-plan-cn deepseek-v4.1-flash-1017",
+      "qwen-token-plan-individual deepseek-v4.1-flash-1017",
+      "qwen-token-plan-individual-cn deepseek-v4.1-flash-1017",
+      "together deepseek-ai/deepseek-v4.1-flash-1017",
+      "mistral deepseek-v4-1-flash-1017",
+      "volcengine deepseek-v4-1-flash-261017"
     ]
   }
 }

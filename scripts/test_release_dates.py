@@ -37,6 +37,30 @@ class ReleaseDateTests(unittest.TestCase):
             self.assertEqual(row.pop('release'), {'date': DAY, 'source': feeds.URLS['log']})
         self.assertEqual(before, rows)
 
+    def test_named_release_with_google_ga_and_independent_confirmation(self):
+        log = """## September 2, 2026 {#09-02-2026}
+*   **Gemini Helium (`gemini-helium`) generally available (GA)**: Released
+    Succeeding `gemini-4-hydrogen`.
+*   **Gemini Old (`gemini-old`) generally available (GA)**: Pricing update"""
+        records = list(feeds.official('google', log))
+        self.assertEqual(records, [('google', 'gemini-helium', DAY)])
+        sources = {'google': {('google', 'gemini-helium'): {DAY}}}
+        rows = [model('google', 'gemini-helium'), model('google-ai-ultra', 'gemini-helium'),
+                model('openrouter', 'google/gemini-helium')]
+        dev = {'google': {'models': {'gemini-helium': {'id': 'gemini-helium', 'release_date': DAY}}}}
+        self.assertFalse(dates.reconcile(rows, [], sources, {}, TODAY)['added'])
+        secondary = {'llmstats': sources['google']}
+        self.assertFalse(dates.reconcile(rows, [], secondary, dev, TODAY)['added'])
+        dates.reconcile(rows, [], sources, dev, TODAY)
+        for row in rows:
+            self.assertEqual(row['release'], {'date': DAY, 'source': feeds.URLS['google']})
+
+    def test_named_routes_are_not_versions(self):
+        for mid in ('auto', 'free', 'router', 'rerank', 'gemini-helium-latest',
+                    'gemini-helium:batch', 'gemini-helium-fast', 'gemini-helium-free'):
+            self.assertIsNone(dates.identity(model('google', mid)), mid)
+        self.assertIsNone(dates.identity(model('openrouter', '~google/gemini-helium-latest')))
+
     def test_dev_alone_or_twice_is_not_a_second_source(self):
         self.dev['openrouter'] = {'models': {'openai/gpt-7.1': {'id': 'openai/gpt-7.1', 'release_date': DAY}}}
         rows = [self.m, self.gateway]
@@ -99,6 +123,16 @@ class ReleaseDateTests(unittest.TestCase):
         self.assertEqual(list(feeds.official('ant', ant)), [('anthropic', 'claude-opus-7', DAY)])
         google = '## September 2, 2026\n* Released `gemini-5-pro`\n* Deprecated `gemini-4-pro`'
         self.assertEqual(list(feeds.official('google', google)), [('google', 'gemini-5-pro', DAY)])
+
+    def test_aa_release_page_and_leaderboard_without_dates(self):
+        self.assertEqual(feeds.URLS['llma'], 'https://artificialanalysis.ai/models/releases')
+        def page(payload):
+            return 'self.__next_f.push([1,' + json.dumps(json.dumps(payload, separators=(',', ':'))) + '])'
+        release = {'slug': 'gemini-helium', 'creator': {'slug': 'google'}, 'releaseDate': '2026-12-18'}
+        self.assertEqual(list(feeds.third_party('llma', page({'releases': [release]}))),
+                         [('google', 'gemini-helium', '2026-12-18')])
+        with self.assertRaisesRegex(ValueError, '未找到.*releases'):
+            list(feeds.third_party('llma', page({'models': [{'release': {'slug': 'gemini-helium'}}]})))
 
     def test_public_json_chunks_and_offline_missing_feeds(self):
         stream = '"releases":[{"creator":{"slug":"openai"},"slug":"gpt-7-1","releaseDate":"2026-09-02T00:00:00Z"}]'
