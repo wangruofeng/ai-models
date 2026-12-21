@@ -170,6 +170,36 @@
     }
   },
   {
+    "p": "github-copilot",
+    "id": "mai-code-1.1-flash",
+    "n": "MAI-Code-1.1-Flash",
+    "ctx": 256000,
+    "release": {
+      "date": "2026-08-11",
+      "source": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/"
+    }
+  },
+  {
+    "p": "huggingface",
+    "id": "inclusionai/ling-3.0-flash",
+    "n": "Ling 3.0 Flash",
+    "ctx": 131072,
+    "release": {
+      "date": "2026-07-23",
+      "source": "https://developer.ant-ling.com/en/docs/getting-started/changelog"
+    }
+  },
+  {
+    "p": "huggingface",
+    "id": "inclusionai/ling-3.0-flash-vl",
+    "n": "Ling 3.0 Flash VL",
+    "ctx": 131072,
+    "release": {
+      "date": "2026-09-04",
+      "source": "https://developer.ant-ling.com/en/docs/getting-started/changelog"
+    }
+  },
+  {
     "p": "meta",
     "id": "muse-spark-1.2-contributor",
     "n": "Muse Spark 1.2 Contributor",
@@ -390,6 +420,37 @@
     }
   },
   {
+    "p": "openrouter",
+    "id": "z-ai/glm-4.5",
+    "n": "Z.ai: GLM 4.5",
+    "ctx": 131072,
+    "release": {
+      "date": "2025-07-28",
+      "source": "https://z.ai/blog/glm-4.5"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "z-ai/glm-4.5v",
+    "n": "Z.ai: GLM 4.5V",
+    "ctx": 65536,
+    "release": {
+      "date": "2025-08-11",
+      "source": "https://github.com/zai-org/GLM-V#readme"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "z-ai/glm-5-turbo",
+    "n": "Z.ai: GLM 5 Turbo",
+    "ctx": 202752,
+    "release": {
+      "date": "2026-03-15",
+      "source": "https://artificialanalysis.ai/models/releases",
+      "sourceType": "secondary"
+    }
+  },
+  {
     "p": "radius",
     "id": "gemini-4-argon",
     "n": "Gemini 4 Argon",
@@ -491,6 +552,26 @@
   },
   {
     "p": "vercel-ai-gateway",
+    "id": "minimax/minimax-m2.7",
+    "n": "MiniMax M2.7",
+    "ctx": 204800,
+    "release": {
+      "date": "2026-03-18",
+      "source": "https://www.minimax.io/blog/minimax-m27"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "moonshotai/kimi-k2",
+    "n": "Kimi K2 Instruct",
+    "ctx": 131072,
+    "release": {
+      "date": "2025-07-11",
+      "source": "https://www.kimi.com/blog/"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
     "id": "openai/gpt-5-batch",
     "n": "GPT-5 (Batch)",
     "ctx": 400000,
@@ -561,6 +642,16 @@
   },
   {
     "p": "vercel-ai-gateway",
+    "id": "openai/o1",
+    "n": "o1",
+    "ctx": 200000,
+    "release": {
+      "date": "2024-12-05",
+      "source": "https://openai.com/index/introducing-chatgpt-pro/"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
     "id": "openai/o3",
     "n": "o3",
     "ctx": 200000,
@@ -587,6 +678,26 @@
     "release": {
       "date": "2025-06-10",
       "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "openai/o4-mini",
+    "n": "o4-mini",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-04-16",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "thinkingmachines/inkling",
+    "n": "Inkling",
+    "ctx": 256000,
+    "release": {
+      "date": "2026-07-15",
+      "source": "https://thinkingmachines.ai/model-card/inkling/"
     }
   },
   {
