@@ -45,6 +45,10 @@
   flex: 1; min-width: 0; gap: 10px; padding: 7px 10px; text-align: left; cursor: pointer;
 }
 .dropdown-option { width: 100%; justify-content: space-between; overflow-wrap: anywhere; }
+.dropdown-icon { flex: none; object-fit: contain; border-radius: 4px; vertical-align: middle; }
+.dropdown-value .dropdown-icon { width: 16px; height: 16px; margin-inline-end: 7px; vertical-align: -3px; }
+.dropdown-option:has(.dropdown-icon) { justify-content: flex-start; }
+.dropdown-option:has(.dropdown-icon)::after { margin-inline-start: auto; }
 .dropdown-option::after { content: ""; flex: 0 0 17px; }
 .dropdown-option:hover, .dropdown-panel label:has(input[type=checkbox]):hover, .provider-option:hover { background-color: var(--bg-hover); }
 .dropdown-option[aria-selected=true] { color: var(--provider-text); background: var(--tint); font-weight: 550; }

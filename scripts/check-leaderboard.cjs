@@ -20,6 +20,86 @@ async function checkMarkers(page, key) {
   assert(!overlap, 'Overlapping markers in ' + key);
 }
 
+async function checkIcons(page, picker, values) {
+  const selector = '#rank-' + picker + '-dropdown';
+  await page.click(selector + ' summary');
+  const choices = page.locator(selector + '-panel [role=option]');
+  await choices.first().waitFor();
+  assert.deepEqual(new Set(await choices.evaluateAll(opts => opts.map(o => o.dataset.value))),new Set(values));
+  await choices.evaluateAll(async options => {
+    for (const [i, option] of options.entries()) {
+      const img = option.firstElementChild;
+      await img.decode();
+      if (img.alt !== '' || !img.naturalWidth || new URL(img.src).origin !== location.origin)
+        throw Error('Invalid dropdown icon ' + option.dataset.value);
+      if (i && option.getBoundingClientRect().top - options[i-1].getBoundingClientRect().bottom !== 4)
+        throw Error('Unexpected dropdown spacing');
+    }
+  });
+  await page.keyboard.press('Escape');
+}
+
+async function checkSources(page, layout) {
+  const choose = async (picker,value) => {
+    await page.click('#rank-' + picker + '-dropdown summary');
+    await page.click('#rank-' + picker + '-dropdown [data-value="' + value + '"]');
+  };
+  const providers = Object.keys(benchmarking.providers);
+  await checkIcons(page,'basis',['multi', ...providers]);
+  await checkIcons(page,'developer',['', ...composite.models.map(m => m.developer)]);
+  for (const id of providers.filter(id => id !== 'live')) {
+    await choose('basis',id);
+    assert.equal(await page.getAttribute('#rank-basis-dropdown summary img','src'),
+      await page.getAttribute('#rank-basis option:checked','data-icon'));
+    const keys = benchmarking.domains.flatMap(d => d.tests).filter(k => benchmarking.tests[k].source === id);
+    assert.equal(await page.isVisible('#rank-test-dropdown'),keys.length > 1);
+    await page.click('#rank-method');
+    assert.equal(await page.locator('.bench-test').count(),keys.length);
+    await page.keyboard.press('Escape');
+    for (const key of keys) {
+      if (key !== keys[0]) await choose('test',key);
+      const test = benchmarking.tests[key];
+      const expected = Object.values(test.values).sort((a,b) => b-a);
+      const actual = await page.locator('#rank-rows tr').evaluateAll(rows => rows.map(row =>
+        [row.dataset.model, Number(row.cells[0].textContent), row.cells[2].textContent]));
+      assert.equal(actual.length,expected.length);
+      actual.forEach(([mid,rank,text],i) => {
+        assert.equal(test.values[mid],expected[i]);
+        assert.equal(rank,expected.indexOf(expected[i])+1);
+        assert.equal(text,expected[i].toFixed(2)+(test.unit === '%' ? '%' : ''));
+      });
+      assert.equal(await page.getAttribute('#rank-test-link a','href'),test.url);
+      await layout();
+    }
+  }
+  await choose('basis','aa');
+  await choose('test','omniscience');
+  await page.click('[data-rank-view=frontier]');
+  for (const key of ['omniscience','gdp','aa_science']) {
+    if (key !== 'omniscience') await choose('test',key);
+    const scores = benchmarking.tests[key].values;
+    const ids = await page.locator('.frontier-point').evaluateAll(nodes => nodes.map(n => n.dataset.point));
+    assert.deepEqual(ids.sort(),composite.models.filter(m => m.priceKey && Number.isFinite(scores[m.id])).map(m => m.id).sort());
+    const ticks = (await page.locator('.frontier-grid text[text-anchor=end]').allTextContents()).map(Number);
+    assert(ticks.length && Math.min(...ticks) <= Math.min(...ids.map(id => scores[id])));
+    assert(Math.max(...ticks) >= Math.max(...ids.map(id => scores[id])));
+    await checkMarkers(page,key);
+  }
+  await choose('basis','arena');
+  await choose('test','webdev');
+  await page.reload();
+  await page.waitForSelector('.frontier-point');
+  assert.equal(await page.inputValue('#rank-basis'),'arena');
+  assert.equal(await page.inputValue('#rank-test'),'webdev');
+  await page.click('[data-rank-view=prices]');
+  await page.locator('#rank-rows button').first().click();
+  assert.match(await page.innerText('#rank-detail'),/Arena WebDev/);
+  assert(!/undefined|NaN/.test(await page.textContent('#rank-detail')));
+  await page.keyboard.press('Escape');
+  await page.click('[data-rank-view=scores]');
+  await choose('basis','multi');
+}
+
 async function checkComposite(page, layout) {
   assert.equal(await page.inputValue('#rank-basis'), 'multi');
   const toggle = page.locator('#rank-toggle-unranked');
@@ -123,10 +203,13 @@ async function checkComposite(page, layout) {
   await page.fill('#rank-search', '');
   await page.click('[data-rank-view=scores]');
   await page.click('#rank-developer-dropdown summary');
-  await page.click('#rank-developer-dropdown [data-value=Tencent]');
+  await page.click('#rank-developer-dropdown [data-value=Tencent] img');
+  assert.equal(await page.getAttribute('#rank-developer-dropdown summary img','src'),
+    await page.locator('#rank-rows .brand-icon').first().getAttribute('src'));
   await page.click('#rank-basis-dropdown summary');
   await page.click('#rank-basis-dropdown [data-value=live]');
   assert.equal(await page.inputValue('#rank-developer'),'');
+  assert.equal(await page.getAttribute('#rank-developer-dropdown summary img','src'),'assets/brands/model.svg');
   assert.equal(await page.locator('#rank-developer option[value=Tencent]').count(),0);
   await page.reload();
   await page.waitForSelector('#rank-rows button');
@@ -209,6 +292,7 @@ async function check(browser, width, locale) {
   ), 'Unexpected horizontal overflow at ' + width);
   await page.goto(url.href);
   await first.waitFor();
+  if (width === 1440 || width === 320) await checkSources(page,layout);
   await checkComposite(page, layout);
   await page.click('#rank-method');
   assert.equal(await page.locator('.rank-rule').count(), suites.length);

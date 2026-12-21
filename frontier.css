@@ -58,7 +58,6 @@
 }
 .frontier-point > * { pointer-events: none; }
 .frontier-point .brand-icon { width: 68%; height: 68%; animation: none; }
-.frontier-point .rank-monogram { width: auto; font-size: calc(var(--point-size) * .38); color: var(--text); }
 .frontier-point:not(.on-line) > * { opacity: .57; }
 .frontier-point:not(.on-line) { filter: grayscale(1); }
 .frontier-point.on-line { z-index: 2; border: 2px solid var(--line); box-shadow: 0 0 0 2px var(--bg-panel); }
@@ -101,8 +100,8 @@
 .frontier-list button:hover { background: var(--bg-hover); }
 .frontier-list button :nth-child(2) { color: var(--text); font-weight: 500; text-align: left; overflow-wrap: anywhere; }
 .frontier-list b { color: var(--line); }
+.single-source .frontier-list button { grid-template-columns: 22px 1fr max-content 65px 16px; }
 .frontier-list .brand-icon { width: 22px; height: 22px; }
-.frontier-list .rank-monogram { width: 22px; }
 @media (max-width: 840px) {
   .rank-tools .search-field { min-width: 0; }
   .rank-tools .rank-traits { order: 2; }

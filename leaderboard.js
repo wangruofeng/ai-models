@@ -21,9 +21,8 @@ function mountLeaderboard(scope) {
   const plot = $('frontier');
   const dialog = document.querySelector('.rank-dialog');
   const params = new URLSearchParams(location.search);
-  const basis = $('rank-basis');
-  let multi = params.get('basis') !== 'live' && !['long_agentic','research','data_analysis','browser','design'].includes(params.get('suite'));
-  basis.value = multi ? 'multi' : 'live';
+  const basis = $('rank-basis'), testPicker = $('rank-test');
+  let multi, singleSource;
   let view = ['prices','frontier'].includes(params.get('view')) ? params.get('view') : 'scores';
   china.checked = params.get('china') === '1';
   openWeights.checked = params.get('open') === '1';
@@ -44,8 +43,10 @@ function mountLeaderboard(scope) {
     Google:'gemini', OpenAI:'openai', Anthropic:'claude', 'Z.AI':'zai', Alibaba:'qwen',
     'Moonshot AI':'kimi', DeepSeek:'deepseek', xAI:'xai', MiniMax:'minimax', Meta:'meta',
     'Mistral AI':'mistral', NVIDIA:'nvidia', Amazon:'amazon-web-services', Xiaomi:'xiaomi',
-    Tencent:'tencent', InclusionAI:'antgroup', ByteDance:'bytedance', StepFun:'stepfun'
+    Tencent:'tencent', InclusionAI:'antgroup', ByteDance:'bytedance', StepFun:'stepfun',
+    Baidu:'baidu', Inception:'inceptionlabs', Reflection:'reflection', 'Thinking Machines':'thinking-machines'
   };
+  const developerIcon = name => `assets/brands/${brands[name] || 'model'}.svg`;
   const labels = {
     overall:['综合','Overall'], long_agentic:['长程任务','Agentic'], coding:['编程','Coding'],
     reasoning:['推理','Reasoning'], research:['研究','Research'], data_analysis:['数据分析','Data'],
@@ -102,7 +103,9 @@ function mountLeaderboard(scope) {
   const taskCount = suite => suite.parts.reduce((n, p) => n + p.tasks, 0);
   const tasks = n => t(`${n} 项任务`, `${n} tasks`);
   const modelCount = n => t(`${n} 款模型`, `${n} ${n === 1 ? 'model' : 'models'}`);
-  const format = (score, id) => score.toFixed(multi || id === 'overall' ? 2 : 1);
+  const format = (score, id) => singleSource ? score.toFixed(2) + (suite.unit === '%' ? '%' : '')
+    : score.toFixed(multi || id === 'overall' ? 2 : 1);
+  const rawLabel = () => suite.unit === 'rating' ? t('等级分','Rating') : t('原始分','Raw score');
   let board, models, suite, suites, totalWeight, selected, guide;
   let catalogIds = new Set();
   let sort = -1, ascending = view === 'prices';
@@ -123,10 +126,14 @@ function mountLeaderboard(scope) {
   }
 
   function prepareScores(requested) {
+    multi = basis.value === 'multi';
+    singleSource = !multi && basis.value !== 'live';
+    unranked.hidden = true;
     document.querySelector('.rankings').classList.toggle('multi-source', multi);
+    document.querySelector('.rankings').classList.toggle('single-source', singleSource);
     totalWeight = board.suites.reduce((sum, s) => sum + s.weight, 0);
-    if (multi) {
-      ({suites, models} = scoreBenchmarks(board));
+    if (multi || singleSource) {
+      ({suites, models} = singleSource ? sourceBenchmarks(board, basis.value) : scoreBenchmarks(board));
       guide = benchmarkGuide({board, suites, t, esc, link, label, descriptions});
     } else {
       suites = board.suites;
@@ -137,21 +144,39 @@ function mountLeaderboard(scope) {
       });
     }
     attachPrices();
-    for (const key of ['overall', ...suites.map(s => s.id)]) {
+    const keys = suites.map(s => s.id);
+    if (!singleSource) keys.push('overall');
+    for (const key of keys) {
       const ordered = models.map(m => m.scores[key]).filter(Number.isFinite).sort((a, b) => b - a);
       for (const m of models) m.ranks[key] = ordered.indexOf(m.scores[key]) + 1 || null;
     }
-    suite = suites.find(s => s.id === requested);
-    const active = developer.options.length ? developer.value : params.get('developer');
-    developer.replaceChildren(new Option('', ''));
-    for (const name of [...new Set(models.map(m => m.developer))].sort((a, b) => a.localeCompare(b, 'en'))) {
-      developer.add(new Option(name, name, false, name === active));
+    suite = suites.find(s => s.id === requested) || (singleSource ? suites[0] : undefined);
+    if (singleSource) {
+      testPicker.replaceChildren(...suites.map(s => new Option(s.name, s.id)));
+      testPicker.value = suite.id;
     }
+    const active = developer.options.length ? developer.value : params.get('developer');
+    const names = [...new Set(models.map(m => m.developer))].sort((a, b) => a.localeCompare(b, 'en'));
+    developer.replaceChildren(...['', ...names].map(name => {
+      const option = new Option(name, name, false, name === active);
+      option.dataset.icon = developerIcon(name);
+      return option;
+    }));
   }
 
   function prepare(data) {
     board = data;
     fx = board.fx;
+    for (const [id,[name]] of Object.entries(board.benchmarking.providers)) {
+      if (id === 'live') continue;
+      const option = new Option(name,id);
+      const ext = ['terminal','tap','logic','bull'].includes(id) ? 'png' : 'svg';
+      option.dataset.icon = `assets/benchmarks/${id}.${ext}`;
+      basis.add(option);
+    }
+    const legacy = ['long_agentic','research','data_analysis','browser','design'].includes(params.get('suite'));
+    basis.value = params.get('basis') || (legacy ? 'live' : 'multi');
+    if (!basis.value) basis.value = 'multi';
     prepareScores(params.get('suite'));
     search.value = params.get('q') || '';
   }
@@ -162,19 +187,23 @@ function mountLeaderboard(scope) {
     const prefix = view === 'frontier' ? t('斩杀线','Frontier') : t('价格','Prices');
     document.title = (priced ? prefix + ' · ' : '') + t('模型评测榜 · 模型图鉴','Model leaderboard · Model Catalog');
     for (const button of $('rank-views').children) button.setAttribute('aria-pressed', button.dataset.rankView === view);
-    document.querySelector('.rank-legend').hidden = priced;
+    document.querySelector('.rank-legend').hidden = priced || singleSource;
     $('price-method').hidden = currency.hidden = !priced;
     currency.dropdown.sync();
     table.classList.toggle('rank-prices', view === 'prices');
     table.hidden = view === 'frontier';
+    if (singleSource) {
+      $('rank-test-link').innerHTML = link(suite.url,suites.length === 1 ? esc(suite.name) : t('原始数据','Source data'));
+    }
     for (const button of $('rank-boards').children) button.setAttribute('aria-pressed', button.dataset.suite === key);
     const explanation = view === 'frontier'
       ? t('阶梯线表示各档预算内的最高分。模型落在线下，说明同等预算还能选到得分更高的模型。','The step line shows the best score within each budget. Points below it have higher-scoring alternatives at the same or lower cost.')
       : t('价格按每百万 Token 折算，点击模型可查看报价渠道和用量明细。','Prices are per million tokens. Select a model to inspect the provider and rates.');
     $('rank-description').textContent = priced
       ? explanation + t(' 缓存命中、普通输入、输出按 7∶2∶1 折算。',' The mix is 70% cached input, 20% regular input and 10% output.')
+      : singleSource ? guide.note(suite) + t(' 按原始成绩排名，仅含本站已匹配的型号。',' Ranked by raw score among matched models.')
       : multi ? guide.description(suite) : (suite ? tasks(taskCount(suite)) + ' · ' : '') + t(...descriptions[key]);
-    const columns = priced ? [t('得分','Score'), ...priceLabel()] : suite
+    const columns = priced ? [singleSource ? rawLabel() : t('得分','Score'), ...priceLabel()] : singleSource ? [] : suite
       ? multi ? suite.columns.map(guide.short) : suite.parts.map(part => t(partLabel(part), shortNames[part.name] || partLabel(part)))
       : suites.map(s => label(s.id));
     function heading(name, i) {
@@ -183,18 +212,20 @@ function mountLeaderboard(scope) {
       const title = !priced && suite && i >= 0 ? ` title="${multi ? guide.columnTitle(suite,i) : partLabel(suite.parts[i])}"` : '';
       return `<th scope="col"${attr}><button data-sort="${i}"${title}>${name}${sort === i ? icon(ascending ? 'up' : 'down') : ''}</button></th>`;
     }
+    const primary = priced ? t('折算价','Blended') : singleSource ? rawLabel() : suite ? t('得分','Score') : t('综合分','Overall');
+    const extra = priced ? '<th>' + t('报价渠道','Provider') + '</th>'
+      : singleSource ? `<th class="rank-version">${t('来源中的型号与配置','Model and configuration at source')}</th>` +
+        (suites.length > 1 ? `<th class="rank-measured">${t('已测项目','Tests')}</th>` : '')
+      : multi ? '<th class="coverage-head">' + t('计分项','Coverage') + '</th>' : '';
     $('rank-head').innerHTML = `<tr><th scope="col">${t('名次','Rank')}</th><th scope="col">${t('模型','Model')}</th>
-      ${heading(priced ? t('折算价','Blended') : suite ? t('得分','Score') : t('综合分','Overall'), -1)}
-      ${columns.map(heading).join('')}${priced ? '<th>' + t('报价渠道','Provider') + '</th>' : multi ? '<th class="coverage-head">' + t('计分项','Coverage') + '</th>' : ''}
+      ${heading(primary,-1)}${columns.map(heading).join('')}${extra}
       <th><span class="visually-hidden">${t('明细','Details')}</span></th></tr>`;
     syncDisclosureWidth();
     renderRows();
   }
 
   function logo(model) {
-    const brand = brands[model.developer];
-    return brand ? `<img class="brand-icon" width="28" height="28" src="assets/brands/${brand}.svg" alt="">`
-      : `<span class="rank-monogram" aria-hidden="true">${esc(model.developer === 'Thinking Machines' ? 'TM' : model.developer.slice(0,2))}</span>`;
+    return `<img class="brand-icon" width="28" height="28" src="${developerIcon(model.developer)}" alt="">`;
   }
   function rankBadge(rank) {
     if (!rank) return '—';
@@ -204,7 +235,12 @@ function mountLeaderboard(scope) {
       <circle cx="16" cy="14" r="13" fill="currentColor"/><circle cx="16" cy="14" r="10.5" stroke="white" stroke-opacity=".65" fill="none"/>
       </svg><b>${rank}</b></span>`;
   }
-  const bar = score => `<span class="rank-track" aria-hidden="true"><i style="width:${score}%"></i></span>`;
+  function bar(score) {
+    let width = score;
+    if (singleSource && suite.unit === 'rating') width = 100 * score / suite.maximum;
+    if (singleSource && suite.unit === 'signed') width = (score+100)/2;
+    return `<span class="rank-track" aria-hidden="true"><i style="width:${width}%"></i></span>`;
+  }
   const fields = m => suite ? m.details[suite.id] : suites.map(s => m.scores[s.id]);
   function setUnrankedExpanded(expanded) {
     const count = unranked.rows.length;
@@ -232,25 +268,28 @@ function mountLeaderboard(scope) {
     const filtered = rows.length !== models.length || sort !== -1 || ascending;
     $('rank-count').textContent = priced
       ? t(`${available.length} / ${rows.length} 款模型可比价`, `${available.length} of ${modelCount(rows.length)} comparable`)
+      : singleSource ? t(`${ranked.length} 款有本项成绩`, `${ranked.length} with results`) +
+        (rows.length > ranked.length ? t(` · ${rows.length-ranked.length} 款缺测`, ` · ${rows.length-ranked.length} untested`) : '')
       : multi ? t(`${ranked.length} 款参与排名 · ${rows.length - ranked.length} 款暂不排名`, `${ranked.length} ranked · ${rows.length - ranked.length} unranked`)
         : filtered ? modelCount(rows.length) + t(' · 保留原名次',' · Original ranks') : '';
     $('rank-empty').hidden = rows.length !== 0;
     plot.hidden = view !== 'frontier' || !available.length;
     $('price-status').hidden = !priced || !rows.length || available.length > 0;
     $('price-status').textContent = catalogFailed ? t('价格目录加载失败，请刷新页面。','Price catalog unavailable. Reload the page.')
-      : !ranked.length ? t('当前模型的多源评测不足，暂不参与比价。','No ranked models with enough independent results.')
+      : !ranked.length ? t('当前筛选下没有参与排名的模型。','No ranked models for this selection.')
       : catalog ? t('当前筛选下没有可比的按量报价。','No comparable rates for this selection.') : t('正在读取报价…','Loading prices…');
     $('price-footnote').hidden = !priced || !catalog || !rows.length;
     const missing = priced ? ranked.filter(m => !m.quote).map(m => esc(m.name)) : [];
     $('price-footnote').innerHTML = priced ? [
       currency.value === 'CNY' ? link('https://api.frankfurter.dev/v1/' + fx.date + '?base=USD&symbols=CNY', `1 USD ≈ ${fx.rate} CNY · ${fx.date}`) : '',
-      rows.length > ranked.length ? t(`${rows.length-ranked.length} 款因评测覆盖不足未参与比价。`, `${rows.length-ranked.length} unranked models excluded.`) : '',
+      rows.length > ranked.length ? t(`${rows.length-ranked.length} 款因缺少本榜成绩未参与比价。`, `${rows.length-ranked.length} unranked models excluded.`) : '',
       missing.length ? t(`${missing.join('、')} 缺少可比报价，未纳入计算。`, `No comparable rate for ${missing.join(', ')}. Excluded from calculations.`) : ''
     ].filter(Boolean).join(' · ') : '';
     if (view === 'frontier') {
       unranked.replaceChildren();
       setUnrankedExpanded(false);
-      drawFrontier(available, key, t(label(key) + '评分', label(key) + ' score'), symbol(), rate());
+      const axis = singleSource ? rawLabel() + (suite.unit === '%' ? ' (%)' : '') : t(label(key) + '评分', label(key) + ' score');
+      drawFrontier(available, key, axis, symbol(), rate(), singleSource ? suite.unit : 'points');
       return;
     }
     function compare(a, b) {
@@ -261,6 +300,8 @@ function mountLeaderboard(scope) {
     function renderRow(m) {
       const score = m.scores[key];
       const cells = priced ? `<td>${format(score,key)}</td>${prices.map(k => '<td>' + price(m.quote[k]) + '</td>').join('')}<td>${esc(m.quote.p)}</td>`
+        : singleSource ? `<td class="rank-version">${score == null ? '—' : esc(m.versions[suite.versionKey])}</td>` +
+          (suites.length > 1 ? `<td class="rank-coverage"><b>${m.count}</b> / ${suites.length}</td>` : '')
         : fields(m).map((value, i) => {
         if (value == null) return '<td>—</td>';
         const level = 1 + (multi ? [35,45,55,65] : [60,70,80,90]).filter(n => value >= n).length;
@@ -279,6 +320,7 @@ function mountLeaderboard(scope) {
   }
 
   function sources() {
+    if (singleSource) return guide.links([basis.value]);
     if (multi) return guide.links();
     return `<div class="rank-links">${source()}
       ${link('https://livebench.ai/#/methodology', t('评测方法','Methodology'))}
@@ -289,6 +331,7 @@ function mountLeaderboard(scope) {
   }
 
   function methodDetails() {
+    if (singleSource) return guide.sourceDetails(suite);
     if (multi) return guide.method();
     return `<p>${t('LiveBench 2.0 独立评测模型完成实际任务的表现。本站采用','LiveBench 2.0 independently evaluates models on practical tasks. This board uses the ')}
       ${board.release}${t(' 版的公开成绩，按该版的权重计算综合分。',' release and its published weights.')}</p>
@@ -327,10 +370,11 @@ function mountLeaderboard(scope) {
   }
 
   function modelDetails(m) {
-    const profile = `<div class="rank-profile">${logo(m)}<div>${esc(m.developer)}${multi ? guide.sourceCount(m, suite) : ' · ' + t('推理档位','Effort') + ' ' + esc(m.effort)}
+    const profile = `<div class="rank-profile">${logo(m)}<div>${esc(m.developer)}${multi ? guide.sourceCount(m, suite) : singleSource ? '' : ' · ' + t('推理档位','Effort') + ' ' + esc(m.effort)}
       <code>${esc(m.id)}</code></div><a id="rank-catalog" hidden>${t('查看目录','Catalog')}${catalogNav.icon('chevron')}</a></div>
       ${quoteDetails(m)}`;
     if (multi) return profile + guide.model(m, suite);
+    if (singleSource) return profile + guide.sourceDetails(suite,m);
     const groups = board.suites.map(s => {
       const score = m.scores[s.id];
       const items = s.parts.map((part, i) => {
@@ -371,7 +415,7 @@ function mountLeaderboard(scope) {
   function updateUrl() {
     const url = new URL(location.href);
     for (const [name, value] of Object.entries({suite:suite?.id, developer:developer.value, q:search.value.trim(),
-      basis:multi ? '' : 'live',
+      basis:multi ? '' : basis.value,
       view:view === 'scores' ? '' : view, currency:view === 'scores' ? '' : currency.value,
       budget:view === 'frontier' && budget.valueAsNumber >= 0 ? budget.value : '',
       china:china.checked ? '1' : '', open:openWeights.checked ? '1' : ''})) {
@@ -390,11 +434,18 @@ function mountLeaderboard(scope) {
   listen(search, 'input', filter);
   listen(developer, 'change', filter);
   listen(basis, 'change', () => {
-    multi = basis.value === 'multi';
     prepareScores(current());
     sort = -1;
     ascending = view === 'prices';
     language();
+    updateUrl();
+  });
+  listen(testPicker, 'change', () => {
+    suite = suites.find(s => s.id === testPicker.value);
+    unranked.hidden = true;
+    sort = -1;
+    ascending = view === 'prices';
+    renderBoard();
     updateUrl();
   });
   listen(china, 'change', filter);
@@ -479,15 +530,20 @@ function mountLeaderboard(scope) {
     $('rank-close').setAttribute('aria-label', t('关闭','Close'));
     if (!board) return;
     const count = board.suites.reduce((n, s) => n + taskCount(s), 0);
-    basis.setAttribute('aria-label', t('计分方式','Scoring'));
+    basis.setAttribute('aria-label', t('评测来源','Benchmark source'));
     basis.options[0].textContent = t('多源加权','Multi-source');
     basis.dropdown.sync();
-    $('rank-meta').innerHTML = multi ? guide.meta(models) : `${source()}<span>${board.release}${t(' 版',' release')}</span>
+    $('rank-meta').innerHTML = multi ? guide.meta(models) : singleSource ? guide.sourceMeta(models) : `${source()}<span>${board.release}${t(' 版',' release')}</span>
       <span>${modelCount(models.length)}</span><span>${tasks(count)}</span>`;
     $('rank-boards').setAttribute('aria-label', t('选择榜单','Leaderboard category'));
     $('rank-views').setAttribute('aria-label', t('榜单视图','Leaderboard view'));
     currency.setAttribute('aria-label', t('价格货币','Currency'));
-    $('rank-boards').innerHTML = ['overall', ...suites.map(s => s.id)].map(id =>
+    $('rank-boards').hidden = singleSource;
+    $('rank-test-picker').hidden = !singleSource;
+    testPicker.hidden = !singleSource || suites.length === 1;
+    testPicker.setAttribute('aria-label', t('评测项目','Benchmark'));
+    testPicker.dropdown.sync();
+    $('rank-boards').innerHTML = singleSource ? '' : ['overall', ...suites.map(s => s.id)].map(id =>
       `<button data-suite="${id}">${icon(id)}${label(id)}</button>`).join('');
     search.placeholder = t('搜索模型或研发方','Search models');
     search.setAttribute('aria-label', t('搜索模型或研发方','Search models or developers'));

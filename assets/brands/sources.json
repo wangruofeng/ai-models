@@ -165,5 +165,21 @@
   "volcengine": {
     "source": "https://github.com/lobehub/lobe-icons",
     "download": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/volcengine-color.svg"
+  },
+  "baidu": {
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "download": "https://artificialanalysis.ai/img/logos/baidu.svg"
+  },
+  "inceptionlabs": {
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "download": "https://artificialanalysis.ai/img/logos/inceptionlabs.svg"
+  },
+  "reflection": {
+    "source": "https://reflection.ai/brand-kit",
+    "download": "https://reflection.ai/icon.svg"
+  },
+  "thinking-machines": {
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "download": "https://artificialanalysis.ai/img/logos/thinking-machines.svg"
   }
 }

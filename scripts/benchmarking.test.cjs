@@ -8,6 +8,24 @@ const models = [...board.models, ...extra];
 const average = values => values.reduce((s,x) => s+x,0) / values.length;
 const raw = (m,k) => tests[k].source === 'live' ? m.scores?.[k] : tests[k].values[m.id];
 
+test('单来源榜按项目隔离，保留未参与综合计分的原始值与型号', () => {
+  for (const source of Object.keys(providers).filter(id => id !== 'live')) {
+    const sourceBoard = scoreBenchmarks.sourceBenchmarks(board,source);
+    const ids = domains.flatMap(d => d.tests).filter(k => tests[k].source === source);
+    assert.deepEqual(sourceBoard.suites.map(s => s.id),ids);
+    assert.deepEqual(new Set(sourceBoard.models.map(m => m.id)),
+      new Set(ids.flatMap(k => Object.keys(tests[k].values))));
+    for (const m of sourceBoard.models) {
+      assert.equal(m.count,ids.filter(k => Number.isFinite(raw(m,k))).length);
+      assert.equal(m.scores.overall,undefined);
+      for (const s of sourceBoard.suites) {
+        assert.equal(m.scores[s.id],raw(m,s.id) ?? null);
+        if (m.scores[s.id] != null) assert(m.versions[s.versionKey]);
+      }
+    }
+  }
+});
+
 test('快照汇率为正，交易日不晚于采集日', () => {
   assert(Number.isFinite(board.fx.rate) && board.fx.rate > 0);
   assert(Date.parse(board.fx.date) <= Date.parse(board.benchmarking.checked));

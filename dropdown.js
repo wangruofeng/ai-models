@@ -67,12 +67,23 @@ class CatalogDropdown {
     }
   }
 
+  setLabel(element, option, text) {
+    element.textContent = text;
+    const src = option?.dataset.icon;
+    if (!src) return;
+    const image = new Image(18, 18);
+    image.className = 'dropdown-icon brand-icon';
+    image.alt = '';
+    image.src = src;
+    element.prepend(image);
+  }
+
   sync() {
     const select = this.select;
     const option = select.selectedOptions[0];
     const name = select.getAttribute('aria-label') || document.getElementById(select.getAttribute('aria-labelledby'))?.textContent || '';
     const text = option?.label || '';
-    this.trigger.firstElementChild.textContent = select.hasAttribute('data-show-value') ? select.value : text;
+    this.setLabel(this.trigger.firstElementChild, option, select.hasAttribute('data-show-value') ? select.value : text);
     this.trigger.title = text;
     this.trigger.setAttribute('aria-label', [name, text].filter(Boolean).join(' · '));
     this.panel.setAttribute('aria-label', name);
@@ -90,7 +101,7 @@ class CatalogDropdown {
       item.setAttribute('aria-selected', String(option.selected));
       item.disabled = option.disabled;
       item.dataset.value = option.value;
-      item.textContent = option.label;
+      this.setLabel(item, option, option.label);
       item.onclick = () => {
         this.close(true);
         if (this.select.value === option.value) return;

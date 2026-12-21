@@ -53,8 +53,8 @@
       <h1><span lang="zh-CN">模型评测榜</span><span lang="en">Model leaderboard</span></h1>
       <div class="rank-methods" hidden>
       <select id="rank-basis">
-        <option value="multi">多源加权</option>
-        <option value="live">LiveBench 2.0</option>
+        <option value="multi" data-icon="icon.svg">多源加权</option>
+        <option value="live" data-icon="assets/benchmarks/live.png">LiveBench 2.0</option>
       </select>
       <button id="rank-method" aria-haspopup="dialog">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
@@ -68,6 +68,11 @@
     </div>
     <div id="rank-content" hidden>
       <div class="rank-boards" id="rank-boards" role="group"></div>
+      <div id="rank-test-picker" hidden>
+        <span lang="zh-CN">评测项目</span><span lang="en">Benchmark</span>
+        <select id="rank-test"></select>
+        <span id="rank-test-link"></span>
+      </div>
       <p id="rank-description"></p>
       <div class="rank-tools">
         <label class="search-field">

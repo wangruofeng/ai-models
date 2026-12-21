@@ -65,7 +65,27 @@ function scoreBenchmarks(board) {
   return {suites, models:scored};
 }
 
-if (typeof module !== 'undefined') module.exports = scoreBenchmarks;
+// 单一来源只展示本站已匹配的实测值，不混合不同项目的量纲或套用综合榜门槛。
+function sourceBenchmarks(board, source) {
+  const {tests, domains, extra} = board.benchmarking;
+  const suites = domains.flatMap(d => d.tests).filter(id => tests[id].source === source).map(id => {
+    const test = tests[id];
+    const values = Object.values(test.values);
+    return {...test, id, count:values.length, maximum:Math.max(...values), versionKey:test.versionKey || source};
+  });
+  const models = [];
+  for (const m of [...board.models, ...extra]) {
+    const scores = Object.fromEntries(suites.map(s => [s.id, s.values[m.id] ?? null]));
+    const count = Object.values(scores).filter(Number.isFinite).length;
+    if (count) models.push({...m, scores, count, ranks:{}});
+  }
+  return {suites, models};
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = scoreBenchmarks;
+  module.exports.sourceBenchmarks = sourceBenchmarks;
+}
 
 // 来源、换算参数和模型明细均取自计分使用的同一份快照。
 function benchmarkGuide({board, suites, t, esc, link, label, descriptions}) {
@@ -116,6 +136,7 @@ function benchmarkGuide({board, suites, t, esc, link, label, descriptions}) {
     connections:['在干扰词中辨认关联词组，按每题正确组数的比例平方给分。','Group related words among decoys. Credit is the squared fraction of correct groups.']
   };
   const total = Object.keys(tests).length;
+  const note = test => t(...(descriptions[test.id] || notes[test.id] || notes[test.family]));
   const short = id => t(...titles[id]);
   const columnTitle = (suite, i) => esc(suite.parts.filter(p => p.family === suite.columns[i])
     .map(p => providers[p.source][0] + ' · ' + p.name).join(' / '));
@@ -170,7 +191,7 @@ function benchmarkGuide({board, suites, t, esc, link, label, descriptions}) {
         <span>${t(`${s.parts.length} 项`, `${s.parts.length} tests`)}</span><b>${s.weight}%</b></summary>
         ${s.parts.map(test => `<section class="bench-test">
           ${link(test.url,esc(test.name))}<small>${provider(test)} · ${short(test.family)} · ${test.count}${t(' 款模型',' models')} · ${test.date || checked}</small>
-          <p>${t(...(descriptions[test.id] || notes[test.id] || notes[test.family]))}</p>
+          <p>${note(test)}</p>
           <small>${t('参照样本 ','Reference sample ')}${test.sample} · ${t('均值 ','Mean ')}${raw(test.center,test)} · ${t('标准差 ','SD ')}${test.spread.toFixed(4)}${test.file ? ' · ' + esc(test.file) : ''}</small>
         </section>`).join('')}</details>`).join('')}
       <h3>${t('参照组与缺测','Reference group and coverage')}</h3>
@@ -241,5 +262,31 @@ function benchmarkGuide({board, suites, t, esc, link, label, descriptions}) {
       }).join('')}
       <h3>${t('已有成绩来源','Available sources')} · ${checked}</h3>${links([...available])}`;
   }
-  return {short, columnTitle, meta, description, coverage, sourceCount, links, method, model};
+  function sourceMeta(models) {
+    const [name,url] = providers[suites[0].source];
+    return `${link(url,esc(name))}<span>${t(`${suites.length} 项评测`,`${suites.length} ${suites.length === 1 ? 'test' : 'tests'}`)}</span>
+      <span>${t(`已匹配 ${models.length} 款模型`,`${models.length} matched models`)}</span>
+      <span>${t('核对于 ','Checked ')}${checked}</span>`;
+  }
+
+  function sourceDetails(active, m) {
+    const heading = m
+      ? `<div class="rank-calculation"><div>${esc(active.name)} <b>${m.ranks[active.id] ? '#' + m.ranks[active.id] : t('暂不排名','Unranked')}</b></div>
+          <p>${t('已测项目','Tests covered')} ${m.count} / ${suites.length}</p></div>`
+      : `<p>${t('按当前项目的原始成绩从高到低排名。仅统计本站已匹配的版本，同分并列，缺测不计分。排名按未舍入的数值计算，可能与机构完整榜单不同。各项目独立排名。',
+        'Each test ranks matched versions by unrounded raw score, highest first. Ties share a rank. Missing results are excluded. Coverage and ranks may differ from the full source leaderboard.')}</p>`;
+    return `${heading}<h3>${esc(provider(active))} · ${t('评测项目','Benchmarks')}</h3>
+      ${[active, ...suites.filter(s => s !== active)].map(test => {
+        const rank = m?.ranks[test.id];
+        return `<section class="bench-test">
+          ${link(test.url,esc(test.name))}
+          ${m ? (rank ? `<div class="bench-values"><span>#${rank} / ${test.count}</span>
+            <b>${raw(m.scores[test.id],test)}</b></div><small>${esc(m.versions[test.versionKey])}</small>`
+            : '<small>' + t('无匹配成绩','No matching result') + '</small>') : `<p>${note(test)}</p>
+            <small>${t(`已匹配 ${test.count} 款模型`,`${test.count} matched models`)} · ${test.date || checked}${test.file ? ' · ' + esc(test.file) : ''}</small>`}
+        </section>`;
+      }).join('')}
+      ${links([active.source])}`;
+  }
+  return {short, columnTitle, meta, description, coverage, sourceCount, links, method, model, note, sourceMeta, sourceDetails};
 }

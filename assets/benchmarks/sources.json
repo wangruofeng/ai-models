@@ -1,0 +1,58 @@
+{
+  "aa.svg": {
+    "name": "Artificial Analysis",
+    "download": "https://artificialanalysis.ai/img/logo-icon.svg"
+  },
+  "arena.svg": {
+    "name": "LMArena",
+    "download": "https://arena.ai/images/favicon-rebrand.svg",
+    "source": "https://arena.ai/brand"
+  },
+  "cognition.svg": {
+    "name": "Cognition",
+    "download": "https://cognition.com/icon.svg"
+  },
+  "epoch.svg": {
+    "name": "Epoch AI",
+    "download": "https://epoch.ai/favicon.svg"
+  },
+  "mazur.svg": {
+    "name": "Lech Mazur",
+    "download": "https://github.githubassets.com/favicons/favicon.svg",
+    "note": "该评测发布在作者的 GitHub 仓库，采用托管网站的图标。",
+    "source": "https://github.com/lechmazur/nyt-connections"
+  },
+  "oc.svg": {
+    "name": "OpenCompass",
+    "download": "https://rank.opencompass.org.cn/icon-logo.svg"
+  },
+  "proximal.svg": {
+    "name": "Proximal Labs",
+    "download": "https://www.frontierswe.com/icon.svg"
+  },
+  "vals.svg": {
+    "name": "Vals AI",
+    "download": "https://www.vals.ai/favicon-dark.svg"
+  },
+  "live.png": {
+    "name": "LiveBench 2.0",
+    "download": "https://livebench.ai/favicon.ico",
+    "note": "使用官网 favicon.ico 内的 64px PNG，图案为网站沿用的 React 默认图标。"
+  },
+  "terminal.png": {
+    "name": "Terminal-Bench",
+    "download": "https://www.tbench.ai/fav.png"
+  },
+  "tap.png": {
+    "name": "TapTap Maker",
+    "download": "https://maker.taptap.cn/leaderboard/assets/brand-logo.png"
+  },
+  "logic.png": {
+    "name": "llm2014",
+    "download": "https://llm2014.github.io/llm_benchmark/assets/favicon.png"
+  },
+  "bull.png": {
+    "name": "BullshitBench",
+    "download": "https://petergpt.github.io/bullshit-benchmark/docs/images/bsbench.png"
+  }
+}

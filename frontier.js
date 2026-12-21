@@ -11,7 +11,7 @@ function budgetFrontier(points) {
 function createFrontier({signal, listen, t, logo, esc, format, money, openDialog}) {
   const $ = id => document.getElementById(id);
   const plot = $('frontier-plot'), input = $('frontier-input'), match = $('budget-match');
-  let points = [], steps = [], key, symbol, scale, best;
+  let points = [], steps = [], key, symbol, scale, best, scoreUnit;
 
   function budget() {
     if (!steps.length) return;
@@ -32,16 +32,24 @@ function createFrontier({signal, listen, t, logo, esc, format, money, openDialog
   }
 
   function axes(width, height) {
-    const left = 37, right = width - 25, top = 22, bottom = height - 34;
+    const left = scoreUnit === 'rating' ? 43 : 37, right = width - 25, top = 22, bottom = height - 34;
     const costs = points.map(p => Math.log10(p.cost)), scores = points.map(p => p.score);
     const low = Math.min(...costs), high = Math.max(...costs);
     const pad = Math.max((high - low) * .055, (1 - high + low) / 2, .07);
     const x = cost => left + (Math.log10(cost) - low + pad) / (high - low + 2 * pad) * (right - left);
     const min = Math.min(...scores), max = Math.max(...scores);
-    const tick = [1, 2, 5, 10, 20].find(n => n * 7 >= max - min);
-    const from = Math.max(0, Math.floor((min - tick * .25) / tick) * tick);
-    const to = Math.min(100, Math.ceil((max + tick * .25) / tick) * tick);
-    const y = score => bottom - (score - from) / (to - from) * (bottom - top);
+    const step = Math.max(1, (max - min) / 7);
+    const unitSize = 10 ** Math.floor(Math.log10(step));
+    const tick = [1,2,5,10].map(n => n*unitSize).find(n => n >= step);
+    const lower = scoreUnit === 'signed' ? -100 : 0;
+    const upper = scoreUnit === 'rating' ? Infinity : 100;
+    const from = Math.max(lower, Math.floor((min - tick * .25) / tick) * tick);
+    const to = Math.min(upper, Math.ceil((max + tick * .25) / tick) * tick);
+    // 多个零分或低分重叠时，在最低刻度下方给图标和引线留出空间。
+    const nearFloor = scores.filter(n => n - from < (to - from) * .06).length;
+    const gutter = nearFloor && from === lower
+      ? Math.min((bottom-top) * .42, 16 + 28 * Math.ceil(nearFloor * 32 / (right-left))) : 0;
+    const y = score => bottom - gutter - (score - from) / (to - from) * (bottom - gutter - top);
     let grid = '';
     for (let n = from; n <= to; n += tick) {
       grid += `<path d="M${left} ${y(n)}H${right}"/><text x="${left - 9}" y="${y(n) + 4}" text-anchor="end">${n}</text>`;
@@ -195,7 +203,8 @@ function createFrontier({signal, listen, t, logo, esc, format, money, openDialog
   observer.observe(plot);
   signal.addEventListener('abort', () => observer.disconnect(), {once:true});
 
-  return function show(rows, metric, unit, currency, rate) {
+  return function show(rows, metric, unit, currency, rate, scoreType) {
+    scoreUnit = scoreType;
     key = metric;
     symbol = currency;
     points = rows.map(model => ({model, cost:model.quote.usd * rate, score:model.scores[key]}));

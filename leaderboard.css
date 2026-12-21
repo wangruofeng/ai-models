@@ -48,6 +48,12 @@
 .rank-tools .search-field { max-width: 300px; }
 .rank-tools .search-field:has(input:not(:placeholder-shown)) kbd { display: none; }
 #rank-developer-dropdown { max-width: 200px; }
+[data-theme=dark] .rankings .brand-icon:is([src$="/baidu.svg"],[src$="/nvidia.svg"]) {
+  background: #fff; border-radius: 4px;
+}
+[data-theme=dark] .rankings .brand-icon:is([src$="/inceptionlabs.svg"],[src$="/thinking-machines.svg"]) {
+  filter: invert(1);
+}
 #rank-count, .rank-legend { color: var(--text-3); font-size: 12px; }
 .rank-legend { margin-left: auto; gap: 3px; }
 .rank-legend span:first-of-type, .rank-legend span:nth-of-type(2) { margin-right: 4px; }
@@ -96,7 +102,6 @@
   font-size: 14.5px; line-height: 1.35; min-height: 68px; padding-block: 11px; overflow-wrap: anywhere;
 }
 .rank-table tbody small { display: block; font-size: 12px; margin-top: 3px; font-weight: 400; color: var(--text-3); }
-.rank-monogram { flex: none; width: 28px; font: bold 14px var(--mono); text-align: center; letter-spacing: -1px; }
 .rank-medal { position: relative; display: inline-block; width: 28px; height: 32px; vertical-align: middle; }
 .rank-medal svg { width: 100%; height: 100%; }
 .rank-medal b { position: absolute; inset: 0; font: 700 13px/25px var(--sans); }
@@ -239,13 +244,15 @@ html:has(.rank-dialog[open]) { overflow: hidden; }
   .rank-calculation { padding: 10px 12px; font-size: 12px; }
 }
 @media (max-width: 410px) {
+  #rank-developer-dropdown { max-width: 46%; }
+  #rank-developer-dropdown summary { font-size: 12px; gap: 4px; padding-inline: 7px; }
+  #rank-developer-dropdown summary .dropdown-icon { margin-inline-end: 5px; }
   .rank-boards button .ic { width: 14px; height: 14px; }
   #rank-method:lang(en) .ic, #rank-meta span:last-child { display: none; }
   .rank-heading:lang(en) h1 { font-size: 18px; }
   .rank-table tbody .brand-icon { width: 22px; height: 22px; }
 }
 @media (max-width: 360px) {
-  #rank-developer-dropdown { max-width: 46%; }
   .rank-boards button .ic { display: none; }
   .rank-boards button { font-size: 12px; }
   .rank-heading:lang(en) { grid-template-columns: 1fr; justify-items: start; }
@@ -257,6 +264,34 @@ html:has(.rank-dialog[open]) { overflow: hidden; }
 /* 多源榜与原始榜共用三种视图。 */
 .rank-methods, .bench-domain summary, .bench-values { display: flex; align-items: center; gap: 12px; }
 .rank-methods .select-control { height: 36px; font-size: 13px; }
+.rank-methods { min-width: 0; }
+#rank-method { flex: none; }
+#rank-basis-dropdown-panel, #rank-test-dropdown-panel { max-height: min(610px, var(--dropdown-space, 65dvh)); }
+[data-theme=dark] #rank-basis-dropdown .dropdown-icon[src$="/mazur.svg"] { filter: invert(1); }
+[data-theme=dark] #rank-basis-dropdown .dropdown-icon[src$="/oc.svg"] { filter: brightness(1.9); }
+#rank-test-picker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 6px 0 14px; border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--text-3);
+}
+#rank-test-dropdown { max-width: 100%; color: var(--text); }
+#rank-test-dropdown summary { height: 34px; font-size: 14px; }
+#rank-test-link { min-width: 0; }
+#rank-test-link a { overflow-wrap: anywhere; }
+.rank-table .rank-version {
+  padding-inline: 12px; text-align: left; overflow-wrap: anywhere; font-size: 13px; color: var(--text-3);
+}
+.rank-table .rank-measured { width: 10%; }
+@media (min-width: 841px) {
+  .single-source .rank-table:not(.rank-prices) tr > :nth-child(2) { width: 29%; }
+  .single-source .rank-table:not(.rank-prices) tr > :nth-child(3) { width: 25%; }
+}
+@media (max-width: 580px) {
+  .single-source .rank-table:not(.rank-prices) tr > :nth-child(3) { width: 27%; }
+  .single-source .rank-score { font-size: 14px; }
+  #rank-test-picker { padding: 4px 0 10px; gap: 8px; }
+  #rank-test-dropdown summary { font-size: 13px; }
+}
 #rank-meta b { color: var(--rank-blue); font-weight: 600; }
 .rank-coverage { color: var(--text-3); font-size: 12px; }
 .rank-coverage b { color: var(--text-2); font-weight: 550; }
