@@ -5,8 +5,8 @@ function mountInsights(scope) {
   const $ = id => document.getElementById(id);
   let data, lang = document.documentElement.lang === 'en' ? 'en' : 'zh-CN';
   const copy = {
-    'zh-CN': { brand:'模型图鉴',profile:'当前目录构成',hide:'隐藏入口',top:'回到顶部',health:'数据健康度',tasks:'任务与覆盖率',scope:'供应商',title:'数据洞察',intro:'目录收录变化与 SOTA 模型发布间隔。',loading:'正在读取目录快照…',models:'当前模型',providers:'供应商入口',samples:'历史观测日',last:'最新快照',growth:'目录数量趋势',from:'开始日期',to:'结束日期',reset:'全部',countNote:'供应商按 provider ID 统计，地区与套餐分别计数；模型按 (provider, id) 计数。曲线连接真实观测点，未记录日期不补零。',modelTrend:'模型数量',providerTrend:'供应商入口数量',rawData:'查看观测数据',date:'日期',snapshot:'快照',cadence:'SOTA 发版节奏',developer:'研发方',cadenceNote:'使用曾被标为 SOTA 的型号的发布日期，不是核对日期。同厂商各能力方向合并统计，同日发布合并一次，跨平台入口去重；月份或未知日期不参与天数计算。记录不完整，不代表厂商全部发版历史。',events:'有记录的发布',latestGap:'最近两次间隔',medianGap:'间隔中位数',releaseModels:'发布型号与依据',gap:'距上次发布',privacyNote:'统计来自目录历史快照。',reload:'重新读取历史',days:'天',insufficient:'暂无足够记录：至少需要两次有精确日期的发布，才能计算间隔。',noData:'所选范围内没有观测记录。',invalidRange:'开始日期不能晚于结束日期。',secondary:'次级来源',first:'首次记录',current:'当前工作区',error:'快照读取失败，请重试。',coverage:c=>`读取 ${c.commits} 个历史提交。历史旗舰入口中，${c.partialDate} 条只有月份、${c.missingDate} 条没有精确日期、${c.unknownDeveloper} 条研发方未确认，均不参与精确间隔计算。`,theme:'切换明暗主题',change:'区间变化'},
-    en: {brand:'Model Catalog',profile:'Catalog composition',hide:'Hide insights',top:'Back to top',health:'Data health',tasks:'Tasks & coverage',scope:'Provider',title:'Data insights',intro:'Catalog history and SOTA release intervals.',loading:'Loading catalog snapshots…',models:'Current models',providers:'Provider entries',samples:'Observation days',last:'Latest snapshot',growth:'Catalog trends',from:'From',to:'To',reset:'All',countNote:'Providers are counted by provider ID, including regional and plan variants. Models use unique (provider, id) pairs. Lines connect observed snapshots; missing dates are not filled with zero.',modelTrend:'Model count',providerTrend:'Provider entry count',rawData:'View observations',date:'Date',snapshot:'Snapshot',cadence:'SOTA release cadence',developer:'Developer',cadenceNote:'Release dates of models ever labeled SOTA, not verification dates. All capability tracks are combined. Same-day releases are one event per developer; platform duplicates are merged. Month-only or unknown dates are excluded from day calculations. This is not a complete release history.',events:'Recorded releases',latestGap:'Latest interval',medianGap:'Median interval',releaseModels:'Models and sources',gap:'Since previous release',privacyNote:'Statistics are based on catalog snapshots.',reload:'Read history again',days:'days',insufficient:'Not enough records: at least two releases with exact dates are needed to calculate an interval.',noData:'No observations within this range.',invalidRange:'The start date must not be later than the end date.',secondary:'Secondary source',first:'First recorded',current:'Working tree',error:'Unable to load the snapshot. Try again.',coverage:c=>`Read ${c.commits} historical commits. Historical flagship entries excluded from exact intervals: ${c.partialDate} month-only dates, ${c.missingDate} missing exact dates, ${c.unknownDeveloper} unconfirmed developers.`,theme:'Toggle theme',change:'Range change'}
+    'zh-CN': { recent:'最近更新的模型',brand:'模型图鉴',profile:'当前目录构成',hide:'隐藏入口',top:'回到顶部',health:'数据健康度',tasks:'任务与覆盖率',scope:'供应商',title:'数据洞察',intro:'目录收录变化与 SOTA 模型发布间隔。',loading:'正在读取目录快照…',models:'当前模型',providers:'供应商入口',samples:'历史观测日',last:'最新快照',growth:'目录数量趋势',from:'开始日期',to:'结束日期',reset:'全部',countNote:'供应商按 provider ID 统计，地区与套餐分别计数；模型按 (provider, id) 计数。曲线连接真实观测点，未记录日期不补零。',modelTrend:'模型数量',providerTrend:'供应商入口数量',rawData:'查看观测数据',date:'日期',snapshot:'快照',cadence:'SOTA 发版节奏',developer:'研发方',cadenceNote:'使用曾被标为 SOTA 的型号的发布日期，不是核对日期。同厂商各能力方向合并统计，同日发布合并一次，跨平台入口去重；月份或未知日期不参与天数计算。记录不完整，不代表厂商全部发版历史。',events:'有记录的发布',latestGap:'最近两次间隔',medianGap:'间隔中位数',releaseModels:'发布型号与依据',gap:'距上次发布',privacyNote:'统计来自目录历史快照。',reload:'重新读取历史',days:'天',insufficient:'暂无足够记录：至少需要两次有精确日期的发布，才能计算间隔。',noData:'所选范围内没有观测记录。',invalidRange:'开始日期不能晚于结束日期。',secondary:'次级来源',first:'首次记录',current:'当前工作区',error:'快照读取失败，请重试。',coverage:c=>`读取 ${c.commits} 个历史提交。历史旗舰入口中，${c.partialDate} 条只有月份、${c.missingDate} 条没有精确日期、${c.unknownDeveloper} 条研发方未确认，均不参与精确间隔计算。`,theme:'切换明暗主题',change:'区间变化'},
+    en: {recent:'Recent model updates',brand:'Model Catalog',profile:'Catalog composition',hide:'Hide insights',top:'Back to top',health:'Data health',tasks:'Tasks & coverage',scope:'Provider',title:'Data insights',intro:'Catalog history and SOTA release intervals.',loading:'Loading catalog snapshots…',models:'Current models',providers:'Provider entries',samples:'Observation days',last:'Latest snapshot',growth:'Catalog trends',from:'From',to:'To',reset:'All',countNote:'Providers are counted by provider ID, including regional and plan variants. Models use unique (provider, id) pairs. Lines connect observed snapshots; missing dates are not filled with zero.',modelTrend:'Model count',providerTrend:'Provider entry count',rawData:'View observations',date:'Date',snapshot:'Snapshot',cadence:'SOTA release cadence',developer:'Developer',cadenceNote:'Release dates of models ever labeled SOTA, not verification dates. All capability tracks are combined. Same-day releases are one event per developer; platform duplicates are merged. Month-only or unknown dates are excluded from day calculations. This is not a complete release history.',events:'Recorded releases',latestGap:'Latest interval',medianGap:'Median interval',releaseModels:'Models and sources',gap:'Since previous release',privacyNote:'Statistics are based on catalog snapshots.',reload:'Read history again',days:'days',insufficient:'Not enough records: at least two releases with exact dates are needed to calculate an interval.',noData:'No observations within this range.',invalidRange:'The start date must not be later than the end date.',secondary:'Secondary source',first:'First recorded',current:'Working tree',error:'Unable to load the snapshot. Try again.',coverage:c=>`Read ${c.commits} historical commits. Historical flagship entries excluded from exact intervals: ${c.partialDate} month-only dates, ${c.missingDate} missing exact dates, ${c.unknownDeveloper} unconfirmed developers.`,theme:'Toggle theme',change:'Range change'}
   };
   const t = key => copy[lang][key];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -76,6 +76,36 @@ function mountInsights(scope) {
     }).join('')}</td><td>${event.gapDays===null?esc(t('first')):esc(days(event.gapDays))}</td></tr>`).join('');
   }
   let health;
+  function renderRecent() {
+    const en = lang === 'en';
+    if (!data.recent?.added || !data.recent?.released) {
+      $('recent-lists').replaceChildren();
+      $('recent-note').textContent = en
+        ? 'This snapshot lacks recent model data. Reload history after updating the snapshot or restarting the development server.'
+        : '当前快照缺少模型更新记录。请在更新快照或重启开发服务后，点击「重新读取历史」。';
+      return;
+    }
+    $('recent-note').textContent = en
+      ? 'Up to 8 models per group, major developers first. Added dates come from catalog history, excluding the initial snapshot. Releases require an exact date. Common platform aliases are merged.'
+      : '每组按日期列出最近 8 款，优先展示主流厂商。收录日取目录历史首次出现的日期，排除首份快照中的存量。上线日取精确到日的发布日期。常见平台别名已合并。';
+    $('recent-lists').innerHTML = ['added', 'released'].map(field => {
+      const added = field === 'added';
+      const title = added ? (en ? 'New to the catalog' : '新收录') : (en ? 'New releases' : '新上线');
+      const { featured = [], others = [] } = data.recent?.[field] || {};
+      function rows(items) {
+        return items.map(row => {
+          const name = esc(row.name);
+          const link = !added && /^https?:\/\//i.test(row.source)
+            ? `<a href="${esc(row.source)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name;
+          return `<li><time>${esc(row[field])}</time><span>${link}</span><small title="${esc(row.providers.join(', '))}">${esc(row.brand || row.providers[0])}</small></li>`;
+        }).join('');
+      }
+      return `<article><h3>${title}</h3><ul>${rows(featured)}</ul>
+        ${featured.length ? '' : (en ? 'No featured updates' : '暂无主流厂商更新')}
+        ${others.length ? `<details class="insight-data"><summary>${en ? 'Other models' : '其他模型'} · ${others.length}</summary><ul>${rows(others)}</ul></details>` : ''}
+        </article>`;
+    }).join('');
+  }
   function renderHealth() {
     const en = lang === 'en';
     const root = $('health-body');
@@ -237,6 +267,7 @@ function mountInsights(scope) {
     $('stat-models').textContent=number(last.models);$('stat-providers').textContent=number(last.providers);
     $('stat-samples').textContent=number(data.history.length);$('stat-last').textContent=last.date;
     $('coverage-note').textContent=t('coverage')(data.coverage);
+    renderRecent();
     renderHealth();
     const previousScope = $('scope').value;
     const rows = data.profile.breakdown || [];
@@ -277,7 +308,7 @@ function mountInsights(scope) {
       $('developer').dropdown.sync();
       $('insight-content').hidden=false;$('insight-status').hidden=true;render();
       if (prior) {
-        const unchanged = JSON.stringify(previousHealth) === JSON.stringify(health) && ['history', 'profile', 'releases', 'coverage'].every(key =>
+        const unchanged = JSON.stringify(previousHealth) === JSON.stringify(health) && ['recent', 'history', 'profile', 'releases', 'coverage'].every(key =>
           JSON.stringify(prior[key]) === JSON.stringify(next[key]));
         const time = new Date().toLocaleTimeString(lang);
         const result = unchanged ? (lang === 'en' ? 'No changes' : '数据无变化') :

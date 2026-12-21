@@ -30,6 +30,18 @@
     "catalog": "https://docs.pi.dev/latest/subscriptions"
   },
   {
+    "provider": "qwen-token-plan",
+    "ids": [
+      "deepseek-v4.1-flash-1214"
+    ],
+    "kind": "subscription",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-product-updates",
+    "verifiedAt": "2026-12-21",
+    "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
+    "en": "Usage draws on Token Plan credits, not free direct API calls.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
     "provider": "qwen-token-plan-cn",
     "ids": [
       "deepseek-v4-flash-0731",
@@ -55,6 +67,18 @@
     "kind": "subscription",
     "source": "https://help.aliyun.com/zh/model-studio/token-plan-team-overview",
     "verifiedAt": "2026-12-13",
+    "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
+    "en": "Usage draws on Token Plan credits, not free direct API calls.",
+    "catalog": "https://docs.pi.dev/latest/subscriptions"
+  },
+  {
+    "provider": "qwen-token-plan-cn",
+    "ids": [
+      "deepseek-v4.1-flash-1214"
+    ],
+    "kind": "subscription",
+    "source": "https://help.aliyun.com/zh/model-studio/token-plan-product-updates",
+    "verifiedAt": "2026-12-21",
     "zh": "按 Token Plan 套餐扣减额度，不能据此判断直连 API 免费。",
     "en": "Usage draws on Token Plan credits, not free direct API calls.",
     "catalog": "https://docs.pi.dev/latest/subscriptions"
@@ -165,6 +189,18 @@
     "catalog": "https://docs.pi.dev/latest/subscriptions"
   },
   {
+    "provider": "google-ai-ultra",
+    "ids": [
+      "gemini-helium"
+    ],
+    "kind": "subscription",
+    "source": "https://docs.pi.dev/latest/subscriptions",
+    "verifiedAt": "2026-12-21",
+    "zh": "在 Pi 中使用 Google AI Ultra 登录，与其他 Gemini 模型共享每月额度。使用 Gemini API 密钥另行计费。",
+    "en": "Sign in with Google AI Ultra in Pi to share the monthly allowance across Gemini models. Gemini API key usage is billed separately.",
+    "catalog": "https://pi.dev/models/google-ai-ultra/gemini-helium"
+  },
+  {
     "provider": "google",
     "ids": [
       "gemma-4-26b-a4b-it",
@@ -227,6 +263,18 @@
     "catalog": "https://integrate.api.nvidia.com/v1/models"
   },
   {
+    "provider": "nvidia",
+    "ids": [
+      "qwen/qwen4-35b-a3b"
+    ],
+    "kind": "quota",
+    "source": "https://build.nvidia.com/qwen/qwen4-35b-a3b",
+    "verifiedAt": "2026-12-21",
+    "zh": "开发者计划仅提供有用量限制的原型测试，不代表生产部署免费。",
+    "en": "Developer access covers limited prototyping, not production deployment.",
+    "catalog": "https://integrate.api.nvidia.com/v1/models"
+  },
+  {
     "provider": "ant-ling",
     "ids": [
       "ling-3.0-tiny"
@@ -264,7 +312,7 @@
     ],
     "kind": "limited",
     "source": "https://opencode.ai/docs/console/models/#free-models",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-21",
     "zh": "仅 OpenCode 客户端限时开放，受地区、请求或数据使用条款限制。",
     "en": "Limited-time OpenCode client offer. Region, request and data-use conditions apply.",
     "catalog": "https://opencode.ai/zen/v1/models"
@@ -348,6 +396,21 @@
     "kind": "free",
     "source": "https://openrouter.ai/collections/free-models",
     "verifiedAt": "2026-12-13",
+    "zh": "官方免费变体，无需购买点数，有每日及每分钟请求上限。",
+    "en": "Free variant without a credit purchase. Daily and per-minute limits apply.",
+    "catalog": "https://openrouter.ai/api/v1/models"
+  },
+  {
+    "provider": "openrouter",
+    "ids": [
+      "scaledown/toolcall-fast:free",
+      "z-ai/glm-5.3:free",
+      "~z-ai/glm-latest:free",
+      "prime-intellect/intellect-4:free"
+    ],
+    "kind": "free",
+    "source": "https://openrouter.ai/collections/free-models",
+    "verifiedAt": "2026-12-21",
     "zh": "官方免费变体，无需购买点数，有每日及每分钟请求上限。",
     "en": "Free variant without a credit purchase. Daily and per-minute limits apply.",
     "catalog": "https://openrouter.ai/api/v1/models"

@@ -1,3 +1,4 @@
+const { recentModels } = require('./recent.cjs');
 const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const fs = require('node:fs/promises');
@@ -111,7 +112,7 @@ function buildInsights(snapshots, current, generatedAt = new Date().toISOString(
     for (const id of new Set(m.tasks?.map(task => task.id))) row.tasks[id] = (row.tasks[id] || 0) + 1;
   }
   const profile = { total: entries.size, largest, context, weights, breakdown };
-  return { generatedAt, profile, history: [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)), releases,
+  return { generatedAt, recent: recentModels(snapshots, current, day(generatedAt), exactDate), profile, history: [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)), releases,
     coverage: { commits: snapshots.length, missingDate, partialDate, unknownDeveloper, historicalEntrances: identities.size } };
 }
 let cached, inflight;

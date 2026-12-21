@@ -38,7 +38,12 @@
   <button id="hide-insights" data-copy="hide" type="button">隐藏入口</button></header>
 <div id="insight-status" role="status" data-copy="loading">正在读取本地 Git 历史，首次加载可能需要几秒…</div>
 <div id="insight-content" hidden><section class="insight-stats" aria-label="Overview"><div><span data-copy="models">当前模型</span><strong id="stat-models">—</strong></div><div><span data-copy="providers">供应商入口</span><strong id="stat-providers">—</strong></div><div><span data-copy="samples">历史观测日</span><strong id="stat-samples">—</strong></div></section>
-<nav class="section-links"><a href="#data-health" data-copy="health">数据健康度</a><a href="#task-insights" data-copy="tasks">任务与覆盖率</a><a href="#catalog-growth" data-copy="growth">目录数量趋势</a><a href="#catalog-profile" data-copy="profile">当前目录构成</a><a href="#release-cadence" data-copy="cadence">SOTA 发版节奏</a></nav>
+<nav class="section-links"><a href="#recent-models" data-copy="recent">最近更新的模型</a><a href="#data-health" data-copy="health">数据健康度</a><a href="#task-insights" data-copy="tasks">任务与覆盖率</a><a href="#catalog-growth" data-copy="growth">目录数量趋势</a><a href="#catalog-profile" data-copy="profile">当前目录构成</a><a href="#release-cadence" data-copy="cadence">SOTA 发版节奏</a></nav>
+<section class="insight-section" id="recent-models">
+  <h2 data-copy="recent">最近更新的模型</h2>
+  <p class="insight-note" id="recent-note"></p>
+  <div class="insight-charts" id="recent-lists"></div>
+</section>
 <section class="insight-section" id="data-health">
   <h2 data-copy="health">数据健康度</h2>
   <div id="health-body"></div>

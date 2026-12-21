@@ -190,3 +190,25 @@ thead th { border-bottom: 1px solid var(--border); }
 @media (max-width: 600px) {
   #release-cadence { --side-col: 28%; --column-gap: 8px; }
 }
+
+#recent-lists h3 { margin: 0 0 10px; font-size: 16px; }
+#recent-lists ul { list-style: none; margin: 0; padding: 0; }
+#recent-lists li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#recent-lists time { font: 12px var(--mono); color: var(--text-3); }
+#recent-lists small { color: var(--text-2); max-width: 11em; }
+#recent-lists a { color: var(--provider-text); text-decoration: none; }
+#recent-lists a:hover { text-decoration: underline; }
+#recent-lists details { margin-top: 4px; }
+@media (max-width: 520px) {
+  #recent-lists li { grid-template-columns: auto 1fr; gap: 4px 12px; }
+  #recent-lists small { grid-column: 2; }
+}

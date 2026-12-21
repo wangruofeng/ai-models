@@ -43,3 +43,16 @@ test('task coverage deduplicates paths and counts token prices separately from o
     {id:'a', total:2, tasks:{tts:1, asr:1}, classified:1, priced:1, dated:0, context:1, sota:0}
   ]);
 });
+
+test('recent lists separate first appearance from launch and merge platform aliases', () => {
+  const old = model('gpt-old', '2026-01-02');
+  const alias = { ...old, p: 'azure', n: 'GPT Renamed' };
+  const added = model('gemini-new', '2026-01');
+  const other = model('independent', '2026-02-01');
+  const { recent } = buildInsights([snapshot('2026-01-01', [old])],
+    { models: [alias, added, other] }, '2026-01-04T00:00:00Z');
+  assert.deepEqual(recent.added.featured.map(m => m.name), ['gemini-new']);
+  assert.equal(recent.added.others[0].added, '2026-01-04');
+  assert.equal(recent.released.others.length, 0);
+  assert.equal(recent.released.featured.length + recent.released.others.length, 1);
+});

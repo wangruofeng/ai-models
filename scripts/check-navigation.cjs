@@ -29,6 +29,9 @@ async function check(browser, width) {
   assert.equal(count('reactor.webp'), 1);
   await open('about', '#intro-preview img');
   await open('insights', '.health-ring');
+  const recent = page.locator('#recent-lists article > ul');
+  assert.equal(await recent.count(), 2);
+  for (const list of await recent.all()) assert.ok(await list.locator('li').count() > 0);
   assert.equal(await page.locator('.health-parts li').count(), 0);
   const flagged = page.locator('.health-parts details:has(ul)').first();
   if (await flagged.count()) {

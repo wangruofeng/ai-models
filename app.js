@@ -74,7 +74,7 @@ function mountCatalog(scope) {
   }
 
   var ORIGIN = 'https://pi.dev';
-  var state = { query: '', providers: [], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
+  var state = { query: '', providers: [], contextRanges: [], billing: [], sota: 'all', openWeights: 'all', china: 'all' };
   var FILTER_CACHE_KEY = 'pi-model-filters';
   var pkModels = [];
   var pkMode = false;
@@ -160,7 +160,7 @@ function mountCatalog(scope) {
       traitNo: 'No',
       badgeOpen: 'Open',
       badgeChina: 'Chinese',
-      badgeFree: 'Free',
+      billingTitle: 'Billing', billingAll: 'All billing types', badgeFree: 'Free',
       billingLabels: { quota: 'Free quota', limited: 'Limited-time free', subscription: 'Subscription', paid: 'Pay per use', unknown: 'Unverified', tool: 'Paid search' },
       openHelp: 'Includes released model weights with usage restrictions; check the original license.',
       chinaHelp: 'Based on the model developer, regardless of API hosting provider.',
@@ -279,7 +279,7 @@ function mountCatalog(scope) {
       traitNo: '否',
       badgeOpen: '开源',
       badgeChina: '国产',
-      badgeFree: '免费',
+      billingTitle: '计费方式', billingAll: '不限计费方式', badgeFree: '免费',
       billingLabels: { quota: '免费额度', limited: '限时免费', subscription: '订阅套餐', paid: '按量付费', unknown: '待确认', tool: '搜索另计' },
       openHelp: '包含已开放权重但带使用限制的模型，使用时请查阅原始许可证。',
       chinaHelp: '按模型研发方判断，与 API 托管平台无关。',
@@ -377,6 +377,12 @@ function mountCatalog(scope) {
     updateSotaView();
     if (sotaList) return;
     updatePKToggle();
+    const billing = $('billing-filter').dropdown;
+    billing.panel.innerHTML = ['all', ...billingTypes].map(key => {
+      const label = key === 'all' ? t('billingAll') : key === 'free' ? t('badgeFree') : t('billingLabels')[key];
+      return `<label><input type="checkbox" value="${key}">${label}<small></small></label>`;
+    }).join('');
+    billing.values = state.billing;
     document.querySelector('#task-filter summary').textContent = taxonomy.label('tasks');
     els.nameFilter.placeholder = t('filterPlaceholder');
     document.getElementById('provider-search').placeholder = t('apiSearchPlaceholder');
@@ -774,7 +780,6 @@ function mountCatalog(scope) {
       });
     });
     function attributes(m) {
-      if (state.free && !isFreeModel(m)) return false;
       if (['openWeights', 'china'].some(function (key) {
         var value = m.traits && m.traits[key];
         if (state[key] === 'all') return false;
@@ -785,14 +790,29 @@ function mountCatalog(scope) {
       if (state.sota === 'no' && m.sota) return false;
       return true;
     }
-    taxonomy.render(matches.filter(attributes), state.facets);
+    const matchesBilling = m => !state.billing.length || state.billing.includes(billingType(m));
+    taxonomy.render(matches.filter(m => attributes(m) && matchesBilling(m)), state.facets);
     const scoped = matches.filter(m => taxonomy.matches(m, state.facets));
+    const candidates = scoped.filter(attributes);
+    const counts = { all: candidates.length };
+    for (const model of candidates) {
+      const kind = billingType(model);
+      counts[kind] = (counts[kind] || 0) + 1;
+    }
+    const menu = $('billing-filter').dropdown;
+    for (const input of menu.panel.querySelectorAll('input')) {
+      input.nextElementSibling.textContent = (counts[input.value] || 0).toLocaleString(lang);
+    }
+    const selected = menu.trigger.querySelector('small');
+    selected.hidden = !state.billing.length;
+    selected.textContent = state.billing.length;
+    const priced = scoped.filter(matchesBilling);
     quickCounts = {
-      all: matches.length, sota: scoped.filter(m => m.sota).length,
-      openWeights: scoped.filter(m => m.traits?.openWeights).length,
-      china: scoped.filter(m => m.traits?.china).length, free: scoped.filter(isFreeModel).length
+      all: matches.length, sota: priced.filter(m => m.sota).length,
+      openWeights: priced.filter(m => m.traits?.openWeights).length,
+      china: priced.filter(m => m.traits?.china).length
     };
-    return scoped.filter(attributes);
+    return candidates.filter(matchesBilling);
   }
 
   function currentBilling(bill) {
@@ -814,7 +834,28 @@ function mountCatalog(scope) {
   var quickCounts;
   var grouped = false;
   var extraFilters = ['sota', 'openWeights', 'china'];
-  var toggles = ['free', 'favorites'];
+  var toggles = ['favorites'];
+  const billingTypes = ['free', 'quota', 'limited', 'subscription', 'paid', 'unknown'];
+  // 专用订阅渠道可能同时列出折算单价。普通 API 渠道不继承同品牌的会员规则。
+  const planChannels = new Set([
+    'github-copilot', 'openai-codex', 'kimi-coding', 'opencode-go', 'google-ai-ultra',
+    'zai', 'zai-coding-cn', 'volcengine-coding-plan', 'volcengine-agent-plan',
+    'qwen-token-plan', 'qwen-token-plan-cn', 'qwen-token-plan-individual', 'qwen-token-plan-individual-cn',
+    'xiaomi-token-plan-ams', 'xiaomi-token-plan-sgp', 'xiaomi-token-plan-cn'
+  ]);
+
+  function billingType(m) {
+    if (m.billing) {
+      const kind = m.billing.kind;
+      if (!currentBilling(m.billing) || !billingTypes.includes(kind)) return 'unknown';
+      return kind === 'free' && !isFreeModel(m) ? 'unknown' : kind;
+    }
+    if (planChannels.has(m.p)) return 'subscription';
+    if ([m.in, m.out].some(rate => rate === 'Varies' || (Number.isFinite(rate) && rate > 0))) return 'paid';
+    // 按张、按秒等非 Token 报价必须有来源，缺失价格不推断免费。
+    const note = [m.descriptionZh, m.description, m.priceNote?.zh, m.priceNote?.en].join(' ');
+    return (m.source || m.priceNote?.source) && /[¥$￥]\s*\d|\d\s*美元/.test(note) ? 'paid' : 'unknown';
+  }
   var sortLabels = { in: 'thInput', out: 'thOutput', cr: 'thCacheRead', cw: 'thCacheWrite' };
   var modelIndices = new Map();
 
@@ -851,9 +892,10 @@ function mountCatalog(scope) {
   function billingBadge(m) {
     const bill = m.billing;
     if (!bill) return '';
-    const free = isFreeModel(m);
-    const valid = currentBilling(bill) && (bill.kind !== 'free' || free);
-    const kind = valid ? (bill.toolOnly ? 'tool' : bill.kind) : 'unknown';
+    const type = billingType(m);
+    const free = type === 'free';
+    const valid = currentBilling(bill) && type === bill.kind;
+    const kind = valid && bill.toolOnly ? 'tool' : type;
     const label = free ? t('badgeFree') : t('billingLabels')[kind];
     if (!bill.source?.startsWith('https://')) return '<span class="trait-badge">' + label + '</span>';
     const reason = valid && bill[lang === 'zh-CN' ? 'zh' : 'en'];
@@ -926,7 +968,7 @@ function mountCatalog(scope) {
 
   function updateToolbar(count) {
     var traits = extraFilters.filter(function (key) { return state[key] !== 'all'; });
-    var selected = taxonomy.active(state.facets) || traits.length || toggles.some(function (key) { return state[key]; });
+    var selected = state.billing.length || taxonomy.active(state.facets) || traits.length || toggles.some(function (key) { return state[key]; });
     document.querySelectorAll('[data-quick]').forEach(function (button) {
       var key = button.dataset.quick;
       var on = key === 'all' ? !selected : extraFilters.includes(key) ? state[key] === 'yes' : !!state[key];
@@ -1005,7 +1047,7 @@ function mountCatalog(scope) {
     // 键盘切换到部分可见的筛选项时，只滚动筛选栏，避免页面跳动。
     const quickFilters = document.querySelector('.catalog-tools .quick-filters');
     quickFilters.addEventListener('focusin', ({ target }) => {
-      if (!target.matches('[data-quick], #task-filter > summary')) return;
+      if (!target.matches('[data-quick], #task-filter > summary, #billing-filter > summary')) return;
       const bar = quickFilters.getBoundingClientRect();
       const item = target.getBoundingClientRect();
       if (item.left < bar.left) quickFilters.scrollLeft += Math.floor(item.left - bar.left);
@@ -1058,6 +1100,7 @@ function mountCatalog(scope) {
         var key = button.dataset.quick;
         if (key === 'all') {
           state.facets = taxonomy.blank();
+          state.billing = [];
           extraFilters.forEach(function (k) { state[k] = 'all'; });
           toggles.forEach(function (k) { state[k] = false; });
         } else if (extraFilters.includes(key)) state[key] = state[key] === 'yes' ? 'all' : 'yes';
@@ -1277,7 +1320,7 @@ function mountCatalog(scope) {
 
   function saveFilters() {
     try {
-      var defaults = !taxonomy.active(state.facets) && !toggles.some(function (key) { return state[key]; }) && !state.query && !state.providers.length && !state.contextRanges.length &&
+      var defaults = !state.billing.length && !taxonomy.active(state.facets) && !toggles.some(function (key) { return state[key]; }) && !state.query && !state.providers.length && !state.contextRanges.length &&
         state.sota === 'all' && state.openWeights === 'all' && state.china === 'all' &&
         currency === 'USD' && priceSort.direction === 'none';
       if (defaults) localStorage.removeItem(FILTER_CACHE_KEY);
@@ -1297,6 +1340,8 @@ function mountCatalog(scope) {
       var saved = JSON.parse(localStorage.getItem(FILTER_CACHE_KEY));
       if (!saved || !saved.state) return;
       var prior = saved.state;
+      state.billing = Array.isArray(prior.billing) ? billingTypes.filter(key => prior.billing.includes(key))
+        : prior.free === true ? ['free'] : [];
       state.facets = prior.facets || { image: prior.image };
       toggles.forEach(function (key) { state[key] = prior[key] === true; });
       if (typeof prior.query === 'string') state.query = prior.query;
@@ -1321,6 +1366,7 @@ function mountCatalog(scope) {
     els.nameFilter.value = state.query;
     ['sota', 'openWeights', 'china'].forEach(function (key) { els[key + 'Filter'].value = state[key]; });
     updateProviderSummary();
+    $('billing-filter').dropdown.values = state.billing;
     els.contextFilter.dropdown.values = state.contextRanges;
     CatalogDropdown.sync($('advanced'));
     els.currencySelect.value = currency;
@@ -1498,7 +1544,7 @@ function mountCatalog(scope) {
     });
 
     els.reset.addEventListener('click', function () {
-      state = { query: '', providers: [], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
+      state = { query: '', providers: [], contextRanges: [], billing: [], sota: 'all', openWeights: 'all', china: 'all' };
       priceSort = { key: null, direction: 'none' };
       currency = 'USD';
       CatalogDropdown.closeOutside(null);
@@ -1506,6 +1552,11 @@ function mountCatalog(scope) {
       syncUrl();
       render();
       els.nameFilter.focus();
+    });
+
+    $('billing-filter').addEventListener('change', function () {
+      state.billing = this.dropdown.values;
+      render();
     });
 
     els.contextFilter.addEventListener('change', function () {
@@ -1696,7 +1747,7 @@ function mountCatalog(scope) {
         $('sample-endpoint').dropdown.trigger.focus({ preventScroll: true });
       };
       $('browse-models').onclick = () => {
-        state = { query: '', providers: [current], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
+        state = { query: '', providers: [current], contextRanges: [], billing: [], sota: 'all', openWeights: 'all', china: 'all' };
         syncUrl();
         updateFilterControls();
         location.hash = 'catalog';
@@ -1796,7 +1847,7 @@ function mountCatalog(scope) {
     if (params.has('pk') && pkModels.length >= 2) url.hash = 'compare';
     url.searchParams.delete('pk');
     if (params.has('model') && data.models.some(m => m.id === params.get('model'))) {
-      state = { query: params.get('model'), providers: [], contextRanges: [], sota: 'all', openWeights: 'all', china: 'all' };
+      state = { query: params.get('model'), providers: [], contextRanges: [], billing: [], sota: 'all', openWeights: 'all', china: 'all' };
       url.searchParams.delete('model');
     }
     history.replaceState(null, '', url);
