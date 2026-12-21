@@ -37,12 +37,11 @@ function mountCatalog(scope) {
         <a href="https://x.com/oneruofeng" target="_blank" rel="noopener noreferrer" aria-label="X @oneruofeng"><svg class="footer-x-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a id="footer-github" href="https://github.com/wangruofeng/ai-models" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
         <span class="footer-source">
-          <span data-i18n="footerSource">Base catalog from</span>
-          <a class="sticky-nav-logo" href="https://pi.dev/models" aria-label="Pi model catalog" data-i18n-aria="navHome">
-            <svg class="pi-logo-mark" viewBox="0 0 44 44" width="44" height="44" role="img" aria-hidden="true">
-              <text x="22" y="31" font-family="Georgia, 'Times New Roman', serif" font-size="28" text-anchor="middle" fill="currentColor">&#960;</text>
-            </svg>
-          </a>
+          <span data-i18n="footerSource">Catalog sources</span>
+          <a href="https://pi.dev/models">Pi</a>
+          <span data-i18n="footerOfficial">Official provider docs</span>
+          <a href="https://openrouter.ai/models">OpenRouter</a>
+          <a href="https://models.dev/">models.dev</a>
         </span>
       </div>`;
   }
@@ -115,7 +114,6 @@ function mountCatalog(scope) {
       noProviders: 'No matching providers.', noFavorites: 'Star a provider to see its models here.', more: 'Show more', manualCopy: 'Select to copy',
       defaultSort: 'Default order',
       description: 'Catalog of AI models across providers: context window, input/output and cache pricing.',
-      navHome: 'Pi model catalog',
       navAbout: 'About',
       changelog: 'Changelog',
       changelogDescription: 'Major updates to the model catalog, pricing, and API directory.',
@@ -128,7 +126,8 @@ function mountCatalog(scope) {
       apiError: 'Could not load API endpoints. Close and reopen to retry.', apiEmpty: 'No matching endpoints.',
       apiOfficial: 'Official docs', apiPi: 'Pi catalog', apiCommunity: 'Community report', apiCopy: 'Copy Base URL', apiCopied: 'Copied', apiCopyError: 'Select URL to copy',
       footerBlog: 'Blog',
-      footerSource: 'Base catalog from',
+      footerSource: 'Catalog sources',
+      footerOfficial: 'Official provider docs',
       h1: 'Model Catalog',
       h2: 'All models',
       caption: 'All models',
@@ -234,7 +233,6 @@ function mountCatalog(scope) {
       noProviders: '没有匹配的供应商。', noFavorites: '点击供应商旁的星标，即可在这里查看它的全部模型。', more: '加载更多', manualCopy: '请手动复制',
       defaultSort: '默认排序',
       description: '各大提供商的 AI 模型目录：上下文窗口、输入/输出与缓存价格。',
-      navHome: '模型图鉴',
       navAbout: '关于',
       changelog: '更新日志',
       changelogDescription: '记录模型目录、价格和 API 地址的主要更新。',
@@ -247,7 +245,8 @@ function mountCatalog(scope) {
       apiError: '无法读取 API 地址。关闭后重新打开即可重试。', apiEmpty: '没有匹配的 API 地址。',
       apiOfficial: '官方文档', apiPi: 'Pi 目录', apiCommunity: '社区反馈', apiCopy: '复制 Base URL', apiCopied: '已复制', apiCopyError: '请选中地址复制',
       footerBlog: '博客',
-      footerSource: '基础数据来自',
+      footerSource: '目录数据来源',
+      footerOfficial: '厂商官方资料',
       h1: '模型图鉴',
       h2: '全部模型',
       caption: '全部模型',
