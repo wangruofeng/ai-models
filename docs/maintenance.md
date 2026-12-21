@@ -25,6 +25,11 @@ Cloudflare Pages 直接连接 GitHub 仓库，推送到 `main` 后自动部署�
 ├── releases.css    # 发布时间线和移动端供应商选择
 ├── release-archive.json # 带发布日期且已移出目录的型号
 ├── about.html      # 项目介绍
+├── leaderboard.html # 模型评测榜，使用独立的 leaderboard.js 和 leaderboard.css
+├── leaderboard.json # 多源评测原始成绩、来源映射、参照组与权重
+├── benchmarking.js  # 标准化、分领域加权及来源明细
+├── frontier.js      # 斩杀线的价位筛选、图表和预算查询
+├── frontier.css     # 价格和斩杀线的响应式布局
 ├── sota.html       # 旗舰模型
 ├── insights.html   # 数据洞察，默认隐藏入口
 ├── local-insights/ # 健康度评分、历史统计、静态快照及测试
@@ -36,7 +41,7 @@ Cloudflare Pages 直接连接 GitHub 仓库，推送到 `main` 后自动部署�
 ├── sota.css        # 榜单内容区配色与响应式布局
 ├── assets/lab/ # 榜单能量核心页头和各开发方的透明装置插画
 ├── api-examples.js # 本地生成接入示例
-├── navigation.js   # 五个入口共用的导航、收藏和计数
+├── navigation.js   # 各入口共用的导航、收藏和计数
 ├── router.js       # 局部导航、页面依赖及事件清理
 ├── catalog-data.js # 目录及关联 JSON 的请求与缓存
 ├── app.js          # 数据加载、筛选、渲染、主题切换
@@ -47,7 +52,7 @@ Cloudflare Pages 直接连接 GitHub 仓库，推送到 `main` 后自动部署�
 
 ## 页面切换与数据缓存
 
-五个 HTML 入口都可以直接打开。站内切换时保留导航，只替换正文和页面专属样式。目录、发布历史、PK 与 API 地址仍由 `app.js` 按 URL 片段切换。页面模板与依赖首次加载后在当前文档中复用。桌面端指针在侧栏链接停留 100 毫秒后预加载目标模块，浏览器开启节省流量时跳过。局部导航失败时回退到普通页面跳转。
+各 HTML 入口都可以直接打开。站内切换时保留导航，只替换正文和页面专属样式。目录、发布历史、PK 与 API 地址仍由 `app.js` 按 URL 片段切换。页面模板与依赖首次加载后在当前文档中复用。桌面端指针在侧栏链接停留 100 毫秒后预加载目标模块，浏览器开启节省流量时跳过。局部导航失败时回退到普通页面跳转。
 
 页面入口脚本只定义挂载函数，由 `router.js` 调用。绑定到窗口、文档或常驻导航的事件用挂载参数中的 `listen` 注册，异步回调写入页面前检查 `signal.aborted`，避免切换后更新错误的模块。
 
@@ -95,6 +100,23 @@ python3 -B scripts/release_dates.py --write
 代码生成优先采用编程旗舰资料、具体型号资料、渠道描述，最后才用系列推断。渠道明确禁用代码生成时不添加该任务。升级为 `model` 时，在 `evidence` 标明支持该型号的官方说明或编程评测，涉及版本映射时用 `references` 补充出处。未固定的别名、仅有相邻版本评测的入口保留 `family`，并说明疑点。核查示例见[代码生成复核](catalog-data.md#代码生成复核2026-12-13)。
 
 复跑预览应无变更。执行 `python3 -B -m unittest discover -s scripts`、`npm run insights:snapshot`，启动本地服务后用 Playwright 执行 `node scripts/check-tasks.cjs http://localhost:3456/`。同步复核[任务统计](catalog-data.md#模型任务与模态)。
+
+## 模型评测榜
+
+在 Codex 中调用 [`$update-model-leaderboard`](../.agents/skills/update-model-leaderboard/SKILL.md) 即可全量同步。Skill 会核对多方评测、版本和新增型号，按项目目录流程同步报价，更新汇率，并复算分榜和斩杀线。可指定「只预览」或「只更新评测，保留当前目录报价」。默认在本地完成，不提交或部署。
+
+[批次工具](../.agents/skills/update-model-leaderboard/scripts/refresh.py) 在线生成带时间戳的 `reference/ranking-*` 目录。每批保留原始文件、带来源链接和校验值的 `run.json`、候选榜单 `candidate.json`、未匹配的原名 `unmatched.json` 与变更报告 `report.json`。复用同一批次的 `--replay` 不重复联网。加 `--write` 时核对输入、目录和候选内容，通过测试后原子替换，发生变化时原榜单留在批次的 `previous.json`。
+
+### 底层导入和复现
+
+[评测榜](../leaderboard.html)只读 `leaderboard.json`。浏览器展示无需额外依赖。更新快照时用 Python 3.10 以上及 DuckDB 读取 Arena 的 Parquet 文件。在线获取 Terminal-Bench 4.0 归档还需 curl、Chrome 以及 Node 能加载的 Playwright，见[归档读取脚本](../scripts/read-terminal-board.cjs)。可在已安装 Playwright 的环境中用 `uv run --with duckdb python -B scripts/import_livebench.py` 预检。
+
+1. 在线预检可附加 `--save-sources reference/ranking-YYYYMMDD` 保存原始响应，使用尚不存在的目录名。全部来源校验通过才可生成新快照。默认不改写榜单。
+2. 离线复核本轮可用 `uv run --with duckdb python -B scripts/import_livebench.py --sources-dir reference/ranking-20261221 --checked 2026-12-21`。采集日按原文件核对日期填写。确认覆盖后对同一批文件追加 `--write` 写入快照。原文件仅保留在本机。
+3. 更新时检查[来源与评测版本](../scripts/ranking_feeds.py)、[LiveBench 原榜](../scripts/import_livebench.py)、[跨来源型号和档位](../scripts/benchmark-models.json)及[合并逻辑](../scripts/benchmark_sources.py)。逐项核对名称变更、样本数和参照组。同步更新中英文任务说明及[计分口径](catalog-data.md#模型评测榜)。
+4. 运行 `node --test scripts/benchmarking.test.cjs` 独立复算分数并验证每个来源和每项评测都实际贡献综合分。启动本地预览后用 `node scripts/check-leaderboard.cjs http://localhost:3456/` 验证多源榜、原始榜、比价、斩杀线和详情。
+
+[斩杀线与价格](catalog-data.md#斩杀线与价格)共用 `priceKey`。更换版本时核对跨来源型号表中的报价与筛选标记，以及导入脚本中的 `DIRECT`、`ROUTED`、`OPEN_WEIGHTS`、`CHINESE_DEVELOPERS`。核对报价时使用完整的供应商和型号组合，缺失时不自动借用其他版本的价格。导入时将 Frankfurter 美元兑人民币的交易日及汇率写入 `leaderboard.json` 的 `fx`，离线复现需要同批次的 `fx.json`。榜单检查脚本会逐个比较同一预算下的模型，校验各分榜曲线、预算、价格排序与筛选。
 
 ## 更新目录与旗舰标记
 

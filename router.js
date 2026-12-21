@@ -1,7 +1,7 @@
-// 五个静态入口共用一个导航。页面模板、依赖和数据只在当前文档内复用。
+// 静态入口共用一个导航。页面模板、依赖和数据只在当前文档内复用。
 (() => {
   const nav = document.querySelector('.sticky-nav');
-  const files = {catalog:'index.html', sota:'sota.html', about:'about.html',
+  const files = {catalog:'index.html', leaderboard:'leaderboard.html', sota:'sota.html', about:'about.html',
     changelog:'changelog.html', insights:'insights.html'};
   const paths = new Map(Object.entries(files).map(([page, file]) => [new URL(file, location.href).pathname, page]));
   for (const [path, page] of [...paths]) paths.set(path.slice(0, -5), page);
@@ -71,8 +71,11 @@
       if (img.complete && img.naturalWidth) img.classList.add('image-loaded');
     }
     if (typeof CatalogDropdown !== 'undefined') CatalogDropdown.mount();
-    const start = page === 'about' ? mountAbout : page === 'insights' ? mountInsights : mountCatalog;
-    start({signal, listen});
+    const scope = {signal, listen};
+    if (page === 'about') mountAbout(scope);
+    else if (page === 'insights') mountInsights(scope);
+    else if (page === 'leaderboard') mountLeaderboard(scope);
+    else mountCatalog(scope);
   }
 
   async function navigate(url, back = false) {

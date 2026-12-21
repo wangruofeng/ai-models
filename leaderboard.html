@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <link rel="preload" as="fetch" href="data.json" crossorigin>
+  <script defer src="insights-mode.js"></script>
+  <script defer src="catalog-data.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model leaderboard · Model Catalog</title>
+  <script>
+    // 首次绘制前确定语言和主题，不等待页面脚本或目录数据。
+    (() => {
+      const root = document.documentElement;
+      let lang, theme;
+      try {
+        lang = localStorage.getItem('pi-lang');
+        theme = localStorage.getItem('pi-theme');
+      } catch {}
+      root.lang = ['zh-CN', 'en'].includes(lang) ? lang : (/^zh/i.test(navigator.language) ? 'zh-CN' : 'en');
+      if (root.lang === 'zh-CN') document.title = '模型评测榜 · 模型图鉴';
+      root.dataset.theme = ['light', 'dark'].includes(theme) ? theme :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <meta name="description" content="Compare AI models across independent benchmarks, with original results, weights and pricing.">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="site.webmanifest?v=5">
+  <link rel="canonical" href="https://ai-models.wangruofeng007.com/leaderboard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="模型图鉴 · Model Catalog">
+  <meta property="og:title" content="Model leaderboard · Model Catalog">
+  <meta property="og:url" content="https://ai-models.wangruofeng007.com/leaderboard.html">
+  <meta property="og:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="模型图鉴 · Model Catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-models.wangruofeng007.com/assets/brand/og-image.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dropdown.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <link rel="stylesheet" href="frontier.css">
+</head>
+<body>
+  <nav class="sticky-nav" data-page="leaderboard" id="page-top"></nav>
+  <script defer src="navigation.js"></script>
+
+  <main class="content-shell rankings">
+    <header class="rank-heading">
+      <h1><span lang="zh-CN">模型评测榜</span><span lang="en">Model leaderboard</span></h1>
+      <div class="rank-methods" hidden>
+      <select id="rank-basis">
+        <option value="multi">多源加权</option>
+        <option value="live">LiveBench 2.0</option>
+      </select>
+      <button id="rank-method" aria-haspopup="dialog">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+        <span lang="zh-CN">评测来源与依据</span><span lang="en">Sources &amp; scoring</span>
+      </button>
+      </div>
+      <div id="rank-meta"></div>
+    </header>
+    <div id="rank-status" role="status">
+      <span lang="zh-CN">正在读取评测成绩…</span><span lang="en">Loading benchmark scores…</span>
+    </div>
+    <div id="rank-content" hidden>
+      <div class="rank-boards" id="rank-boards" role="group"></div>
+      <p id="rank-description"></p>
+      <div class="rank-tools">
+        <label class="search-field">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 10.4a7.4 7.4 0 1 1-14.8 0 7.4 7.4 0 1 1 14.8 0Zm-2 5.3 5.3 5.4"/></svg>
+          <input id="rank-search" type="search" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <select id="rank-developer"></select>
+        <div class="rank-traits">
+          <label><input type="checkbox" id="rank-china"><span lang="zh-CN">国产模型</span><span lang="en">Chinese</span></label>
+          <label><input type="checkbox" id="rank-open"><span lang="zh-CN">开放权重</span><span lang="en">Open weights</span></label>
+        </div>
+        <div id="rank-views" class="rank-views" role="group">
+          <button data-rank-view="scores"><span lang="zh-CN">榜单</span><span lang="en">Scores</span></button>
+          <button data-rank-view="prices"><span lang="zh-CN">价格</span><span lang="en">Prices</span></button>
+          <button data-rank-view="frontier">
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 4v16h18M4 16h5v-5h6V6h6"/></svg>
+            <span lang="zh-CN">斩杀线</span><span lang="en">Frontier</span>
+          </button>
+        </div>
+      </div>
+      <div class="rank-subhead">
+        <span id="rank-count" role="status"></span>
+        <div class="rank-legend">
+          <span lang="zh-CN">低分</span><span lang="en">Low</span>
+          <i></i><i></i><i></i><i></i><i></i>
+          <span lang="zh-CN">高分</span><span lang="en">High</span>
+        </div>
+        <button id="price-method" aria-haspopup="dialog" hidden><span lang="zh-CN">价格怎么算</span><span lang="en">Pricing method</span></button>
+        <select id="rank-currency" hidden><option>CNY</option><option>USD</option></select>
+      </div>
+      <section id="frontier" aria-labelledby="frontier-y" aria-describedby="rank-description frontier-x" hidden>
+        <div class="frontier-axis"><strong id="frontier-y"></strong><span id="frontier-key"></span></div>
+        <div id="frontier-plot"></div>
+        <div id="frontier-x"></div>
+        <div class="frontier-budget">
+          <label for="frontier-input"><span lang="zh-CN">预算上限</span><span lang="en">Budget</span></label>
+          <div class="budget-field"><span id="frontier-symbol"></span><input id="frontier-input" type="number" inputmode="decimal" min="0" step="any"></div>
+          <div id="budget-match" aria-live="polite"></div>
+        </div>
+        <details class="frontier-list">
+          <summary><span lang="zh-CN">查看全部最优价位</span><span lang="en">All frontier prices</span>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <ol id="frontier-steps"></ol>
+        </details>
+      </section>
+      <div id="price-status" role="status" hidden></div>
+      <table class="rank-table" aria-describedby="rank-description">
+        <thead id="rank-head"></thead>
+        <tbody id="rank-rows"></tbody>
+        <tbody id="rank-disclosure" hidden>
+          <tr><td>
+            <button type="button" id="rank-toggle-unranked" aria-expanded="false" aria-controls="rank-unranked">
+              <span></span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </td></tr>
+        </tbody>
+        <tbody id="rank-unranked" hidden></tbody>
+      </table>
+      <div id="rank-empty" hidden>
+        <p><span lang="zh-CN">没有匹配的模型</span><span lang="en">No matching models</span></p>
+        <button type="button"><span lang="zh-CN">清除筛选</span><span lang="en">Clear filters</span></button>
+      </div>
+      <div id="price-footnote" hidden></div>
+      <footer id="rank-footer"></footer>
+    </div>
+    <dialog class="rank-dialog" aria-labelledby="rank-dialog-title">
+      <div class="rank-dialog-header">
+        <h2 id="rank-dialog-title"></h2>
+        <button id="rank-close" autofocus>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div id="rank-detail"></div>
+    </dialog>
+  </main>
+  <script defer src="dropdown.js"></script>
+  <script defer src="benchmarking.js"></script>
+  <script defer src="frontier.js"></script>
+  <script defer src="leaderboard.js"></script>
+  <script defer src="router.js"></script>
+</body>
+</html>

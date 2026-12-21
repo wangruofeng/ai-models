@@ -217,7 +217,6 @@ h1 { font-size: 28px; font-weight: 700; letter-spacing: -.55px; line-height: 1.3
 .view-switch, .sota-view-toggle { border: 1px solid var(--border-input); border-radius: 8px; color: var(--text-2); height: 33px; }
 #price-controls .select-control { height: 33px; font-weight: 400; }
 #currency-select-dropdown-panel .dropdown-option { font-weight: 400; }
-#currency-select-dropdown-panel .dropdown-option + .dropdown-option { margin-top: 4px; }
 .view-switch { padding: 2px; }
 .view-switch button, .sota-view-toggle { display: grid; place-items: center; }
 .view-switch button { width: 32px; height: 27px; border-radius: 5px; }
@@ -706,7 +705,6 @@ h1 { font-size: 28px; font-weight: 700; letter-spacing: -.55px; line-height: 1.3
 :is(#task-filter, #billing-filter) summary::after { display: block; }
 :is(#task-filter, #billing-filter)[open] summary, :is(#task-filter, #billing-filter) summary.chosen { color: var(--provider-text); box-shadow: inset 0 -2px currentColor; }
 #billing-filter-panel { width: 226px; }
-#billing-filter-panel label + label { margin-top: 3px; }
 #billing-filter-panel small { margin-left: auto; padding: 0; background: transparent; font-weight: 400; }
 #billing-filter:has(input:checked:not([value=all])) summary {
   color: var(--provider-text); box-shadow: inset 0 -2px currentColor;
@@ -715,10 +713,10 @@ h1 { font-size: 28px; font-weight: 700; letter-spacing: -.55px; line-height: 1.3
 #task-filter-panel { padding: 6px 15px; width: 550px; }
 .task-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; padding-block: 6px; border-bottom: 1px solid var(--border); color: var(--text-3); font-size: 12px; }
 #task-filter-panel .task-note button { box-shadow: inset 0 0 0 1px var(--border); }
-#task-filter-panel section { display: grid; grid-template-columns: 128px 1fr; gap: 8px; padding: 10px 0; align-items: start; }
+#task-filter-panel section { display: grid; grid-template-columns: 128px 1fr; gap: var(--dropdown-option-gap); padding: 10px 0; align-items: start; }
 #task-filter-panel section + section { border-top: 1px solid var(--border); }
-#task-filter-panel section div { display: flex; flex-wrap: wrap; gap: 8px; }
-#task-advanced section div, #task-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+#task-filter-panel section div, #task-advanced section div { display: flex; flex-wrap: wrap; gap: var(--dropdown-option-gap); }
+#task-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 #task-filter-panel button, #task-advanced button, #task-chips button {
   display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; min-height: 32px;
   border-radius: 7px; color: var(--text-2); font: 500 13px/1.4 var(--sans); box-shadow: none;

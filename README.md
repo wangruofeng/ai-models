@@ -2,7 +2,7 @@
 
 合并 Pi、厂商官方资料、OpenRouter 和 models.dev 的 AI 模型与价格目录，可按任务、输入输出和能力筛选模型，按供应商查看发布历史、筛选上下文、比较价格、查看 SOTA 旗舰和复制 API 接入地址。
 
-[打开站点](https://ai-models.wangruofeng007.com/) · [更新日志](https://ai-models.wangruofeng007.com/changelog.html)
+[打开站点](https://ai-models.wangruofeng007.com/) · [模型评测榜](leaderboard.html) · [更新日志](https://ai-models.wangruofeng007.com/changelog.html)
 
 ## 本地运行
 
@@ -20,5 +20,5 @@ npm run dev
 ## 文档
 
 - [数据来源与维护口径](docs/catalog-data.md)涵盖价格、补充条目、发布日期、SOTA 和模型标识。
-- [站点使用指南](docs/usage.md)涵盖筛选、发布历史、PK 和 SOTA 页面。
+- [站点使用指南](docs/usage.md)涵盖筛选、模型评测榜、发布历史、PK 和 SOTA 页面。
 - [开发与部署](docs/maintenance.md)涵盖本地配置、目录结构、数据更新、[数据健康度](docs/maintenance.md#数据健康度)和发布。

@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const origin = process.argv[2] || 'http://localhost:3456/';
 const cases = [
   ['index', '#catalog-view h1', '模型目录', 'Catalog'],
+  ['leaderboard', '.rank-heading h1', '模型评测榜', 'Model leaderboard'],
   ['sota', '.lab-hero h1', 'SOTA 榜单', 'SOTA models'],
   ['changelog', '.page-intro h1', '更新日志', 'Changelog']
 ];
@@ -41,6 +42,7 @@ async function check(browser, lang) {
       await checkText();
       load();
       if (file === 'index') await page.waitForSelector('#models-tbody img');
+      if (file === 'leaderboard') await page.waitForSelector('#rank-rows button');
       if (file === 'sota') await page.waitForSelector('.sota-card');
       await checkText();
       console.log(file, lang, 'OK');

@@ -8,6 +8,7 @@ const catalogNav = (() => {
   const paths = {
     grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
     trophy: 'M6 3h12v5q0 8-6 8T6 8ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v4m-4 1h8',
+    podium: 'M3 20V10h6v10m0-10V4h6v16m0-7h6v7M2 20h20',
     calendar: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7.5 3v4m9-4v4M3 10h18M7 14h2m3 0h2m-7 3.5h2',
     compare: 'M2.5 2.5 7 3.5 18 14.5 14.5 18 3.5 7ZM12 8.5l5-5 4.5-1-1 4.5-5 5M8.5 12 6 14.5M9.5 18l2.5-2.5M4.5 13l6.5 6.5M13 19.5l6.5-6.5M7.75 16.25 3 21m18 0-4.75-4.75M2 20l2 2m16 0 2-2',
     code: 'm7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
@@ -38,6 +39,7 @@ const catalogNav = (() => {
   let home = page === 'catalog' ? '' : 'index.html';
   const routes = {
     catalog: [home || '#catalog', 'grid', '模型目录', 'Catalog'],
+    leaderboard: ['leaderboard.html', 'podium', '评测榜单', 'Leaderboard'],
     sota: ['sota.html', 'trophy', 'SOTA 榜单', 'SOTA'],
     releases: [home + '#releases', 'calendar', '发布历史', 'Releases'],
     compare: [home + '#compare', 'compare', '模型 PK', 'Compare'],
@@ -61,7 +63,7 @@ const catalogNav = (() => {
       ${icon(glyph)}<span data-nav="${key}"></span>${counter ? `<small id="${counter}"></small>` : ''}</a>`;
   }
   const logo = '<a class="wordmark" href="index.html" data-i18n-title="catalog"><img src="icon.svg?v=5" alt="" width="32" height="32"><span data-nav="brand">Model Catalog</span></a>';
-  const links = ['catalog','sota','releases','compare','api'].map(link).join('');
+  const links = ['catalog','leaderboard','sota','releases','compare','api'].map(link).join('');
   const extra = link('changelog') + link('about');
   const saved = `<div class="saved">
     <div class="saved-label"><span data-nav="saved"></span><a href="${home}#providers" data-hint="all">${icon('plus')}</a></div>
@@ -182,6 +184,7 @@ const catalogNav = (() => {
   function search() {
     if (active === 'api') $('api-search').focus();
     else if (active === 'releases') $('release-search').focus();
+    else if (active === 'leaderboard') $('rank-search').focus();
     else if (active === 'catalog') {
       $('name-filter').focus();
       $('name-filter').select();

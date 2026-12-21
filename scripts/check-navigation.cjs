@@ -23,6 +23,9 @@ async function check(browser, width) {
     assert.equal(await page.locator('[data-route][aria-current]').getAttribute('data-route'), key);
     assert(await side.evaluate(node => node.isConnected));
   }
+  await open('leaderboard', '#rank-rows button');
+  await page.keyboard.press('Control+k');
+  await page.waitForSelector('#rank-search:focus');
   await open('sota', '.sota-card');
   await page.waitForSelector('.lab-landscape img.image-loaded');
   await page.click('#theme-toggle');
@@ -43,16 +46,21 @@ async function check(browser, width) {
   await open('releases', '#releases-view');
   await open('compare', '#compare-view');
   await open('api', '#api-view');
+  await open('leaderboard', '#rank-rows button');
   await open('sota', '.sota-card');
   await page.goBack();
+  await page.waitForSelector('#rank-rows button');
+  await page.goBack();
   await page.waitForSelector('#api-view');
+  await page.goForward();
+  await page.waitForSelector('#rank-rows button');
   await page.goForward();
   await page.waitForSelector('.sota-card');
   assert(await saved.evaluate(node => node.isConnected));
   await page.setViewportSize({width: width === 390 ? 1440 : 390, height: 900});
   await page.waitForTimeout(100);
   await page.setViewportSize({width, height: 900});
-  for (const file of ['data.json', 'provider-apis.json', 'sota.html', 'local-insights/snapshot.json']) {
+  for (const file of ['data.json', 'provider-apis.json', 'sota.html', 'leaderboard.html', 'leaderboard.json', 'local-insights/snapshot.json']) {
     assert.equal(count(file), 1, file);
   }
   await page.evaluate(() => {
@@ -72,7 +80,7 @@ async function check(browser, width) {
   const workspace = page.locator('.breadcrumb a[data-nav=workspace]');
   if (await workspace.isVisible()) {
     for (const [key, selector] of Object.entries({
-      sota: '.sota-card', releases: '#releases-view', compare: '#compare-view',
+      leaderboard: '#rank-rows button', sota: '.sota-card', releases: '#releases-view', compare: '#compare-view',
       api: '#api-view', insights: '.health-ring', changelog: '.changelog-page', about: '#intro-preview img'
     })) {
       await open(key, selector);

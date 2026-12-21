@@ -1,0 +1,4 @@
+interface:
+  display_name: "更新模型评测榜"
+  short_description: "同步多家评测成绩、型号、价格与汇率，复算榜单和斩杀线并验证"
+  default_prompt: "使用 $update-model-leaderboard 全量更新本项目的模型评测榜、价格和斩杀线，核对新增型号并报告变化。"
