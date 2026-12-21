@@ -5,7 +5,7 @@ description: 合并 Pi、OpenAI、OpenRouter 和 models.dev 目录更新本项�
 
 # 更新模型目录
 
-本项目是零构建依赖的静态站点，默认同时抓取 Pi HTML、OpenAI 模型目录与发布日志、OpenRouter API 和 models.dev。每次同步自动交叉核实发布日期，包括新增入口、非旗舰和以往未补齐的入口。规则见 docs/catalog-data.md。
+本项目是零构建依赖的静态站点，默认同时抓取 Pi JSON API（pi.dev/api/models）、OpenAI 模型目录与发布日志、OpenRouter API 和 models.dev。每次同步自动交叉核实发布日期，包括新增入口、非旗舰和以往未补齐的入口。规则见 docs/catalog-data.md。
 
 在项目根目录执行：
 
@@ -16,7 +16,7 @@ node --check app.js
 git diff --check
 ```
 
-第一条只抓取、校验并预览新增／移除／变更统计。用户已经要求更新时，校验通过后直接执行 `--write`，无需重复确认。第二条会重新获取最新数据并写入文件。离线回归同时指定 `--html /tmp/pi-models.html --sources-dir /tmp/snapshots`，目录下 dev、or、vercel、oa、log 对应脚本 URLS 的原始响应。
+第一条只抓取、校验并预览新增／移除／变更统计。用户已经要求更新时，校验通过后直接执行 `--write`，无需重复确认。第二条会重新获取最新数据并写入文件。离线回归同时指定 `--html /tmp/pi-models.json --sources-dir /tmp/snapshots`，`--html` 提供 pi.dev/api/models 的原始 JSON 响应，目录下 dev、or、vercel、oa、log 对应脚本 URLS 的原始响应。
 
 完整同步在旗舰归组后按渠道刷新任务，Vercel AI Gateway 用于任务、能力和计费冲突检查。只更新任务时运行 `python3 -B scripts/refresh_tasks.py` 预览，再加 `--write`。离线时用 `--sources-dir` 提供 dev、or、vercel。具体型号和系列推断分开记录，规则及验证见 docs/maintenance.md「单独更新任务标签」。复核 docs/catalog-data.md 的统计，并运行 `npm run insights:snapshot`。
 

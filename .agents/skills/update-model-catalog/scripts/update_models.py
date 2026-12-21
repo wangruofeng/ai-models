@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter
 from datetime import datetime
-from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -11,7 +10,10 @@ import sys
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-URL = 'https://pi.dev/models'
+# pi.dev 于 2026-12-22 改版：目录页改为客户端渲染，完整数据在 JSON API。
+# 页面仍展示模型总数，同步时用于交叉核对，防止 API 返回不完整数据。
+URL = 'https://pi.dev/api/models'
+PAGE_URL = 'https://pi.dev/models'
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import billing
@@ -33,62 +35,32 @@ MANUAL_OVERRIDES = {
 }
 SUBSCRIPTION_PROVIDERS = {'zai', 'zai-coding-cn'}
 
+# OpenRouter 路由条目按请求动态计价；JSON API 中这类入口价格为 0，沿用旧版页面的 Varies 标注。
+VARIES_OVERRIDES = {('openrouter', 'auto'), ('openrouter', 'openrouter/auto'), ('openrouter', 'openrouter/fusion')}
 
-class CatalogParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.models, self.providers = [], []
-        self.row = self.cell = None
-        self.link = False
-        self.group = None
-        self.group_text = ''
 
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == 'tr' and attrs.get('data-model-group') == 'true':
-            self.group = attrs['data-model-group-provider']
-            self.group_text = ''
-        if tag == 'tr' and attrs.get('data-model-row') == 'true':
-            self.row = {'provider': attrs['data-model-provider'], 'id': attrs['data-model-id']}
-            self.values = []
-        if self.row is not None:
-            if tag == 'a':
-                self.row.update(href=attrs['href'], name='')
-                self.link = True
-            if tag == 'td':
-                self.cell = ''
-
-    def handle_data(self, value):
-        if self.group is not None:
-            self.group_text += value
-        if self.row is not None:
-            if self.link:
-                self.row['name'] += value
-            if self.cell is not None:
-                self.cell += value
-
-    def handle_endtag(self, tag):
-        if tag == 'a':
-            self.link = False
-        if tag == 'td' and self.cell is not None:
-            self.values.append(self.cell.strip())
-            self.cell = None
-        if tag == 'tr':
-            if self.group is not None:
-                count = re.search(r'\(([\d,]+) models?\)', self.group_text)
-                if not count:
-                    raise ValueError('无法解析 provider 模型数量')
-                self.providers.append({'provider': self.group, 'count': int(count[1].replace(',', ''))})
-                self.group = None
-            if self.row is not None:
-                if len(self.values) != 5 or not self.row.get('name'):
-                    raise ValueError('模型表格结构已变化')
-                self.row.update(zip(FIELDS, self.values))
-                self.models.append(self.row)
-                self.row = None
+def load_source(api_text):
+    catalog = json.loads(api_text)
+    # 空分组（如尚未上架模型的供应商占位）不产生入口，跳过。
+    providers = [{'provider': name, 'count': len(models)} for name, models in catalog.items() if models]
+    models = []
+    for name, entries in catalog.items():
+        for model_id, model in entries.items():
+            cost = model.get('cost') or {}
+            models.append({
+                'provider': name, 'id': model_id,
+                'name': model.get('name') or model_id,
+                'href': f'/models/{name}/{model_id}'.replace(':', '-'),
+                'context': model.get('contextWindow'),
+                'input': cost.get('input'), 'output': cost.get('output'),
+                'cacheRead': cost.get('cacheRead'), 'cacheWrite': cost.get('cacheWrite'),
+            })
+    return providers, models
 
 
 def number(value):
+    if isinstance(value, (int, float)):
+        return value
     value = value.replace(',', '').replace('$', '').strip()
     if value == 'Varies':
         return value
@@ -109,32 +81,52 @@ def keyed(models):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
-    parser.add_argument('--html', type=Path, help='使用本地原始 HTML，跳过网络请求')
+    parser.add_argument('--html', type=Path, help='使用本地原始 JSON（pi.dev/api/models 响应），跳过网络请求')
     parser.add_argument('--sources-dir', type=Path, help='离线读取目录和发布日期快照，文件名见 SKILL.md')
     args = parser.parse_args()
+    headers = {'User-Agent': 'ai-models-catalog-sync/1.0'}
     if args.html:
-        html = args.html.read_text()
+        api_text = args.html.read_text()
+        expected = None
     else:
-        with urlopen(Request(URL, headers={'User-Agent': 'ai-models-catalog-sync/1.0'}), timeout=60) as response:
-            html = response.read().decode('utf-8')
-    table = CatalogParser()
-    table.feed(html)
-    total = re.search(r'id="modelsCount"[^>]*>\s*([\d,]+)\s*/\s*([\d,]+)', html)
-    if not total or int(total[1].replace(',', '')) != int(total[2].replace(',', '')):
-        raise ValueError('无法确认源站完整模型总数')
-    expected = int(total[2].replace(',', ''))
-    counts = Counter(m['provider'] for m in table.models)
-    if not expected or len(table.models) != expected:
+        with urlopen(Request(URL, headers=headers), timeout=60) as response:
+            api_text = response.read().decode('utf-8')
+        with urlopen(Request(PAGE_URL, headers=headers), timeout=60) as response:
+            page = response.read().decode('utf-8')
+        shown = re.search(r'data-filter-region="filter-bar-results">Show ([\d,]+) models', page)
+        if not shown:
+            raise ValueError('无法确认源站完整模型总数')
+        expected = int(shown[1].replace(',', ''))
+    table_providers, table_models = load_source(api_text)
+    if expected is None:
+        expected = sum(p['count'] for p in table_providers)
+    counts = Counter(m['provider'] for m in table_models)
+    if not expected or len(table_models) != expected:
         raise ValueError('源站模型总数与提取结果不一致')
-    if len(table.providers) != len(counts) or any(counts[p['provider']] != p['count'] for p in table.providers):
+    if len(table_providers) != len(counts) or any(counts[p['provider']] != p['count'] for p in table_providers):
         raise ValueError('provider 分组与提取数量不一致')
-    if len({p['provider'] for p in table.providers}) != len(table.providers):
+    if len({p['provider'] for p in table_providers}) != len(table_providers):
         raise ValueError('provider 分组重复')
-    models = [dict(zip(['p', 'n', 'id', 'ctx', 'in', 'out', 'cr', 'cw'],
-                      [m['provider'], m['name'], m['id']] + [number(m[k]) for k in FIELDS])) for m in table.models]
-    source = keyed(models)
     old = json.loads((ROOT / 'data.json').read_text())
     previous = keyed(old['models'])
+    # pi.dev API 保留原始大小写（如 HF 仓库名），目录沿用旧版页面的小写规范 ID。
+    # 同一 provider 下仅大小写不同的 ID 视为同一入口，沿用目录现有写法，
+    # 避免 sota、billing、release 等按精确 (provider, id) 保留的字段断链。
+    fold = {(p.lower(), i.lower()): (p, i) for p, i in previous}
+    for m in table_models:
+        canonical = fold.get((m['provider'].lower(), m['id'].lower()))
+        if canonical and canonical[1] != m['id']:
+            m['id'] = canonical[1]
+            m['href'] = f'/models/{canonical[0]}/{canonical[1]}'.replace(':', '-')
+    models = []
+    for m in table_models:
+        values = [m['provider'], m['name'], m['id']]
+        if (m['provider'], m['id']) in VARIES_OVERRIDES:
+            values += [number(m['context'])] + ['Varies'] * 4
+        else:
+            values += [number(m[k]) for k in FIELDS]
+        models.append(dict(zip(['p', 'n', 'id', 'ctx', 'in', 'out', 'cr', 'cw'], values)))
+    source = keyed(models)
     for model in models:
         prior = previous.get((model['p'], model['id']), {})
         for field in ('sota', 'traits', 'imageGeneration', 'release', 'priceNote'):
@@ -155,7 +147,7 @@ def main():
     print('OpenAI 待核对：', [i for p, i, _ in report['review'] if p == 'openai' and i.startswith('gpt-')])
     if args.write:
         print('核对清单：reference/catalog-review.json')
-    providers = [p['provider'] for p in table.providers]
+    providers = [p['provider'] for p in table_providers]
     for model in supplements:
         if model['p'] not in providers:
             providers.append(model['p'])
@@ -175,7 +167,7 @@ def main():
     current = keyed(models)
     counts = Counter(m['p'] for m in models)
     data = {'providers': [{'name': p, 'count': counts[p]} for p in providers], 'models': models}
-    raw = {'providers': table.providers, 'models': table.models, 'total': expected}
+    raw = {'providers': table_providers, 'models': table_models, 'total': expected}
     date = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y-%m-%d')
     readme_path = ROOT / 'README.md'
     readme = readme_path.read_text()
