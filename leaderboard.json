@@ -398,7 +398,6 @@
         "vals": "anthropic/claude-opus-5-5",
         "epoch": "claude-opus-5-5_max",
         "mazur": "Claude Opus 5.5 (high reasoning)",
-        "aa": "Claude Opus 5.5 (Max, Default Fallback)",
         "terminal": "Opus 5.5 · Claude Code · max",
         "cognition": "Claude Opus 5.5 · max",
         "proximal": "Claude Opus 5.5",
@@ -408,6 +407,80 @@
         "bull": "anthropic/claude-opus-5.5@reasoning=max",
         "text": "Claude Opus 5.5 (High)",
         "webdev": "Claude Opus 5.5 (Max)"
+      }
+    },
+    {
+      "id": "claude-opus-5.6",
+      "name": "Claude Opus 5.6",
+      "developer": "Anthropic",
+      "effort": "max",
+      "catalogId": "claude-opus-5-6",
+      "priceKey": [
+        "anthropic",
+        "claude-opus-5-6"
+      ],
+      "china": false,
+      "openWeights": false,
+      "scores": {
+        "long_agentic": 80.0,
+        "coding": 88.5,
+        "reasoning": 92.1,
+        "research": 93.4,
+        "data_analysis": 84.9,
+        "browser": 97.4,
+        "design": 83.8
+      },
+      "details": {
+        "long_agentic": [
+          44.4,
+          100.0,
+          67.1,
+          72.6,
+          97.5,
+          109.7
+        ],
+        "coding": [
+          100.0,
+          100.0,
+          79.0
+        ],
+        "reasoning": [
+          86.5,
+          100.0,
+          98.0,
+          84.0
+        ],
+        "research": [
+          96.4,
+          98.5,
+          92.1,
+          86.2,
+          89.3
+        ],
+        "data_analysis": [
+          90.6,
+          66.1,
+          98.0
+        ],
+        "browser": [
+          99.2,
+          98.2,
+          97.8,
+          92.3,
+          100.0
+        ],
+        "design": [
+          93.1,
+          85.7,
+          78.6
+        ]
+      },
+      "versions": {
+        "vals": "anthropic/claude-opus-5-6",
+        "epoch": "claude-opus-5-6_max",
+        "mazur": "Claude Opus 5.6 (high reasoning)",
+        "aa": "Claude Opus 5.6 (Max, Default Fallback)",
+        "cognition": "Claude Opus 5.6 · max"
       }
     },
     {
@@ -480,7 +553,6 @@
         "vals": "anthropic/claude-sonnet-5-5",
         "epoch": "claude-sonnet-5-5_max",
         "mazur": "Claude Sonnet 5.5 (high reasoning)",
-        "aa": "Claude Sonnet 5.5 (Max, Default Fallback)",
         "terminal": "Sonnet 5.5 · Claude Code · max",
         "cognition": "Claude Sonnet 5.5 · max",
         "proximal": "Claude Sonnet 5.5",
@@ -490,6 +562,80 @@
         "bull": "anthropic/claude-sonnet-5.5@reasoning=max",
         "text": "Claude Sonnet 5.5 (xHigh)",
         "webdev": "Claude Sonnet 5.5 (xHigh)"
+      }
+    },
+    {
+      "id": "claude-sonnet-5.6",
+      "name": "Claude Sonnet 5.6",
+      "developer": "Anthropic",
+      "effort": "max",
+      "catalogId": "claude-sonnet-5-6",
+      "priceKey": [
+        "anthropic",
+        "claude-sonnet-5-6"
+      ],
+      "china": false,
+      "openWeights": false,
+      "scores": {
+        "long_agentic": 75.5,
+        "coding": 88.1,
+        "reasoning": 89.2,
+        "research": 86.4,
+        "data_analysis": 75.7,
+        "browser": 83.3,
+        "design": 84.9
+      },
+      "details": {
+        "long_agentic": [
+          77.8,
+          85.4,
+          56.7,
+          72.1,
+          77.2,
+          85.6
+        ],
+        "coding": [
+          100.0,
+          100.0,
+          78.1
+        ],
+        "reasoning": [
+          82.7,
+          100.0,
+          98.0,
+          76.0
+        ],
+        "research": [
+          95.6,
+          98.3,
+          68.6,
+          71.2,
+          94.2
+        ],
+        "data_analysis": [
+          73.0,
+          56.2,
+          98.0
+        ],
+        "browser": [
+          81.0,
+          69.6,
+          84.7,
+          84.8,
+          100.0
+        ],
+        "design": [
+          92.4,
+          84.1,
+          82.2
+        ]
+      },
+      "versions": {
+        "vals": "anthropic/claude-sonnet-5-6",
+        "epoch": "claude-sonnet-5-6_max",
+        "mazur": "Claude Sonnet 5.6 (high reasoning)",
+        "aa": "Claude Sonnet 5.6 (Max, Default Fallback)",
+        "cognition": "Claude Sonnet 5.6 · max"
       }
     },
     {
@@ -1803,7 +1949,7 @@
         "vals": "kimi/kimi-k3.1-pro",
         "epoch": "kimi-k3.1-pro-together_max",
         "mazur": "Kimi K3.1 Pro (high reasoning)",
-        "aa": "Kimi K3.1 Pro",
+        "aa": "Kimi K3.1 Pro (Max)",
         "terminal": "Kimi K3.1 Pro · Claude Code · max",
         "cognition": "Kimi K3.1 Pro · max",
         "tap": "kimi-k3.1-pro · claude · max",
@@ -2774,7 +2920,7 @@
     }
   ],
   "benchmarking": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "providers": {
       "aa": [
         "Artificial Analysis",
@@ -2842,9 +2988,11 @@
       "claude-opus-4.8",
       "claude-opus-5",
       "claude-opus-5.5",
+      "claude-opus-5.6",
       "claude-sonnet-4.6",
       "claude-sonnet-5",
       "claude-sonnet-5.5",
+      "claude-sonnet-5.6",
       "deepseek-v4-flash-0731",
       "deepseek-v4-pro-0813",
       "deepseek-v4.1-flash",
@@ -3030,7 +3178,9 @@
         "values": {
           "gpt-6.3-astra": 85.217,
           "claude-fable-5.2": 83.519,
+          "claude-sonnet-5.6": 83.286,
           "claude-sonnet-5.5": 80.88,
+          "claude-opus-5.6": 80.465,
           "gemini-4-neon": 80.228,
           "gpt-6.2-sol": 79.483,
           "claude-fable-5.1": 78.729,
@@ -3085,7 +3235,7 @@
           "inkling": 12.354,
           "inkling-small": 11.117
         },
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "family": "vibe"
       },
       "excel": {
@@ -3097,9 +3247,11 @@
           "gpt-6.3-astra": 78.235,
           "claude-fable-5.2": 77.377,
           "claude-fable-5.1": 76.728,
+          "claude-opus-5.6": 76.482,
           "gemini-4-carbon": 76.468,
           "gemini-4-neon": 76.46,
           "gpt-6.2-astra": 76.03,
+          "claude-sonnet-5.6": 76.0,
           "claude-sonnet-5.5": 75.899,
           "claude-opus-5.5": 75.836,
           "gemini-4-hydrogen": 75.798,
@@ -3149,7 +3301,7 @@
           "inkling": 40.971,
           "inkling-small": 40.823
         },
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "family": "excel"
       },
       "finance": {
@@ -3160,6 +3312,7 @@
         "values": {
           "claude-fable-5.2": 69.47,
           "gemini-4-neon": 68.558,
+          "claude-opus-5.6": 67.896,
           "claude-opus-5.5": 67.846,
           "gemini-4-argon": 67.658,
           "muse-wonder-full": 67.575,
@@ -3176,6 +3329,7 @@
           "gemini-helium": 65.241,
           "deepseek-v4.1-flash-1214": 65.218,
           "gemini-4-hydrogen": 65.118,
+          "claude-sonnet-5.6": 65.008,
           "glm-5.3": 65.004,
           "hy4": 64.705,
           "mimo-v2.6-pro": 64.259,
@@ -3211,7 +3365,7 @@
           "inkling": 49.873,
           "inkling-small": 44.776
         },
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "family": "finance"
       },
       "legal": {
@@ -3227,6 +3381,7 @@
           "claude-opus-5": 61.058,
           "gemini-4-hydrogen": 61.058,
           "muse-spark-1.3": 59.615,
+          "claude-opus-5.6": 58.654,
           "gpt-6.3-astra": 58.173,
           "claude-opus-5.5": 57.212,
           "muse-wonder-1.0": 56.25,
@@ -3236,6 +3391,7 @@
           "glm-5.4": 53.365,
           "mimo-v2.6-pro": 53.365,
           "kimi-k3": 52.885,
+          "claude-sonnet-5.6": 51.923,
           "muse-ember-1.0": 51.442,
           "inkling-2-small": 50.962,
           "muse-glimmer-1.5": 50.962,
@@ -3267,7 +3423,7 @@
           "inkling-small": 25.481,
           "inkling-2-mini": 19.712
         },
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "family": "legal"
       },
       "tax": {
@@ -3295,6 +3451,7 @@
           "deepseek-v4.1-flash-1214": 41.765,
           "qwen4-max": 40.35,
           "inkling-2-small": 38.909,
+          "claude-opus-5.6": 38.289,
           "claude-fable-5": 38.281,
           "muse-ember-1.0": 38.233,
           "muse-wonder-1.0": 36.269,
@@ -3314,6 +3471,7 @@
           "glm-5.3-flash": 31.55,
           "gpt-5.6-sol": 31.088,
           "gpt-6.3-astra": 31.027,
+          "claude-sonnet-5.6": 30.987,
           "qwen3.8-27b": 30.894,
           "mistral-large-4-0": 30.668,
           "gpt-5.6-terra": 30.035,
@@ -3368,7 +3526,7 @@
           "gemini-3.1-flash-lite-preview": 3.109,
           "mercury-2.5": 2.487
         },
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "family": "tax"
       },
       "program": {
@@ -3377,9 +3535,11 @@
         "url": "https://www.vals.ai/benchmarks/programbench",
         "unit": "%",
         "values": {
+          "claude-opus-5.6": 22.0,
           "claude-fable-5.2": 19.0,
           "gpt-6.3-astra": 18.5,
           "claude-opus-5.5": 18.5,
+          "claude-sonnet-5.6": 17.0,
           "claude-fable-5.1": 7.0,
           "claude-sonnet-5.5": 6.5,
           "gpt-6-astra": 5.5,
@@ -3441,7 +3601,7 @@
           "gemini-3.1-flash-lite-preview": 0.0,
           "minimax-m2.7": 0.0
         },
-        "date": "2026-12-09",
+        "date": "2026-12-21",
         "family": "program"
       },
       "science": {
@@ -3452,11 +3612,13 @@
         "values": {
           "gpt-6.3-astra": 81.429,
           "gpt-6.2-astra": 81.429,
+          "claude-opus-5.6": 71.429,
           "gemini-4-neon": 68.571,
           "gpt-6-astra": 68.571,
           "gpt-6.2-sol": 67.143,
           "claude-fable-5.2": 60.0,
           "gpt-6.1-sol": 57.143,
+          "claude-sonnet-5.6": 55.714,
           "claude-opus-5.5": 50.0,
           "claude-sonnet-5.5": 50.0,
           "gemini-4-argon": 48.571,
@@ -3500,7 +3662,7 @@
           "gpt-5.6-luna": 0.0,
           "qwen3.8-27b": 0.0
         },
-        "date": "2026-12-11",
+        "date": "2026-12-21",
         "family": "terminal_science"
       },
       "mystery": {
@@ -3509,7 +3671,9 @@
         "url": "https://www.vals.ai/benchmarks/mysterymechanism",
         "unit": "%",
         "values": {
+          "claude-sonnet-5.6": 63.063,
           "gpt-6.3-astra": 60.811,
+          "claude-opus-5.6": 59.459,
           "gpt-6-astra": 53.153,
           "gpt-6.2-astra": 53.153,
           "claude-fable-5.2": 51.802,
@@ -3530,6 +3694,7 @@
           "gpt-6-sol": 30.18,
           "muse-wonder-1.0": 27.477,
           "kimi-k3.1-pro": 26.126,
+          "muse-glimmer-1.5": 25.676,
           "inkling-2-small": 25.225,
           "grok-4.7": 25.225,
           "qwen3.8-max": 23.874,
@@ -3546,7 +3711,7 @@
           "ergo-1.0": 14.865,
           "gpt-5.6-luna": 14.414
         },
-        "date": "2026-12-11",
+        "date": "2026-12-21",
         "family": "mystery"
       },
       "bio": {
@@ -3559,6 +3724,7 @@
           "claude-sonnet-5.5": 81.111,
           "gpt-6.2-astra": 80.741,
           "gemini-4-neon": 80.0,
+          "claude-sonnet-5.6": 79.63,
           "gpt-6.1-sol": 79.63,
           "gpt-6-astra": 79.259,
           "claude-opus-5.5": 79.259,
@@ -3568,6 +3734,7 @@
           "gemini-4-argon": 76.296,
           "kimi-k3.1-pro": 75.556,
           "gpt-6-sol": 74.815,
+          "claude-opus-5.6": 74.444,
           "muse-wonder-full": 73.333,
           "kimi-k3": 72.593,
           "grok-4.6": 72.222,
@@ -3592,7 +3759,7 @@
           "inkling-2-mini": 47.778,
           "beam-1.0": 42.593
         },
-        "date": "2026-12-12",
+        "date": "2026-12-21",
         "family": "bio"
       },
       "harvey": {
@@ -3640,6 +3807,8 @@
           "hy4-preview": 8.75,
           "minimax-m3.1-flash": 7.5,
           "gpt-6-astra": 7.083,
+          "claude-sonnet-5.6": 6.667,
+          "claude-opus-5.6": 6.667,
           "gpt-6.1-sol": 6.25,
           "hy4-flash": 5.417,
           "mercury-3": 5.0,
@@ -3652,7 +3821,7 @@
           "inkling-small": 2.917,
           "gpt-6.1-terra": 1.667
         },
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "family": "harvey"
       },
       "math": {
@@ -3739,6 +3908,8 @@
         "url": "https://epoch.ai/benchmarks/use-this-data",
         "unit": "%",
         "values": {
+          "claude-sonnet-5.6": 57.0,
+          "claude-opus-5.6": 80.0,
           "gpt-6.3-astra": 85.0,
           "muse-ember-1.1": 47.0,
           "hy4": 48.0,
@@ -3821,6 +3992,8 @@
         "url": "https://epoch.ai/benchmarks/use-this-data",
         "unit": "%",
         "values": {
+          "claude-sonnet-5.6": 86.0,
+          "claude-opus-5.6": 98.0,
           "mistral-5-flash": 37.0,
           "gpt-6.3-astra": 97.0,
           "muse-ember-1.1": 33.0,
@@ -3895,6 +4068,8 @@
         "url": "https://epoch.ai/benchmarks/use-this-data",
         "unit": "%",
         "values": {
+          "claude-opus-5.6": 89.1,
+          "claude-sonnet-5.6": 72.4,
           "mistral-5-flash": 29.6,
           "gpt-6.3-astra": 76.4,
           "muse-ember-1.1": 29.6,
@@ -3968,6 +4143,7 @@
         "url": "https://epoch.ai/benchmarks/use-this-data",
         "unit": "%",
         "values": {
+          "gemini-4-hydrogen": 58.88888889,
           "hy4": 46.66666667,
           "gpt-6.2-sol": 70.0,
           "qwen4-max": 47.77777778,
@@ -4027,6 +4203,7 @@
           "gemini-4-argon": 98.6,
           "gpt-6.3-astra": 98.6,
           "gpt-6-astra": 98.4,
+          "claude-opus-5.6": 98.2,
           "gpt-6.2-astra": 98.2,
           "gpt-6.1-sol": 97.8,
           "gemini-3.1-pro-preview": 97.4,
@@ -4036,6 +4213,7 @@
           "claude-opus-5": 94.3,
           "gpt-6.2-sol": 94.1,
           "gemini-3.7-flash": 94.0,
+          "claude-sonnet-5.6": 94.0,
           "gpt-5.6-sol": 93.8,
           "kimi-k3": 93.6,
           "kimi-k3.1-pro": 93.4,
@@ -4121,7 +4299,7 @@
           "gpt-6.3-astra": 66.16161616,
           "mimo-v2.6-pro": 35.35353535,
           "nemotron-3.5-lightning": 0.50505051,
-          "claude-opus-5.5": 59.09090909,
+          "claude-sonnet-5.6": 62.62626263,
           "muse-spark-open": 8.08080808,
           "mistral-5-flash": 44.44444444,
           "mistral-5-nano": 32.82828283,
@@ -4144,10 +4322,10 @@
           "gemini-4-carbon": 66.16161616,
           "qwen3.8-flash-next": 24.24242424,
           "gpt-6.2-sol": 60.1010101,
+          "claude-opus-5.6": 73.23232323,
           "hy4-flash": 17.17171717,
           "qwen3.7-plus": 1.01010101,
           "gpt-6.1-terra": 56.56565657,
-          "claude-sonnet-5.5": 65.15151515,
           "gemini-3.1-pro-preview": 4.04040404,
           "ergo-1.0": 48.98989899,
           "hy4": 37.87878788,
@@ -4184,7 +4362,7 @@
           "gpt-6.3-astra": 48.36199495,
           "mimo-v2.6-pro": 23.97012626,
           "nemotron-3.5-lightning": 0.0,
-          "claude-opus-5.5": 46.89891414,
+          "claude-sonnet-5.6": 48.85411616,
           "muse-spark-open": 7.60421717,
           "mistral-5-flash": 24.88469697,
           "mistral-5-nano": 28.16363636,
@@ -4204,9 +4382,9 @@
           "gemini-4-carbon": 40.56060606,
           "qwen3.8-flash-next": 27.13621212,
           "gpt-6.2-sol": 44.37977273,
+          "claude-opus-5.6": 50.87421717,
           "hy4-flash": 19.95535354,
           "gpt-6.1-terra": 42.07510101,
-          "claude-sonnet-5.5": 41.93502525,
           "ergo-1.0": 28.75247475,
           "hy4": 31.21838384,
           "gemini-4-argon": 25.70762626,
@@ -4242,7 +4420,7 @@
           "gpt-6.3-astra": 72.0,
           "mimo-v2.6-pro": 34.0,
           "nemotron-3.5-lightning": 1.5,
-          "claude-opus-5.5": 68.0,
+          "claude-sonnet-5.6": 66.0,
           "muse-spark-open": 29.5,
           "mistral-5-flash": 53.5,
           "mistral-5-nano": 40.0,
@@ -4262,9 +4440,9 @@
           "gemini-4-carbon": 69.0,
           "qwen3.8-flash-next": 24.5,
           "gpt-6.2-sol": 62.5,
+          "claude-opus-5.6": 70.5,
           "hy4-flash": 31.0,
           "gpt-6.1-terra": 68.0,
-          "claude-sonnet-5.5": 59.0,
           "ergo-1.0": 38.0,
           "hy4": 39.0,
           "gemini-4-argon": 52.5,
@@ -4300,7 +4478,7 @@
           "gpt-6.3-astra": 82.85714286,
           "mimo-v2.6-pro": 5.71428571,
           "nemotron-3.5-lightning": 0.0,
-          "claude-opus-5.5": 59.04761905,
+          "claude-sonnet-5.6": 70.47619048,
           "muse-spark-open": 1.9047619,
           "mistral-5-flash": 22.85714286,
           "mistral-5-nano": 18.0952381,
@@ -4320,9 +4498,9 @@
           "gemini-4-carbon": 64.76190476,
           "qwen3.8-flash-next": 7.14285714,
           "gpt-6.2-sol": 67.61904762,
+          "claude-opus-5.6": 77.61904762,
           "hy4-flash": 4.28571429,
           "gpt-6.1-terra": 57.61904762,
-          "claude-sonnet-5.5": 53.33333333,
           "ergo-1.0": 19.52380952,
           "hy4": 12.85714286,
           "gemini-4-argon": 52.85714286,
@@ -4356,12 +4534,12 @@
           "glm-5.3-flash": 1649.45,
           "mimo-v2.6-pro": 1692.43,
           "nemotron-3.5-lightning": 648.05,
-          "claude-opus-5.5": 1866.27,
+          "claude-sonnet-5.6": 1804.27,
           "muse-spark-open": 1401.12,
-          "claude-fable-5.2": 1832.79,
+          "claude-fable-5.2": 1832.99,
           "grok-4.7": 1719.17,
           "nemotron-3-ultra-550b-a55b": 1022.88,
-          "kimi-k3.1-pro": 1859.96,
+          "kimi-k3.1-pro": 1856.85,
           "beam-1.0": 1177.08,
           "gpt-6-luna": 1446.36,
           "mercury-2.5": 484.43,
@@ -4371,10 +4549,10 @@
           "qwen3.8-2.4t-a95b": 1615.08,
           "gemini-4-carbon": 1732.68,
           "qwen3.8-flash-next": 1639.16,
-          "gpt-6.2-sol": 1548.98,
+          "gpt-6.2-sol": 1551.76,
+          "claude-opus-5.6": 1768.84,
           "qwen3.7-plus": 777.25,
           "gpt-6.1-terra": 1476.33,
-          "claude-sonnet-5.5": 1837.82,
           "gemini-3.1-pro-preview": 801.33,
           "gemini-4-argon": 1636.15,
           "minimax-m3.1-flash": 1469.24,
@@ -4394,7 +4572,7 @@
         "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
         "unit": "rating",
         "values": {
-          "minimax-m4": 1623.16,
+          "minimax-m4": 1623.41,
           "gemini-3.5-flash-lite": 658.95,
           "ernie-5.5-flash-preview": 1471.85,
           "inkling": 834.6,
@@ -4402,37 +4580,37 @@
           "mimo-v2.6-flash": 1486.9,
           "step-5": 1475.46,
           "glm-5.3-flash": 1445.6,
-          "gpt-6.3-astra": 1749.72,
+          "gpt-6.3-astra": 1748.09,
           "mimo-v2.6-pro": 1508.11,
           "nemotron-3.5-lightning": 514.05,
-          "claude-opus-5.5": 1788.57,
+          "claude-sonnet-5.6": 1731.63,
           "muse-spark-open": 1281.27,
           "mistral-5-flash": 1674.11,
           "mistral-5-nano": 1591.08,
-          "claude-fable-5.2": 1776.23,
+          "claude-fable-5.2": 1777.68,
           "grok-4.7": 1629.4,
           "gpt-5.3-codex": 869.91,
           "nemotron-3-ultra-550b-a55b": 880.66,
-          "kimi-k3.1-pro": 1663.2,
+          "kimi-k3.1-pro": 1662.63,
           "beam-1.0": 976.2,
           "gpt-6-luna": 1334.86,
           "ling-3.2-flash": 1532.92,
           "mercury-2.5": 387.34,
           "muse-ember-1.1": 1568.3,
           "muse-glimmer-1.5": 1544.67,
-          "gemini-4-neon": 1692.37,
+          "gemini-4-neon": 1690.75,
           "claude-haiku-5.5": 1567.27,
-          "deepseek-v4.1-flash-1214": 1633.84,
+          "deepseek-v4.1-flash-1214": 1631.5,
           "deepseek-v4-pro-0813": 1250.32,
           "kimi-k2.7-code": 858.54,
           "qwen3.8-2.4t-a95b": 1426.32,
           "gemini-4-carbon": 1610.63,
           "qwen3.8-flash-next": 1563.41,
-          "gpt-6.2-sol": 1606.75,
+          "gpt-6.2-sol": 1606.6,
+          "claude-opus-5.6": 1757.06,
           "hy4-flash": 1324.92,
           "qwen3.7-plus": 913.91,
           "gpt-6.1-terra": 1396.21,
-          "claude-sonnet-5.5": 1804.28,
           "gemini-3.1-pro-preview": 465.51,
           "ergo-1.0": 1628.18,
           "hy4": 1441.59,
@@ -4469,7 +4647,7 @@
           "gpt-6.3-astra": 82.37855095,
           "mimo-v2.6-pro": 56.20150914,
           "nemotron-3.5-lightning": 0.1974313,
-          "claude-opus-5.5": 64.66664287,
+          "claude-sonnet-5.6": 83.42981897,
           "muse-spark-open": 41.2641188,
           "mistral-5-flash": 79.2713155,
           "mistral-5-nano": 75.20115452,
@@ -4489,9 +4667,9 @@
           "gemini-4-carbon": 77.50735202,
           "qwen3.8-flash-next": 54.84719365,
           "gpt-6.2-sol": 68.86842484,
+          "claude-opus-5.6": 91.76161779,
           "hy4-flash": 59.73552593,
           "gpt-6.1-terra": 63.96107987,
-          "claude-sonnet-5.5": 69.29299951,
           "ergo-1.0": 70.07801569,
           "hy4": 68.95466308,
           "gemini-4-argon": 76.56457656,
@@ -4522,7 +4700,7 @@
           "inkling": 0.0,
           "glm-5.3-flash": 0.83333333,
           "gpt-6.3-astra": 17.5,
-          "claude-opus-5.5": 4.16666667,
+          "claude-sonnet-5.6": 6.38888889,
           "astra-for-law-6.2": 20.83333333,
           "claude-fable-5.2": 7.22222222,
           "grok-4.7": 9.44444444,
@@ -4531,7 +4709,7 @@
           "claude-haiku-5.5": 0.55555556,
           "gemini-4-carbon": 3.88888889,
           "gpt-6.2-sol": 11.11111111,
-          "claude-sonnet-5.5": 2.77777778,
+          "claude-opus-5.6": 6.66666667,
           "gemini-3.1-pro-preview": 0.0,
           "gemini-4-argon": 3.88888889,
           "muse-wonder-full": 13.05555556,
@@ -4557,7 +4735,7 @@
           "gpt-6.3-astra": 43.2,
           "mimo-v2.6-pro": -4.46666667,
           "nemotron-3.5-lightning": -15.7,
-          "claude-opus-5.5": 48.13333333,
+          "claude-sonnet-5.6": 61.76666667,
           "muse-spark-open": 25.8,
           "mistral-5-flash": 8.2,
           "mistral-5-nano": 5.5,
@@ -4578,9 +4756,9 @@
           "gemini-4-carbon": 53.5,
           "qwen3.8-flash-next": -12.23333333,
           "gpt-6.2-sol": 40.36666667,
+          "claude-opus-5.6": 68.83333333,
           "hy4-flash": -24.66666667,
           "gpt-6.1-terra": 29.56666667,
-          "claude-sonnet-5.5": 30.46666667,
           "ergo-1.0": 19.06666667,
           "hy4": 5.4,
           "gemini-4-argon": 46.1,
@@ -4617,7 +4795,7 @@
           "gpt-6.3-astra": 41.11111111,
           "mimo-v2.6-pro": 12.77777778,
           "nemotron-3.5-lightning": 2.22222222,
-          "claude-opus-5.5": 27.77777778,
+          "claude-sonnet-5.6": 47.77777778,
           "muse-spark-open": 7.77777778,
           "mistral-5-flash": 30.55555556,
           "claude-fable-5.2": 43.88888889,
@@ -4637,9 +4815,9 @@
           "gemini-4-carbon": 19.44444444,
           "qwen3.8-flash-next": 20.55555556,
           "gpt-6.2-sol": 37.22222222,
+          "claude-opus-5.6": 58.88888889,
           "qwen3.7-plus": 8.88888889,
           "gpt-6.1-terra": 30.55555556,
-          "claude-sonnet-5.5": 41.66666667,
           "gemini-3.1-pro-preview": 11.11111111,
           "ergo-1.0": 30.55555556,
           "hy4": 32.77777778,
@@ -4743,7 +4921,9 @@
           "claude-opus-4.8": 15.32,
           "claude-opus-5": 27.2,
           "claude-opus-5.5": 47.34,
+          "claude-opus-5.6": 56.04,
           "claude-sonnet-5.5": 42.24,
+          "claude-sonnet-5.6": 52.01,
           "muse-spark-open": 6.46,
           "inkling-2-small": 22.57
         },
@@ -7066,7 +7246,7 @@
     ]
   },
   "fx": {
-    "date": "2026-12-18",
-    "rate": 6.7038
+    "date": "2026-12-21",
+    "rate": 6.7042
   }
 }

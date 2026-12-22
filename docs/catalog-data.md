@@ -82,20 +82,20 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 ## 模型评测榜
 
-[评测榜](../leaderboard.html)参考 [AIHOT 的来源清单](https://aihot.news/leaderboard/sources)和[领域权重](https://aihot.news/leaderboard/rules)，从各评测方直接读取单项成绩。本站独立匹配模型、选择参照组并计算相对分，名次可能与 AIHOT 不同。2026-12-21 的快照覆盖 13 个来源、42 项评测、2,080 条成绩。123 款已核对型号中，85 款参与综合排名，38 款仅展示已有成绩及符合条件的分榜名次。
+[评测榜](../leaderboard.html)参考 [AIHOT 的来源清单](https://aihot.news/leaderboard/sources)和[领域权重](https://aihot.news/leaderboard/rules)，从各评测方直接读取单项成绩。本站独立匹配模型、选择参照组并计算相对分，名次可能与 AIHOT 不同。2026-12-22 的快照覆盖 13 个来源、42 项评测、2,120 条成绩。125 款已核对型号中，87 款参与综合排名，38 款仅展示已有成绩及符合条件的分榜名次。
 
 | 领域 | 权重 | 项数 | 包含的任务 | 参排型号 |
 | --- | ---: | ---: | --- | ---: |
-| 编程 | 38% | 12 | Terminal-Bench 三项、LiveBench 编程和长程任务、ProgramBench、MirrorCode、Vibe Code、FrontierCode 两项、FrontierSWE、TapTap Maker | 80 |
-| 科研推理 | 19% | 12 | FrontierMath、LiveBench 推理、致知、司南推理与抽象、CritPt、Chess Puzzles、Mystery Game Puzzles、MysteryMechanism、Terminal-Bench Science 两项、BioMysteryBench | 76 |
-| 专业办公 | 19% | 10 | GDPval、Briefcase、AutomationBench、Finance Agent、Harvey LAB 两项、LiveBench 数据分析、Legal Research、Tax Agent、Excel Modeling | 48 |
-| 知识问答 | 14% | 6 | Omniscience、SimpleQA Verified、司南知识、NYT Connections、BullshitBench、MLCR | 89 |
+| 编程 | 38% | 12 | Terminal-Bench 三项、LiveBench 编程和长程任务、ProgramBench、MirrorCode、Vibe Code、FrontierCode 两项、FrontierSWE、TapTap Maker | 82 |
+| 科研推理 | 19% | 12 | FrontierMath、LiveBench 推理、致知、司南推理与抽象、CritPt、Chess Puzzles、Mystery Game Puzzles、MysteryMechanism、Terminal-Bench Science 两项、BioMysteryBench | 79 |
+| 专业办公 | 19% | 10 | GDPval、Briefcase、AutomationBench、Finance Agent、Harvey LAB 两项、LiveBench 数据分析、Legal Research、Tax Agent、Excel Modeling | 50 |
+| 知识问答 | 14% | 6 | Omniscience、SimpleQA Verified、司南知识、NYT Connections、BullshitBench、MLCR | 91 |
 | 真人盲选 | 10% | 2 | Arena Text、Arena WebDev | 96 |
 
 ### 计分与覆盖
 
 1. 以[跨榜版本表](../scripts/benchmark-models.json)匹配具体型号、推理档位及运行配置。不同来源的环境可能不同。候选取所有来源中的已核对版本，缺少 LiveBench 成绩的型号也能参排。预览版、量化版与日期快照按实际版本匹配，不能用相近版本或最高分替代。
-2. 参照组为覆盖至少两家来源和四类任务的 110 款模型。每项用组内有实测值的模型计算均值和总体标准差。每项要求至少 20 款候选有成绩，参照样本至少 10 款且标准差大于零。
+2. 参照组为覆盖至少两家来源和四类任务的 112 款模型。每项用组内有实测值的模型计算均值和总体标准差。每项要求至少 20 款候选有成绩，参照样本至少 10 款且标准差大于零。
 3. 逐项折算分为 `50 + 15 × (原始成绩 − 参照均值) / 参照总体标准差`，限制在 0 到 100。50 表示该项参照平均水平。百分制、等级分和允许扣分的测试分别换算，保留真实零分及负分。
 4. 每项只归入一个领域。终端、FrontierCode、逻辑推理、终端科研、Harvey LAB 各自合并同类测试。先取类内已测项目的折算均值，再对领域内有成绩的任务类别等权平均。三份终端成绩合计只占一类的权重。每款模型的明细展示实测记录及其有效权重。
 5. 前四个领域各需至少两个来源和两类任务，达标两个领域方可进入综合榜。真人盲选只需一项有效成绩，不计入前述两个领域门槛。缺测不补零，未达标领域保留原分供查阅。用未舍入的合格领域分加权求和，除以这些领域的权重之和。按两位小数排名，同分并列。覆盖不同时宜先比较共同领域。
@@ -106,9 +106,9 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 [采集脚本](../scripts/ranking_feeds.py)记录各版本、字段和源表。网页「评测来源与依据」按领域列出原始链接、样本数和折算参数，日期为评测版本或更新日，缺失时使用本站采集日。
 
 - [Vals AI](https://www.vals.ai/benchmarks) 11 项取公开 overall 下的 accuracy，按各单项页面的版本核对。
-- [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) 10 项取公开单项成绩，保留 GDPval-AA 和 AA-Briefcase 的等级分及 Omniscience 的负分，排除综合指数。
+- [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) 10 项取公开单项成绩，保留 GDPval-AA 和 AA-Briefcase 的等级分及 Omniscience 的负分，排除综合指数。12 月 22 日的源表已无 Opus 5.5 和 Sonnet 5.5，未沿用旧分。Kimi K3.1 Pro 按本轮 Max 档匹配。
 - Epoch AI 的 [Capabilities & benchmarking](https://epoch.ai/benchmarks) 5 项遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。从[原始数据包](https://epoch.ai/data/benchmark_data.zip)的自测表取 mean_score 乘以 100，排除 external 转录和综合指数。
-- [LiveBench 2.0](https://livebench.ai/#/release/2026-12-16) 4 项使用 [2026-12-16 版分项成绩](https://livebench.ai/data/20261216/table.csv)。[LiveBench 原榜](../leaderboard.html?basis=live)保留 34 款型号、7 项评测、29 类子任务和 464 项任务，按[原始权重](https://livebench.ai/data/20261216/categories.json)求加权均值。[子项成绩](https://livebench.ai/data/20261216/breakdown.json)保留性能优化 104.9 等原值。
+- [LiveBench 2.0](https://livebench.ai/#/release/2026-12-16) 4 项使用 [2026-12-16 版分项成绩](https://livebench.ai/data/20261216/table.csv)。[LiveBench 原榜](../leaderboard.html?basis=live)保留 36 款型号、7 项评测、29 类子任务和 464 项任务，按[原始权重](https://livebench.ai/data/20261216/categories.json)求加权均值。[子项成绩](https://livebench.ai/data/20261216/breakdown.json)保留性能优化子项的原值，包括 Opus 5.6 的 109.7 和 GPT-6.3 Astra 的 104.9。[原榜说明](https://livebench.ai/data/20261216/notes.json)显示，两款 Claude 5.6 均使用 Max 档，各有两项任务的部分步骤由早期版本回退处理。
 - [OpenCompass](https://rank.opencompass.org.cn/leaderboard/lm) 3 项分别取 Reasoning、Abstraction、Knowledge 的 Average。
 - [LMArena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 2 项采用 Text 和 WebDev 各自总榜的公开等级分，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 标注，排除无投票或版本有歧义的记录。
 - [Terminal-Bench](https://www.tbench.ai/?version=4.0)、[Cognition](https://cognition.com/frontiercode)、[Proximal Labs](https://www.frontierswe.com/) 和 [TapTap Maker](https://maker.taptap.cn/leaderboard/) 各 1 项，分别核对 4.0 官方榜、FrontierCode 2.0、FrontierSWE v2 的 Proximus mean@5 和游戏开发 L2 通过率。
@@ -116,9 +116,9 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 ### 斩杀线与价格
 
-[斩杀线](../leaderboard.html?view=frontier)将评测成绩与目录中的按量报价配对。每款模型指定一个供应商和完整型号，优先选择研发方 API，部分固定版本采用 OpenRouter、Hugging Face 或 Vercel AI Gateway。报价取自当前 `data.json`，同一版本只使用指定渠道。仅对当前榜单已排名且有报价的模型比价。多源综合榜 83 款有可比报价，Muse Wonder Full 和 Step 5 Preview 暂缺。LiveBench 原榜 34 款中有 33 款可比，Nemotron 3.5 Super VL (NVFP4) 缺少对应报价。榜单的国产筛选按研发方归属，开放权重筛选采用原榜或版本表中已核对的标记，未知时不纳入，两者均独立于目录的 `traits`。
+[斩杀线](../leaderboard.html?view=frontier)将评测成绩与目录中的按量报价配对。每款模型指定一个供应商和完整型号，优先选择研发方 API，部分固定版本采用 OpenRouter、Hugging Face 或 Vercel AI Gateway。报价取自当前 `data.json`，同一版本只使用指定渠道。仅对当前榜单已排名且有报价的模型比价。多源综合榜 85 款有可比报价，Muse Wonder Full 和 Step 5 Preview 暂缺。LiveBench 原榜 36 款中有 35 款可比，Nemotron 3.5 Super VL (NVFP4) 缺少对应报价。榜单的国产筛选按研发方归属，开放权重筛选采用原榜或版本表中已核对的标记，未知时不纳入，两者均独立于目录的 `traits`。
 
-参考 [AIHOT 的斩杀线视图](https://aihot.news/leaderboard)，每百万 Token 费用按缓存读取单价 × 0.7、普通输入单价 × 0.2、输出单价 × 0.1 求和。排除缺价及套餐，不计写入、阶梯价格、促销和税费。人民币使用 [Frankfurter 2026-12-18 汇率](https://api.frankfurter.dev/v1/2026-12-18?base=USD&symbols=CNY)，1 美元折合 6.7038 元。榜单汇率随每批评测快照同步更新，交易日以 Frankfurter 返回值为准，目录的汇率仍按日更新。
+参考 [AIHOT 的斩杀线视图](https://aihot.news/leaderboard)，每百万 Token 费用按缓存读取单价 × 0.7、普通输入单价 × 0.2、输出单价 × 0.1 求和。排除缺价及套餐，不计写入、阶梯价格、促销和税费。人民币使用 [Frankfurter 2026-12-21 汇率](https://api.frankfurter.dev/v1/2026-12-21?base=USD&symbols=CNY)，1 美元折合 6.7042 元。榜单汇率随每批评测快照同步更新，交易日以 Frankfurter 返回值为准，目录的汇率仍按日更新。
 
 横轴用对数刻度。按折算价从低到高扫描，同价取最高分，只有超过此前最高分才新增拐点。同分优先保留低价型号。预算和曲线都按显示舍入前的价格比较。改变筛选范围会重新计算最优价位，模型名次仍沿用原榜。
 
@@ -126,7 +126,7 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 [发布历史](../index.html#releases)按供应商和完整模型 ID 展示。日期采用模型原始发布依据 `release.source` 中的 `release.date`，平台上架时间、目录首次收录时间和 Git 提交时间都不参与推算。多个平台可提供同一款模型，供应商列表数字按入口计数。只有月份的记录保留到月，缺少依据的在库型号单独列出。第三方来源保留 `sourceType: secondary` 标识。
 
-2026-12-22 刷新洞察时，48 个供应商的 1,940 个在库入口中，1,744 个有发布日期（1,709 个精确到日、35 个精确到月），196 个待核实。
+2026-12-22 刷新洞察时，48 个供应商的 1,940 个在库入口中，1,745 个有发布日期（1,710 个精确到日、35 个精确到月），195 个待核实。
 
 [Artificial Analysis 发布目录](https://artificialanalysis.ai/models/releases)恢复后，读取了 564 条发布日期，与 [models.dev](https://models.dev/api.json) 交叉确认 OpenRouter 的 `meta/muse-glimmer-1.5` 于 2026-12-18 发布，标注为第三方依据。11 个在库入口和 1 个归档入口的旧榜单链接已更新，原日期不变。
 
@@ -142,17 +142,17 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 ## SOTA 标记
 
-最近核对：2026-12-13
+最近核对：2026-12-22
 
 SOTA 表示各研发厂商在相应能力方向的当前旗舰。以官方说明为准，用 [AIHOT](https://aihot.news/leaderboard) 发现候选。未标记可能表示尚未核实、型号缺失或映射不明。目录同步按精确的 provider 和 ID 保留标记，不自动继承到新版本、动态别名或加速变体。
 
-2026-12-22 目录共 1,940 个入口、48 个 provider，其中 196 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
+2026-12-22 目录共 1,940 个入口、48 个 provider，其中 202 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-22.md)和[上轮审计](sota-review-2026-12-13.md)。
 
 MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 已接替 6.2 Astra，Healthcare 单独收录，不继承旗舰标记。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
 
 SOTA 榜单按研发方和型号去重后，只展示有专属品牌图标的 19 家研发方、25 款模型。侧栏和榜单筛选按展示型号计数。目录的 SOTA 筛选、供应商旗舰计数和 PK 仍覆盖全部已标记入口。
 
-SOTA 与 PK 共用 `release.date` 和 `release.source`。196 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
+SOTA 与 PK 共用 `release.date` 和 `release.source`。202 个旗舰入口均有发布信息，豆包 Seed 2.1 Pro 的 3 个入口仅精确到月份。Step 5 已补齐正式发布日期，GLM-5.4 已改用官方来源。
 
 [跨平台映射](../scripts/sota-groups.json)按已核实的研发方、版本和能力分组。每次目录更新均执行 [一致性检查](../scripts/sota_audit.py)，按精确入口补齐已知漏标，同组日期或能力冲突时停止并核查来源。原厂优先，缺失时按核实顺序选取第三方。只有分组的 `brand` 指向 `assets/brands/` 下已有的专属 SVG 时，才给代表入口写入 `sota.display`。使用占位图标 `model.svg` 或缺少图标的分组保留旗舰标记，暂不上榜。不同快照可通过 listedWith 共用一个榜单位置，保留各自发布日期。未经确认的同名入口列入 review。
 

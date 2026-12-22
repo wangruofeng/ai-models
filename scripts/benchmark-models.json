@@ -1,4 +1,22 @@
 {
+  "claude-opus-5.6": {
+    "versions": {
+      "vals": "anthropic/claude-opus-5-6",
+      "epoch": "claude-opus-5-6_max",
+      "mazur": "Claude Opus 5.6 (high reasoning)",
+      "aa": "Claude Opus 5.6 (Max, Default Fallback)",
+      "cognition": "Claude Opus 5.6 · max"
+    }
+  },
+  "claude-sonnet-5.6": {
+    "versions": {
+      "vals": "anthropic/claude-sonnet-5-6",
+      "epoch": "claude-sonnet-5-6_max",
+      "mazur": "Claude Sonnet 5.6 (high reasoning)",
+      "aa": "Claude Sonnet 5.6 (Max, Default Fallback)",
+      "cognition": "Claude Sonnet 5.6 · max"
+    }
+  },
   "claude-fable-5.2": {
     "versions": {
       "vals": "anthropic/claude-fable-5-2",
@@ -33,7 +51,6 @@
       "vals": "anthropic/claude-opus-5-5",
       "epoch": "claude-opus-5-5_max",
       "mazur": "Claude Opus 5.5 (high reasoning)",
-      "aa": "Claude Opus 5.5 (Max, Default Fallback)",
       "terminal": "Opus 5.5 · Claude Code · max",
       "cognition": "Claude Opus 5.5 · max",
       "proximal": "Claude Opus 5.5",
@@ -50,7 +67,6 @@
       "vals": "anthropic/claude-sonnet-5-5",
       "epoch": "claude-sonnet-5-5_max",
       "mazur": "Claude Sonnet 5.5 (high reasoning)",
-      "aa": "Claude Sonnet 5.5 (Max, Default Fallback)",
       "terminal": "Sonnet 5.5 · Claude Code · max",
       "cognition": "Claude Sonnet 5.5 · max",
       "proximal": "Claude Sonnet 5.5",
@@ -268,7 +284,7 @@
       "vals": "kimi/kimi-k3.1-pro",
       "epoch": "kimi-k3.1-pro-together_max",
       "mazur": "Kimi K3.1 Pro (high reasoning)",
-      "aa": "Kimi K3.1 Pro",
+      "aa": "Kimi K3.1 Pro (Max)",
       "terminal": "Kimi K3.1 Pro · Claude Code · max",
       "cognition": "Kimi K3.1 Pro · max",
       "tap": "kimi-k3.1-pro · claude · max",

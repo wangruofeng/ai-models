@@ -112,7 +112,7 @@ python3 -B scripts/release_dates.py --write
 [评测榜](../leaderboard.html)只读 `leaderboard.json`。浏览器展示无需额外依赖。更新快照时用 Python 3.10 以上及 DuckDB 读取 Arena 的 Parquet 文件。在线获取 Terminal-Bench 4.0 归档还需 curl、Chrome 以及 Node 能加载的 Playwright，见[归档读取脚本](../scripts/read-terminal-board.cjs)。可在已安装 Playwright 的环境中用 `uv run --with duckdb python -B scripts/import_livebench.py` 预检。
 
 1. 在线预检可附加 `--save-sources reference/ranking-YYYYMMDD` 保存原始响应，使用尚不存在的目录名。全部来源校验通过才可生成新快照。默认不改写榜单。
-2. 离线复核本轮可用 `uv run --with duckdb python -B scripts/import_livebench.py --sources-dir reference/ranking-20261221 --checked 2026-12-21`。采集日按原文件核对日期填写。确认覆盖后对同一批文件追加 `--write` 写入快照。原文件仅保留在本机。
+2. 离线复核本轮可用 `uv run --with duckdb python -B scripts/import_livebench.py --sources-dir reference/ranking-20261222-110503-278409 --checked 2026-12-22`。采集日按原文件核对日期填写。确认覆盖后对同一批文件追加 `--write` 写入快照。原文件仅保留在本机。
 3. 更新时检查[来源与评测版本](../scripts/ranking_feeds.py)、[LiveBench 原榜](../scripts/import_livebench.py)、[跨来源型号和档位](../scripts/benchmark-models.json)及[合并逻辑](../scripts/benchmark_sources.py)。逐项核对名称变更、样本数和参照组。同步更新中英文任务说明及[计分口径](catalog-data.md#模型评测榜)。
 4. 运行 `node --test scripts/benchmarking.test.cjs` 独立复算分数并验证每个来源和每项评测都实际贡献综合分。启动本地预览后用 `node scripts/check-leaderboard.cjs http://localhost:3456/` 验证多源榜、原始榜、比价、斩杀线和详情。
 

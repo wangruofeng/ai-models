@@ -47,7 +47,9 @@
     "entries": [
       "deepseek deepseek-flash",
       "opencode deepseek-v4.1-flash",
-      "opencode-go deepseek-v4.1-flash"
+      "opencode-go deepseek-v4.1-flash",
+      "minimax deepseek-flash",
+      "minimax-cn deepseek-flash"
     ]
   },
   "Google Carbon": {
@@ -124,7 +126,8 @@
       "moonshotai-cn kimi-k3.1-pro-highspeed",
       "together moonshotai/kimi-k3.1-pro",
       "nvidia moonshotai/kimi-k3.1-pro",
-      "volcengine kimi-k3-1-pro-261024"
+      "volcengine kimi-k3-1-pro-261024",
+      "github-copilot kimi-k3.1-pro"
     ]
   },
   "Meituan": {
@@ -153,7 +156,8 @@
       "openrouter minimax/minimax-m4",
       "vercel-ai-gateway minimax/minimax-m4",
       "minimax-cn minimax-m4",
-      "opencode-go minimax-m4"
+      "opencode-go minimax-m4",
+      "fireworks accounts/fireworks/models/minimax-m4"
     ]
   },
   "Mistral": {
@@ -197,7 +201,8 @@
       "cloudflare-ai-gateway gpt-6.3-astra",
       "github-copilot gpt-6.3-astra",
       "openai-codex gpt-6.3-astra",
-      "opencode gpt-6.3-astra"
+      "opencode gpt-6.3-astra",
+      "radius gpt-6.3-astra"
     ]
   },
   "OpenAI Image": {
@@ -272,7 +277,8 @@
       "vercel-ai-gateway tencent/hy4",
       "huggingface tencent/hy4",
       "opencode-go hy4",
-      "together tencent/hy4"
+      "together tencent/hy4",
+      "opencode hy4"
     ]
   },
   "Thinking Machines Lab": {

@@ -20,7 +20,9 @@ MODELS = {
     'claude-fable-5.2': ('Claude Fable 5.2', 'Anthropic', 'xhigh'),
     'claude-haiku-5.5': ('Claude Haiku 5.5', 'Anthropic', 'max'),
     'claude-opus-5.5': ('Claude Opus 5.5', 'Anthropic', 'max'),
+    'claude-opus-5.6': ('Claude Opus 5.6', 'Anthropic', 'max'),
     'claude-sonnet-5.5': ('Claude Sonnet 5.5', 'Anthropic', 'max'),
+    'claude-sonnet-5.6': ('Claude Sonnet 5.6', 'Anthropic', 'max'),
     'deepseek-v4.1-flash-1017': ('DeepSeek V4.1 Flash 1017', 'DeepSeek', 'max'),
     'deepseek-v4.1-flash-1214': ('DeepSeek V4.1 Flash 1214', 'DeepSeek', 'max'),
     'ergo-1.0': ('Ergo 1.0', 'Amazon', 'max'),
@@ -58,7 +60,9 @@ CATALOG_IDS = {
     'claude-fable-5.2': 'claude-fable-5-2',
     'claude-haiku-5.5': 'claude-haiku-5-5',
     'claude-opus-5.5': 'claude-opus-5-5',
+    'claude-opus-5.6': 'claude-opus-5-6',
     'claude-sonnet-5.5': 'claude-sonnet-5-5',
+    'claude-sonnet-5.6': 'claude-sonnet-5-6',
     'ergo-1.0': 'amazon/ergo-1.0',
     'inkling-2-mini': 'thinkingmachines/inkling-2-mini',
     'mistral-large-4-0': 'mistral-large-4',
@@ -96,7 +100,8 @@ OPEN_WEIGHTS = {
 def score(value, *, part=None):
     number = float(value)
     # 该版本 breakdown.json 的实测值，保留原值，不以 100 封顶。
-    if part == ('gpt-6.3-astra', 'Performance Optimisation') and number == 104.9:
+    if (part == ('gpt-6.3-astra', 'Performance Optimisation') and number == 104.9) or (
+            part == ('claude-opus-5.6', 'Performance Optimisation') and number == 109.7):
         return number
     if not 0 <= number <= 100 or round(number, 1) != number:
         raise ValueError(f'分数异常 {value}')
