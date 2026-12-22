@@ -1,5 +1,115 @@
 [
   {
+    "p": "amazon-bedrock",
+    "id": "amazon.nova-2-lite-v1:0",
+    "n": "Nova 2 Lite",
+    "ctx": 1000000,
+    "release": {
+      "date": "2025-12-02",
+      "source": "https://docs.aws.amazon.com/nova/latest/userguide/doc-history.html"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "anthropic.claude-fable-5-1",
+    "n": "Claude Fable 5.1",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-09-01",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "anthropic.claude-fable-5-2",
+    "n": "Claude Fable 5.2",
+    "ctx": 1000000,
+    "release": {
+      "date": "2026-11-09",
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "anthropic.claude-haiku-4-5-20251001-v1:0",
+    "n": "Claude Haiku 4.5",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-10-15",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "anthropic.claude-opus-4-1-20250805-v1:0",
+    "n": "Claude Opus 4.1",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-08-05",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "anthropic.claude-opus-4-5-20251101-v1:0",
+    "n": "Claude Opus 4.5",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-11-24",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "n": "Claude Sonnet 4.5",
+    "ctx": 200000,
+    "release": {
+      "date": "2025-09-29",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "meta.llama4-maverick-17b-instruct-v1:0",
+    "n": "Llama 4 Maverick 17B Instruct",
+    "ctx": 1000000,
+    "release": {
+      "date": "2025-04-05",
+      "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "meta.llama4-scout-17b-instruct-v1:0",
+    "n": "Llama 4 Scout 17B Instruct",
+    "ctx": 10000000,
+    "release": {
+      "date": "2025-04-05",
+      "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "writer.palmyra-x4-v1:0",
+    "n": "Palmyra X4",
+    "ctx": 122880,
+    "release": {
+      "date": "2024-10-09",
+      "source": "https://writer.com/engineering/actions-with-palmyra-x4/"
+    }
+  },
+  {
+    "p": "amazon-bedrock",
+    "id": "writer.palmyra-x5-v1:0",
+    "n": "Palmyra X5",
+    "ctx": 1040000,
+    "release": {
+      "date": "2025-04-28",
+      "source": "https://writer.com/blog/long-context-palmyra-x5-press-release/"
+    }
+  },
+  {
     "p": "azure",
     "id": "gpt-5",
     "n": "GPT-5",
