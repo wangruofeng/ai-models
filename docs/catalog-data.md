@@ -10,6 +10,8 @@
 - `source` 用于链接补充条目，`catalogSources` 记录自动补充依据。Pi 后续补录同一入口时只计一次，保留既有补充信息并报告差异。自动补充的历史入口若暂时失去佐证则保留待查。已核实价格、旗舰和价格条件需要人工复核后再变更。
 - 每次写入检查本地 `reference/catalog-review.json`。added 和 new_pi 是新增候选，review 是需人工检查的来源记录，conflicts 列出数值差异，retained 标识失去佐证的自动补充。差异可能来自套餐、缓存缺失或计价档位。确认新旗舰时同步发布日与 SOTA，单独核对官网公告和近期榜单。
 
+2026-12-22 从 Pi 同步 Claude Opus 5.6 和 Sonnet 5.6 共 8 个入口，覆盖 Anthropic、OpenRouter 和 Vercel AI Gateway。按 [Anthropic 发布日志](https://platform.claude.com/docs/en/release-notes/overview)确认 6 个标准入口的模型发布日期为 12 月 21 日，两个 Vercel 批处理入口暂不填日期。[官方价格表](https://platform.claude.com/docs/en/about-claude/pricing)中的缓存写入采用 5 分钟档。[模型概览](https://platform.claude.com/docs/en/about-claude/models/overview)仍推荐 Fable 5.2 处理高难度推理和长程任务，保留其旗舰标记。
+
 Gemini 4 Neon 尚未被本次 Pi 快照收录，已根据 [Google 2026-11-18 官方公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)补充到 Google 分组（`gemini-4-neon`）：上下文 100 万 tokens，输入／输出／缓存读取分别为 $3／$15／$0.15 每百万 tokens；缓存写入价格未公布，保留 `null`。核对日期为 2026-11-19。
 
 - 每个模型包含：显示名、model ID、上下文窗口、输入/输出/缓存读写价格（$/M tokens）
@@ -124,11 +126,11 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 [发布历史](../index.html#releases)按供应商和完整模型 ID 展示。日期采用模型原始发布依据 `release.source` 中的 `release.date`，平台上架时间、目录首次收录时间和 Git 提交时间都不参与推算。多个平台可提供同一款模型，供应商列表数字按入口计数。只有月份的记录保留到月，缺少依据的在库型号单独列出。第三方来源保留 `sourceType: secondary` 标识。
 
-2026-12-21 刷新洞察时，48 个供应商的 1,915 个在库入口中，1,748 个有发布日期（1,713 个精确到日、35 个精确到月），167 个待核实。
+2026-12-22 刷新洞察时，48 个供应商的 1,940 个在库入口中，1,744 个有发布日期（1,709 个精确到日、35 个精确到月），196 个待核实。
 
 [Artificial Analysis 发布目录](https://artificialanalysis.ai/models/releases)恢复后，读取了 564 条发布日期，与 [models.dev](https://models.dev/api.json) 交叉确认 OpenRouter 的 `meta/muse-glimmer-1.5` 于 2026-12-18 发布，标注为第三方依据。11 个在库入口和 1 个归档入口的旧榜单链接已更新，原日期不变。
 
-[逐项核对记录](release-review-2026-12-21.md)列出 212 个原有来源分歧、96 个补录入口及 167 个待核实入口。修正原分歧中的 9 个入口，同步修正 2 个同版本入口。复跑仍有 216 个已登记日期与至少一个候选值不同，保留原始差异。Gemini Helium 的 5 个固定入口采用 Google 的 2026-12-18 公告。
+[逐项核对记录](release-review-2026-12-21.md)列出 212 个原有来源分歧、96 个补录入口及 196 个待核实入口。修正原分歧中的 9 个入口，同步修正 2 个同版本入口。复跑仍有 216 个已登记日期与至少一个候选值不同，保留原始差异。Gemini Helium 的 5 个固定入口采用 Google 的 2026-12-18 公告。
 
 无数字型号自动补日期时，要求研发方发布日志明确提及完整 ID，且另一个来源给出相同日期。Google 日志同时识别发布动词开头的条目和加粗的 GA 发布标题。浮动别名不继承原型号日期，批处理等特殊路由需逐项核实。
 
@@ -144,7 +146,7 @@ Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（
 
 SOTA 表示各研发厂商在相应能力方向的当前旗舰。以官方说明为准，用 [AIHOT](https://aihot.news/leaderboard) 发现候选。未标记可能表示尚未核实、型号缺失或映射不明。目录同步按精确的 provider 和 ID 保留标记，不自动继承到新版本、动态别名或加速变体。
 
-2026-12-21 目录共 1,915 个入口、48 个 provider，其中 196 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
+2026-12-22 目录共 1,940 个入口、48 个 provider，其中 196 个入口具有 `sota` 标记，覆盖 46 个 provider。标记包含 `categories`（general／reasoning／coding／image）、`verifiedAt` 和官方 `source`。未复核项保留原日期。详见[本轮审计](sota-review-2026-12-13.md)和[上轮审计](sota-review-2026-12-01.md)。
 
 MiniMax M4 和 Nano Banana 3 分别接替 M3.1 Flash 和 Nano Banana Pro。GPT-6.3 Astra 已接替 6.2 Astra，Healthcare 单独收录，不继承旗舰标记。Nano Banana 3 使用 OpenRouter 的 google/gemini-nano-banana-3 入口。
 
