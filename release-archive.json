@@ -471,6 +471,16 @@
   },
   {
     "p": "openrouter",
+    "id": "inclusionai/ling-3.0-flash",
+    "n": "inclusionAI: Ling 3.0 Flash",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-07-23",
+      "source": "https://developer.ant-ling.com/en/docs/getting-started/changelog"
+    }
+  },
+  {
+    "p": "openrouter",
     "id": "inclusionai/ling-3.0-flash-vl",
     "n": "inclusionAI: Ling 3.0 Flash VL",
     "ctx": 131072,
@@ -507,6 +517,16 @@
     "release": {
       "date": "2026-09-02",
       "source": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "nvidia/nemotron-3-nano-30b-a3b",
+    "n": "NVIDIA: Nemotron 3 Nano 30B A3B",
+    "ctx": 262144,
+    "release": {
+      "date": "2025-12-15",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
     }
   },
   {
