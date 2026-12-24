@@ -420,6 +420,16 @@
     }
   },
   {
+    "p": "opencode",
+    "id": "subq-savant-1.4-free",
+    "n": "SubQ Savant 1.4 Free",
+    "ctx": 4194304,
+    "release": {
+      "date": "2026-12-02",
+      "source": "https://docs.subq.ai/using-the-api/release-notes/"
+    }
+  },
+  {
     "p": "opencode-go",
     "id": "longcat-2.5-free",
     "n": "LongCat 2.5 Free",
@@ -467,6 +477,16 @@
     "release": {
       "date": "2026-09-20",
       "source": "https://www.stepfun.com/news"
+    }
+  },
+  {
+    "p": "opencode-go",
+    "id": "subq-savant-1.4-free",
+    "n": "SubQ Savant 1.4 Free",
+    "ctx": 4194304,
+    "release": {
+      "date": "2026-12-02",
+      "source": "https://docs.subq.ai/using-the-api/release-notes/"
     }
   },
   {
@@ -547,6 +567,16 @@
     "release": {
       "date": "2026-11-05",
       "source": "https://thinkingmachines.ai/news/inkling-2-small/"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "thinkingmachines/inkling-small",
+    "n": "Thinking Machines: Inkling Small",
+    "ctx": 524288,
+    "release": {
+      "date": "2026-07-30",
+      "source": "https://thinkingmachines.ai/model-card/inkling-small/"
     }
   },
   {
