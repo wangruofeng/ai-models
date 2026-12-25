@@ -732,6 +732,26 @@
   },
   {
     "p": "vercel-ai-gateway",
+    "id": "moonshotai/kimi-k2.7-code",
+    "n": "Kimi K2.7 Code",
+    "ctx": 256000,
+    "release": {
+      "date": "2026-06-12",
+      "source": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
+    "id": "moonshotai/kimi-k2.7-code-highspeed",
+    "n": "Kimi K2.7 Code High Speed",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-06-12",
+      "source": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+    }
+  },
+  {
+    "p": "vercel-ai-gateway",
     "id": "openai/gpt-5-batch",
     "n": "GPT-5 (Batch)",
     "ctx": 400000,
