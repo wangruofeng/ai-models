@@ -32,6 +32,12 @@ MANUAL_OVERRIDES = {
     ('deepseek', 'deepseek-v4-pro'): {'ctx': 1048576, 'cw': None},
     ('deepseek', 'deepseek-flash'): {'ctx': 1048576, 'cw': None},
     ('google', 'gemini-4-neon'): {'cw': None},
+    # Cloudflare AI Gateway official model cards verify cached-input prices.
+    # Pro cards list only standard input/output; cache rates are undisclosed.
+    ('cloudflare-ai-gateway', 'gpt-4o'): {'cr': 0.625},
+    ('cloudflare-ai-gateway', 'gpt-4o-mini'): {'cr': 0.0375},
+    ('cloudflare-ai-gateway', 'gpt-5.4-pro'): {'cr': None, 'cw': None},
+    ('cloudflare-ai-gateway', 'gpt-5.5-pro'): {'cr': None, 'cw': None},
 }
 SUBSCRIPTION_PROVIDERS = {'zai', 'zai-coding-cn'}
 
