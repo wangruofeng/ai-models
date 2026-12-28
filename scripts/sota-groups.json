@@ -89,13 +89,6 @@
       "radius gemini-4-neon"
     ]
   },
-  "Inception": {
-    "developer": "Inception",
-    "brand": "model",
-    "entries": [
-      "vercel-ai-gateway inception/mercury-3"
-    ]
-  },
   "Kimi": {
     "developer": "Kimi",
     "brand": "moonshot",
