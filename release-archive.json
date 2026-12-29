@@ -321,6 +321,16 @@
   },
   {
     "p": "huggingface",
+    "id": "qwen/qwen3-30b-a3b-instruct-2507",
+    "n": "Qwen3 30B-A3B Instruct 2507",
+    "ctx": 262144,
+    "release": {
+      "date": "2025-07-30",
+      "source": "https://github.com/QwenLM/Qwen3#readme"
+    }
+  },
+  {
+    "p": "huggingface",
     "id": "thinkingmachines/inkling-small",
     "n": "Inkling Small",
     "ctx": 524288,
