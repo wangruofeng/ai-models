@@ -104,7 +104,7 @@ function mountCatalog(scope) {
       byDev: 'Developer', sortModels: 'Sort models', sotaGrid: 'Card view', all: 'All',
       pageSize: 'Rows per page', previous: 'Previous page', next: 'Next page',
       addModels: 'Add models', diffOnly: 'Differences only', estimate: 'Usage estimate',
-      totalIn: 'Input', totalOut: 'Output', estimateNote: 'Standard token rates only. Excludes cache, images and tiers.',
+      totalIn: 'Input', totalOut: 'Output', estimateNote: 'Standard token rates only. Excludes free quotas, cache, images and tiers.',
       estimatedPrice: 'Estimated cost', capabilities: 'Capabilities', comparisonEmpty: 'Choose Add models, then select two or more entries in the catalog.',
       example: 'Example request', copyCode: 'Copy code', browse: 'View models', exampleKey: 'Read the key from the environment. Check auth, model access and placeholders in the provider docs.',
       title: 'AI Model Catalog',
@@ -223,7 +223,7 @@ function mountCatalog(scope) {
       sortModels: '模型排序', sotaGrid: '卡片视图', all: '全部',
       pageSize: '每页条数', previous: '上一页', next: '下一页',
       addModels: '添加模型', diffOnly: '只看差异', estimate: '用量估算',
-      totalIn: '累计输入', totalOut: '累计输出', estimateNote: '按标准单价，不含缓存、图像及阶梯价',
+      totalIn: '累计输入', totalOut: '累计输出', estimateNote: '按标准单价，不含免费额度、缓存、图像及阶梯价',
       estimatedPrice: '预估费用', capabilities: '旗舰能力', comparisonEmpty: '点击「添加模型」，在目录里选择两款或更多模型进行对比。',
       example: '接入示例', copyCode: '复制代码', browse: '浏览模型', exampleKey: '密钥从环境变量读取。请按供应商文档核对认证方式、可用模型和占位符。',
       title: '模型图鉴',
@@ -1190,6 +1190,12 @@ function mountCatalog(scope) {
     if (view === 'compare') renderPKTable();
   }
 
+  // 限额试用的零价只适用于试用额度，不是可扩展用量的标准单价。
+  // 即使计费证据过期，也不能将旧的额度零价重新当成标准价格。
+  function usesQuota(model) {
+    return model.billing?.kind === 'quota';
+  }
+
   function renderPKTable() {
     $('pk-total').textContent = pkModels.length;
     $('pk-share').disabled = pkModels.length < 2;
@@ -1201,11 +1207,12 @@ function mountCatalog(scope) {
     $('estimate-table').style.setProperty('--columns', pkModels.length);
     // 逐行比较相同计价方式。图像和文本多单价不混画，缺失值不按零价处理。
     function priceCell(key) {
-      var prices = pkModels.map(function (m) { return m[key]; }).filter(Number.isFinite);
+      var prices = pkModels.filter(m => !usesQuota(m)).map(m => m[key]).filter(Number.isFinite);
       var highest = Math.max(...prices);
       var lowest = Math.min(...prices);
       var comparable = !pkModels.some(function (m) { return m.imagePricing; }) && highest > lowest;
       return function (model) {
+        if (usesQuota(model)) return '—';
         var label = modelPrice(model, key);
         if (!comparable || !Number.isFinite(model[key])) return label;
         var width = (model[key] / highest * 100).toFixed(2);
@@ -1266,7 +1273,7 @@ function mountCatalog(scope) {
     const input = tokens($('usage-in'));
     const output = tokens($('usage-out'));
     const totals = pkModels.map(m => {
-      if (m.imagePricing || input === null || output === null ||
+      if (usesQuota(m) || m.imagePricing || input === null || output === null ||
           (input && !Number.isFinite(m.in)) || (output && !Number.isFinite(m.out))) return null;
       return ((input ? input * m.in : 0) + (output ? output * m.out : 0)) / 1e6;
     });

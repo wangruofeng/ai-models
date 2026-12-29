@@ -65,7 +65,14 @@ async function check(browser, width, lang) {
   await p.waitForSelector('#models-tbody .model-row');
   assert.equal(await p.locator('#models-tbody .free-badge').count(), 0);
   assert.equal(await p.locator('#models-tbody .price-in').first().textContent(), '—');
-  assert.equal(await readCount('subscription'), models.filter(m => m.p === 'qwen-token-plan-cn').length);
+  // 目录可能包含证据不足或过期的套餐入口，不能一律断言为 subscription。
+  const planRows = models.filter(m => m.p === 'qwen-token-plan-cn');
+  const subscriptionCount = planRows.filter(m => !m.billing || (
+    m.billing.kind === 'subscription' && m.billing.source?.startsWith('https://') &&
+    m.billing.verifiedAt <= day && day <= m.billing.reviewBy
+  )).length;
+  assert.equal(await readCount('subscription'), subscriptionCount);
+  assert.equal(await readCount('unknown'), planRows.length - subscriptionCount);
   console.log(width, lang, counts, 'OK');
   await p.close();
 }

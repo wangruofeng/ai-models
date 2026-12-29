@@ -58,6 +58,10 @@ Cloudflare Pages 直接连接 GitHub 仓库，推送到 `main` 后自动部署�
 
 `loadCatalogJSON` 合并同一文件的并发请求。目录、供应商 API、发布归档和洞察快照分别缓存 10 分钟，过期后下次读取时重新请求，失败不缓存。刷新网页会清空内存缓存。洞察页的「重新读取」主动请求目录和快照。运行 `node scripts/check-navigation.cjs http://localhost:3456/` 可用 Playwright 和本机 Chrome 验证桌面与移动端的侧栏保留、历史导航、请求次数和缓存失效。
 
+## PK 标准单价对比
+
+目录保留限额试用的原始单价和计费依据；PK 中 `billing.kind = quota` 的入口以「—」展示标准单价与预估费用，不参与最低价与价格条的计算。已核实的免费入口仍保留真实零价，已有其他计费分类与目录筛选不变。运行 `node scripts/check-pk-pricing.cjs http://localhost:3456/` 可用 Playwright 和本机 Chrome 核对中英文、额度入口、免费和付费入口以及 Cloudflare 缓存价格；也可传入正式站点地址。
+
 ## 品牌图标
 
 白色 M 采用圆弧连笔造型。底色采用[中国传统配色](https://colors.wangruofeng007.com/)的 567 霜蓝（`#4A6FA6`）到 533 黛蓝（`#2A3C5C`）。浅色主题用 584 月魄作选中底色，深色主题用 369 星蓝作强调文字。
