@@ -271,6 +271,16 @@
   },
   {
     "p": "github-copilot",
+    "id": "grok-4.5",
+    "n": "Grok 4.5",
+    "ctx": 500000,
+    "release": {
+      "date": "2026-07-08",
+      "source": "https://docs.x.ai/developers/release-notes"
+    }
+  },
+  {
+    "p": "github-copilot",
     "id": "grok-4.6",
     "n": "Grok 4.6",
     "ctx": 500000,
