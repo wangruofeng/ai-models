@@ -75,6 +75,18 @@ async function check(browser, lang, width) {
   await page.locator('#usage-in').fill('0');
   await page.locator('#usage-out').fill('0');
   assert.equal((await costs(page))[0].text,'—');
+  // Compare the same default 5-minute cache-write tier across the four exact routes.
+  await open(page, [['moonshotai','kimi-k3.1-pro'], ['moonshotai','kimi-k3.1-pro-highspeed'], ['moonshotai','kimi-k3'], ['anthropic','claude-opus-5-6']]);
+  const writes = await cells(page, labels[3]);
+  assert.deepEqual(writes.map(c=>amount(c.text)), [2,4,3,5]);
+  assert.deepEqual(writes.map(c=>c.minimum), [true,false,false,false]);
+  const notes = await page.locator('#pk-notes p').allTextContents();
+  for (const [five,hour] of [[2,4],[4,8],[3,6]]) {
+    assert.ok(notes.some(note=>note.includes('TTL') && note.includes('$'+five+'/') && note.includes('$'+hour+'/')));
+  }
+  await page.locator('#usage-in').fill('1000000');
+  await page.locator('#usage-out').fill('1000000');
+  assert.deepEqual((await costs(page)).map(c=>amount(c.text)), [12,24,18,24]);
   // The previous Cloudflare cached-read price correction remains intact.
   await open(page,cloudflare);
   const cached = await cells(page,labels[2]);

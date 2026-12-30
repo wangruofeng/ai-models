@@ -74,6 +74,16 @@ API 地址于 2026-11-26 做了增量核对：补充 Baseten 的 Responses／Mes
 
 来源：[小米按量计费](https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go)、[DeepSeek 中文定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)、[DeepSeek 美元定价](https://api-docs.deepseek.com/quick_start/pricing/)。小米采用海外实时推理价。DeepSeek 的 `data.json` 沿用高峰时段价格，空闲时段为半价；北京时间工作日（中国法定节假日除外）9:00–12:00、14:00–18:00 为高峰时段，其余为空闲时段。缓存未命中的输入价属于普通输入价格，不能作为单独的缓存写入价。原始 Pi 快照保留原样，以上为官方核对后的本地修正。
 
+### Moonshot 国际 API 缓存写入（2026-12-30 核对）
+
+| 模型 ID | 默认 5 分钟 TTL | 1 小时 TTL |
+| --- | ---: | ---: |
+| `kimi-k3.1-pro` | $2 | $4 |
+| `kimi-k3.1-pro-highspeed` | $4 | $8 |
+| `kimi-k3` | $3 | $6 |
+
+单位为美元／百万 tokens。目录 `cw` 与 PK 按默认 5 分钟写价比较，`priceNote` 保留 1 小时费率与计费口径。写入、缓存命中、普通输入是互斥的 token 类别，普通输入／输出预估不变；不套用第三方渠道、套餐或其他型号。依据：[K3.1 Pro 官方价格](https://www.kimi.ai/resources/kimi-k3-1-pro-pricing?trk=public_post_comment-text#kimi-k3-1-pro-api-pricing)、[K3 官方缓存指南](https://www.kimi.ai/academy/best-practices-for-context-caching#pricing)。同步对三条精确入口保留人工覆盖。
+
 ### Google Gemini 4 价格说明（2026-11-19 核对）
 
 Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（含当天），输入／输出／缓存读取为 $2／$10／$0.10；2026-12-01 起为 $4／$20／$0.20，单位为美元／百万 tokens。Neon 当前为 $3／$15／$0.15，Hydrogen 为 $1.50／$7.50／$0.075。输出含思考 tokens，四款仅支持隐式缓存，缓存读取单价不等于写入或存储费。以上不套用第三方供应商或 Batch／Flex／Priority 档位。[Google 官方定价](https://aistudio.google.com/docs/pricing)。

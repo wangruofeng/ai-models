@@ -38,6 +38,11 @@ MANUAL_OVERRIDES = {
     ('cloudflare-ai-gateway', 'gpt-4o-mini'): {'cr': 0.0375},
     ('cloudflare-ai-gateway', 'gpt-5.4-pro'): {'cr': None, 'cw': None},
     ('cloudflare-ai-gateway', 'gpt-5.5-pro'): {'cr': None, 'cw': None},
+    # Moonshot international API: default five-minute cache writes are separately billed.
+    # The one-hour alternatives are documented in the route-specific priceNote.
+    ('moonshotai', 'kimi-k3.1-pro'): {'cw': 2},
+    ('moonshotai', 'kimi-k3.1-pro-highspeed'): {'cw': 4},
+    ('moonshotai', 'kimi-k3'): {'cw': 3},
 }
 SUBSCRIPTION_PROVIDERS = {'zai', 'zai-coding-cn'}
 
