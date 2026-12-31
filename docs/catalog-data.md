@@ -84,6 +84,21 @@ API 地址于 2026-11-26 做了增量核对：补充 Baseten 的 Responses／Mes
 
 单位为美元／百万 tokens。目录 `cw` 与 PK 按默认 5 分钟写价比较，`priceNote` 保留 1 小时费率与计费口径。写入、缓存命中、普通输入是互斥的 token 类别，普通输入／输出预估不变；不套用第三方渠道、套餐或其他型号。依据：[K3.1 Pro 官方价格](https://www.kimi.ai/resources/kimi-k3-1-pro-pricing?trk=public_post_comment-text#kimi-k3-1-pro-api-pricing)、[K3 官方缓存指南](https://www.kimi.ai/academy/best-practices-for-context-caching#pricing)。同步对三条精确入口保留人工覆盖。
 
+### Kimi K3.2 Flash 缓存写入（2026-12-31 核对）
+
+| 直连渠道 | 默认 5 分钟 TTL（每百万 tokens） | 1 小时 TTL（每百万 tokens） |
+| --- | ---: | ---: |
+| 国际 `moonshotai` | $0.30 | $0.60 |
+| 中国 `moonshotai-cn` | ¥2（人民币） | ¥4（人民币） |
+
+官方来源：[国际 API 定价](https://platform.kimi.ai/docs/pricing/chat)、[中国 API 定价](https://platform.kimi.com/docs/pricing/chat)。中国官方 5 分钟写入和普通输入同为 ¥2，因此精确该条的 `cw` 沿用 Pi 已换算为美元的普通输入单价（本次 $0.2991／百万 tokens），随同源输入汇率变化，不借用国际价。两条 `priceNote` 记录 TTL 与原币，默认 5 分钟写入参与 PK；不改普通输入、输出、缓存读取、其他 Kimi 型号或 OpenCode Go 等第三方价格。
+
+### Google Gemini 3 Flash 跨年费率（2026-12-31 核对）
+
+[Google Gemini API 3.6 Flash](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)、[3.8 Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash) Standard 付费档及 [Vertex AI 3.6／3.7／3.8 Flash Standard Global](https://cloud.google.com/model-garden/pricing) 官方输入／输出（含思考）／缓存读取费率，截至 2026-12-31 为 $0.75／$3.75／$0.075，2027-01-01 起为 $1.50／$7.50／$0.15（美元／百万 tokens），未明确切换时区。目录保留后者并新增双语生效日期和旧费率说明；不改变缓存存储／写入口径、不套用 Non-global 或其他服务档位。
+
+[Google 直连 3.7](https://aistudio.google.com/docs/models/gemini-3.7-flash) 已弃用并从 AI Studio 选择器移除，API 请求自动转至 3.8；同一渠道的 3.7 显示转发目标的费率，非独立模型定价。[Vertex 3.6](https://docs.cloud.google.com/gemini/platform/models/gemini/3-6-flash) 与 [Vertex 3.7](https://docs.cloud.google.com/gemini/platform/models/gemini/3-7-flash) 于 2027-01-28 退役，Vertex 3.6 自 2026-11-19 已限制新建及非活跃项目。以上生命周期说明仅针对对应渠道，不推断 Google 直连 3.6 的退役日期。人工说明按六个精确入口持续同步，不改其他渠道价格。
+
 ### Google Gemini 4 价格说明（2026-11-19 核对）
 
 Google 直连 Carbon、Argon 的 Standard 付费档优惠持续至 2026-11-30（含当天），输入／输出／缓存读取为 $2／$10／$0.10；2026-12-01 起为 $4／$20／$0.20，单位为美元／百万 tokens。Neon 当前为 $3／$15／$0.15，Hydrogen 为 $1.50／$7.50／$0.075。输出含思考 tokens，四款仅支持隐式缓存，缓存读取单价不等于写入或存储费。以上不套用第三方供应商或 Batch／Flex／Priority 档位。[Google 官方定价](https://aistudio.google.com/docs/pricing)。

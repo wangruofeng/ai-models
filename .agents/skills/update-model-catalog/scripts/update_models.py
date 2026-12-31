@@ -28,6 +28,43 @@ FIELDS = ['context', 'input', 'output', 'cacheRead', 'cacheWrite']
 # DeepSeek 未单独公布缓存写入价。上下文采用官方 /models 文档的精确值。
 # Gemini 4 Neon 仅支持隐式缓存、无缓存写入价（priceNote 已人工核实，源站 0 为误标）。
 # 条目被源站下架后此处会残留，同步时打印警告提醒清理。
+def flash_price_note(provider, model_id):
+    """Official Standard rates, with route-specific lifecycle facts."""
+    direct = provider == 'google'
+    zh = ('Google Gemini API Standard 付费档' if direct else 'Vertex AI Standard Global 付费档')
+    en = ('Google Gemini API Standard paid tier' if direct else 'Vertex AI Standard Global paid tier')
+    source = ('https://aistudio.google.com/docs/pricing#' +
+              ('gemini-3.8-flash' if model_id == 'gemini-3.7-flash' else model_id)
+              if direct else 'https://cloud.google.com/model-garden/pricing')
+    references = []
+    if direct and model_id == 'gemini-3.7-flash':
+        zh += '：3.7 已弃用，AI Studio 不可选，API 请求自动转至 3.8；以下为 3.8 费率，不是独立 3.7 定价。'
+        en += ': 3.7 is deprecated and unavailable in the AI Studio picker; API requests route to 3.8. These are 3.8 rates, not independent 3.7 pricing.'
+        references.append('https://aistudio.google.com/docs/models/gemini-3.7-flash')
+    else:
+        zh += '：'
+        en += ': '
+    zh += ('输入／输出（含思考）／缓存读取截至 2026-12-31 为 $0.75/$3.75/$0.075；'
+           '2027-01-01 起为 $1.50/$7.50/$0.15（美元／百万 tokens）。目录显示后者；切换时区未明确。')
+    en += ('Input/output (including thinking)/cache read: $0.75/$3.75/$0.075 per M tokens through 2026-12-31; '
+           '$1.50/$7.50/$0.15 from 2027-01-01. Catalog displays the latter; cutover time zone is unspecified.')
+    if not direct:
+        zh += ' 非 Global 区域费率另计。'
+        en += ' Non-global regional rates differ.'
+        if model_id in ('gemini-3.6-flash', 'gemini-3.7-flash'):
+            zh += ' Vertex 该型号于 2027-01-28 退役。'
+            en += ' This Vertex model retires on 2027-01-28.'
+            if model_id == 'gemini-3.6-flash':
+                zh += ' 自 2026-11-19 起已限制新建及非活跃项目。'
+                en += ' New and inactive projects have been blocked since 2026-11-19.'
+            references.append('https://docs.cloud.google.com/gemini/platform/models/gemini/' +
+                              model_id.removeprefix('gemini-').replace('.', '-'))
+    note = {'zh': zh, 'en': en, 'source': source, 'verifiedAt': '2026-12-31'}
+    if references:
+        note['references'] = references
+    return note
+
+
 MANUAL_OVERRIDES = {
     ('deepseek', 'deepseek-v4-pro'): {'ctx': 1048576, 'cw': None},
     ('deepseek', 'deepseek-flash'): {'ctx': 1048576, 'cw': None},
@@ -43,7 +80,31 @@ MANUAL_OVERRIDES = {
     ('moonshotai', 'kimi-k3.1-pro'): {'cw': 2},
     ('moonshotai', 'kimi-k3.1-pro-highspeed'): {'cw': 4},
     ('moonshotai', 'kimi-k3'): {'cw': 3},
+    ('moonshotai', 'kimi-k3.2-flash'): {'cw': 0.3, 'priceNote': {
+        'zh': '国际 API 缓存写入按默认 5 分钟 TTL：$0.30/百万 tokens；1 小时 TTL：$0.60/百万 tokens。缓存写入单独按 TTL 计费。',
+        'en': 'International API cache write: $0.30/M tokens at the default 5-minute TTL; $0.60/M tokens at 1-hour TTL. Cache writes are billed separately by TTL.',
+        'source': 'https://platform.kimi.ai/docs/pricing/chat', 'verifiedAt': '2026-12-31',
+    }},
+    ('moonshotai-cn', 'kimi-k3.2-flash'): {'priceNote': {
+        'zh': '中国 API 缓存写入按默认 5 分钟 TTL：¥2/百万 tokens；1 小时 TTL：¥4/百万 tokens。美元栏沿用本入口已归一化的同价普通输入汇率；原币为人民币。',
+        'en': 'China API cache write: CNY ¥2/M tokens at the default 5-minute TTL; CNY ¥4/M tokens at 1-hour TTL. USD uses the same route’s normalized regular-input rate (equal CNY price); native currency is CNY.',
+        'source': 'https://platform.kimi.com/docs/pricing/chat', 'verifiedAt': '2026-12-31',
+    }},
+    **{(provider, model_id): {'priceNote': flash_price_note(provider, model_id)}
+       for provider in ('google', 'google-vertex')
+       for model_id in ('gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.8-flash')},
 }
+def apply_manual_overrides(model):
+    key = (model['p'], model['id'])
+    model.update(MANUAL_OVERRIDES.get(key, {}))
+    if key == ('moonshotai-cn', 'kimi-k3.2-flash'):
+        # Official CNY 2/M prices for both regular input and default 5m writes.
+        # Pi already converts this precise route's input to USD; reuse that
+        # normalization instead of locking the exchange rate or using US price.
+        value = model.get('in')
+        model['cw'] = value if type(value) in (int, float) and value > 0 else None
+
+
 SUBSCRIPTION_PROVIDERS = {'zai', 'zai-coding-cn'}
 
 # OpenRouter 路由条目按请求动态计价；JSON API 中这类入口价格为 0，沿用旧版页面的 Varies 标注。
@@ -143,7 +204,7 @@ def main():
         for field in ('sota', 'traits', 'imageGeneration', 'release', 'priceNote'):
             if field in prior:
                 model[field] = prior[field]
-        model.update(MANUAL_OVERRIDES.get((model['p'], model['id']), {}))
+        apply_manual_overrides(model)
         if model['p'] in SUBSCRIPTION_PROVIDERS:
             model.update({'in': None, 'out': None, 'cr': None, 'cw': None})
     stale = MANUAL_OVERRIDES.keys() - source.keys()
