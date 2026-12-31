@@ -611,6 +611,26 @@
   },
   {
     "p": "openrouter",
+    "id": "mistralai/codestral-2508",
+    "n": "Mistral: Codestral 2508",
+    "ctx": 256000,
+    "release": {
+      "date": "2025-07-30",
+      "source": "https://docs.mistral.ai/getting-started/changelog"
+    }
+  },
+  {
+    "p": "openrouter",
+    "id": "mistralai/codestral-2508:batch",
+    "n": "Mistral: Codestral 2508 (batch)",
+    "ctx": 256000,
+    "release": {
+      "date": "2025-07-30",
+      "source": "https://docs.mistral.ai/getting-started/changelog"
+    }
+  },
+  {
+    "p": "openrouter",
     "id": "nvidia/nemotron-3-nano-30b-a3b",
     "n": "NVIDIA: Nemotron 3 Nano 30B A3B",
     "ctx": 262144,
