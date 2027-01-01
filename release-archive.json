@@ -370,6 +370,36 @@
     }
   },
   {
+    "p": "moonshotai",
+    "id": "kimi-k2.6",
+    "n": "Kimi K2.6",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-04-20",
+      "source": "https://www.kimi.com/blog/"
+    }
+  },
+  {
+    "p": "moonshotai",
+    "id": "kimi-k2.7-code",
+    "n": "Kimi K2.7 Code",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-06-12",
+      "source": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+    }
+  },
+  {
+    "p": "moonshotai",
+    "id": "kimi-k2.7-code-highspeed",
+    "n": "Kimi K2.7 Code HighSpeed",
+    "ctx": 262144,
+    "release": {
+      "date": "2026-06-12",
+      "source": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+    }
+  },
+  {
     "p": "nvidia",
     "id": "mistralai/mistral-large-4-1t-a52b",
     "n": "Mistral Large 4",
